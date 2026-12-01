@@ -80,14 +80,14 @@ function MainGift() {
           <stop offset="100%" stopColor="#f6e7d0" />
         </linearGradient>
       </defs>
-      {/* Nơ hồng cute — vòng nơ hồng nhạt viền hồng đậm, nút giữa hồng đậm */}
-      <ellipse cx="80" cy="50" rx="21" ry="13" fill="#f8a9c6" stroke="#e87ba0" strokeWidth="2" transform="rotate(-25 80 50)" />
-      <ellipse cx="120" cy="50" rx="21" ry="13" fill="#f8a9c6" stroke="#e87ba0" strokeWidth="2" transform="rotate(25 120 50)" />
-      <ellipse cx="80" cy="50" rx="12" ry="6" fill="#fcd9e8" transform="rotate(-25 80 50)" />
-      <ellipse cx="120" cy="50" rx="12" ry="6" fill="#fcd9e8" transform="rotate(25 120 50)" />
+      {/* Nơ hồng cute — hai đầu nơ vểnh cao, viền hồng tươi */}
+      <ellipse cx="78" cy="47" rx="21" ry="13" fill="#f8a9c6" stroke="#f06292" strokeWidth="2" transform="rotate(35 78 47)" />
+      <ellipse cx="122" cy="47" rx="21" ry="13" fill="#f8a9c6" stroke="#f06292" strokeWidth="2" transform="rotate(-35 122 47)" />
+      <ellipse cx="78" cy="47" rx="12" ry="6" fill="#fcd9e8" transform="rotate(35 78 47)" />
+      <ellipse cx="122" cy="47" rx="12" ry="6" fill="#fcd9e8" transform="rotate(-35 122 47)" />
       <path d="M100 58 L88 78 L100 72 Z" fill="#f8a9c6" />
       <path d="M100 58 L112 78 L100 72 Z" fill="#f8a9c6" />
-      <circle cx="100" cy="58" r="9" fill="#e87ba0" />
+      <circle cx="100" cy="58" r="9" fill="#f06292" />
       <circle cx="97" cy="55" r="3" fill="#f9c2d8" />
       {/* Nắp + thân hộp */}
       <rect x="30" y="64" width="140" height="30" rx="6" fill="#f1dfc0" />
