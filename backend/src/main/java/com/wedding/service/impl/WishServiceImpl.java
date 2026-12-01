@@ -34,7 +34,8 @@ public class WishServiceImpl implements WishService {
                 .orElseThrow(() -> new ResourceNotFoundException("Wedding not found: " + slug));
         Wish wish = Wish.builder()
                 .wedding(wedding).senderName(request.getSenderName())
-                .message(request.getMessage()).approved(false).build();
+                // Lời chúc hiển thị ngay, không cần duyệt (theo yêu cầu 1/12).
+                .message(request.getMessage()).approved(true).build();
         return mapper.toResponse(wishRepository.save(wish));
     }
 

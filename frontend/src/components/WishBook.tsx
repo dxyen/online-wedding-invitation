@@ -25,7 +25,7 @@ export default function WishBook({ slug, wishes, onSent }: { slug: string; wishe
     setLoading(true)
     try {
       await publicApi.sendWish(slug, { senderName: name.trim(), message: message.trim() })
-      setSuccess('Cảm ơn lời chúc của bạn! Lời chúc sẽ hiển thị sau khi được duyệt.')
+      setSuccess('Cảm ơn lời chúc của bạn! Lời chúc của bạn đã hiển thị bên dưới nhé.')
       setName(''); setMessage('')
       onSent?.()
     } catch (err) {
@@ -47,7 +47,7 @@ export default function WishBook({ slug, wishes, onSent }: { slug: string; wishe
               <p>“{w.message}”</p>
             </article>
           ))}
-          {wishes.length === 0 && <p className="count-note">Chưa có lời chúc nào được duyệt. Hãy là người đầu tiên gửi lời chúc nhé!</p>}
+          {wishes.length === 0 && <p className="count-note">Chưa có lời chúc nào. Hãy là người đầu tiên gửi lời chúc nhé!</p>}
         </div>
         <form onSubmit={submit} className="inv-form">
           <div>
