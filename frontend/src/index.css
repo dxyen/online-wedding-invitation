@@ -145,7 +145,7 @@ body {
   margin: 14px auto 0;
   text-align: center;
 }
-.inv-quote-name { color: var(--tan); font-weight: 600; }
+.inv-quote-name { color: var(--tan); font-weight: 400; }
 .orn { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--tan); font-size: 15px; margin-top: 14px; }
 .orn-line { display: block; width: 64px; height: 1px; background: linear-gradient(90deg, transparent, var(--tan)); }
 .orn-line:last-child { background: linear-gradient(90deg, var(--tan), transparent); }
