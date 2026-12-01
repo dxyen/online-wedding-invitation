@@ -431,7 +431,14 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
 .wish-more { display: block; margin: 16px auto 0; border: 1px solid var(--tan-soft); background: transparent; color: var(--brown-dark); border-radius: 999px; padding: 9px 22px; font-size: 13px; font-weight: 600; cursor: pointer; }
 .wish-more:hover { background: var(--cream-2); }
 .wish-modal { position: fixed; inset: 0; z-index: 80; background: rgba(43, 30, 20, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
-.wish-panel { background: var(--paper); border-radius: 18px; width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+.wish-panel { background: var(--paper); border-radius: 18px; width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); scrollbar-width: thin; scrollbar-color: var(--tan) transparent; }
+/* Thanh cuộn của cửa sổ: bỏ hai nút mũi tên ▲▼ ở hai đầu (chúng che mất góc bo
+   tròn của khung), chỉ giữ thanh kéo mỏng, đầu thanh bo tròn, nền rãnh trong suốt
+   để hai góc phải hiện cong như hai góc trái. */
+.wish-panel::-webkit-scrollbar { width: 8px; }
+.wish-panel::-webkit-scrollbar-track { background: transparent; }
+.wish-panel::-webkit-scrollbar-thumb { background: var(--tan); border-radius: 8px; }
+.wish-panel::-webkit-scrollbar-button { display: none; }
 .wish-panel-head { position: sticky; top: 0; background: var(--paper); padding: 16px 14px 12px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .wish-panel-head h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--brown-dark); }
 .wish-panel-close { width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; color: var(--brown-dark); font-size: 15px; cursor: pointer; flex-shrink: 0; }
