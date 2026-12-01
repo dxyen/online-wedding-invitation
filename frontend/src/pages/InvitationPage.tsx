@@ -6,6 +6,8 @@ import type { AlbumPhoto, GiftAccount, Wedding, WeddingEvent, Wish } from '../li
 import Cover from '../components/Cover'
 import Countdown from '../components/Countdown'
 import Invitation from '../components/Invitation'
+import EventInfo from '../components/EventInfo'
+import Schedule from '../components/Schedule'
 import AlbumGallery from '../components/AlbumGallery'
 import GiftBox from '../components/GiftBox'
 import RsvpForm from '../components/RsvpForm'
@@ -111,7 +113,9 @@ export default function InvitationPage() {
               <p className="sub">Và rồi, giữa muôn vàn người, chúng ta tìm thấy nhau — để bắt đầu một hành trình mang tên <i>trọn đời</i>.</p>
             </section>
             <Countdown targetDate={`${wedding.weddingDate}T${wedding.ceremonyTime || '08:00'}:00`} />
-            <Invitation wedding={wedding} events={events} />
+            <Invitation wedding={wedding} />
+            <EventInfo wedding={wedding} events={events} />
+            <Schedule />
             <AlbumGallery photos={album} />
             <GiftBox accounts={gifts} />
             <RsvpForm slug={slug} />
