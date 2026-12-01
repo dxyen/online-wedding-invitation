@@ -8,7 +8,9 @@ export default function Cover({ wedding, coverPhoto, onOpen }: { wedding: Weddin
       <Petals />
       <div className="cover-card">
         <p className="kicker">Thiệp Mời Cưới</p>
-        <p className="cover-orn" aria-hidden="true">❦</p>
+        <p className="cover-orn" aria-hidden="true">
+          <span className="orn-line" /><span>❦</span><span className="orn-line" />
+        </p>
         <h1 className="cover-names">
           {wedding.brideName} <span className="amp">&amp;</span> {wedding.groomName}
         </h1>

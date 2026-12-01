@@ -275,7 +275,7 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
 .cover-card > * { flex-shrink: 0; }
 .cover-names { font-family: 'Dancing Script', cursive; font-size: 44px; line-height: 1.15; font-weight: 600; color: var(--brown-dark); margin-top: 12px; }
 .cover-names .amp { display: block; font-family: 'Dancing Script', cursive; font-size: 34px; color: var(--tan); line-height: 1; }
-.cover-orn { color: var(--tan); font-size: 17px; margin-top: 10px; }
+.cover-orn { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--tan); font-size: 17px; margin-top: 10px; }
 .cover-date { letter-spacing: 0.3em; font-size: 14px; color: var(--brown); font-weight: 600; margin-top: 10px; }
 .arch {
   width: 210px;
