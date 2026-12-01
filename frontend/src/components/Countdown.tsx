@@ -11,7 +11,7 @@ export default function Countdown({ targetDate }: { targetDate: string }) {
     { value: seconds, label: 'Giây' }
   ]
   return (
-    <section className="inv-section">
+    <section className="inv-section countdown-section">
       <div ref={ref} className="fade-in-section">
         {passed ? (
           <p className="count-note">Ngày trọng đại đã diễn ra — cảm ơn bạn đã đến chung vui cùng Trúc &amp; Yên ♥</p>

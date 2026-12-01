@@ -97,6 +97,7 @@ body {
   position: relative;
 }
 .inv-section { padding: 56px 28px 8px; text-align: center; }
+.countdown-section { padding-top: 20px; }
 
 /* ===== Tiêu đề mục (artifact) ===== */
 .inv-heading { text-align: center; margin: 0 auto; max-width: 420px; }
@@ -318,7 +319,7 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
 @media (max-width: 420px) { .wood-inner img { height: 410px; } }
 
 /* ===== Đếm ngược (artifact .count) ===== */
-.count { display: flex; gap: 10px; justify-content: center; margin: 24px auto 6px; }
+.count { display: flex; gap: 10px; justify-content: center; margin: 12px auto 6px; }
 .count-cell { width: 70px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 0 9px; box-shadow: 0 6px 16px rgba(111, 78, 55, 0.08); }
 .count-num { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; line-height: 1; color: var(--brown-dark); font-variant-numeric: tabular-nums; }
 .count-lbl { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); margin-top: 5px; }
