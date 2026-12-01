@@ -348,10 +348,10 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
 .event-card { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 36px 30px 30px; box-shadow: 0 10px 26px rgba(111, 78, 55, 0.09); margin-top: 22px; text-align: center; }
 .event-card::before { content: ''; position: absolute; inset: 9px; border: 1px solid var(--tan-soft); border-radius: 12px; pointer-events: none; }
 .event-orn { color: var(--tan); font-size: 16px; line-height: 1; }
-.event-card h3 { font-family: 'Playfair Display', serif; font-size: 23px; font-weight: 600; color: var(--brown-dark); margin-top: 8px; }
-.event-time { font-family: 'Playfair Display', serif; font-size: 48px; line-height: 1; font-weight: 700; color: var(--brown); margin-top: 12px; }
+.event-card h3 { font-family: 'Playfair Display', serif; font-size: 23px; font-weight: 600; color: var(--brown); margin-top: 8px; }
+.event-time { font-family: 'Playfair Display', serif; font-size: 48px; line-height: 1; font-weight: 700; color: var(--tan); margin-top: 12px; }
 .event-when { font-size: 13.5px; font-weight: 300; line-height: 1.7; color: var(--ink-soft); margin-top: 4px; }
-.event-date { display: flex; align-items: center; justify-content: center; gap: 11px; font-family: 'Playfair Display', serif; font-size: 15.5px; font-weight: 600; color: var(--brown-dark); letter-spacing: 0.05em; margin-top: 15px; }
+.event-date { display: flex; align-items: center; justify-content: center; gap: 11px; font-family: 'Playfair Display', serif; font-size: 15.5px; font-weight: 600; color: var(--brown); letter-spacing: 0.05em; margin-top: 15px; }
 .event-star { color: var(--tan); font-size: 11px; }
 .event-divider { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--tan); font-size: 11px; margin: 18px auto 0; }
 .event-div-line { display: block; width: 58px; height: 1px; background: linear-gradient(90deg, transparent, var(--tan)); }
