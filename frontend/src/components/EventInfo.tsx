@@ -52,21 +52,35 @@ function downloadIcs(wedding: Wedding) {
   URL.revokeObjectURL(url)
 }
 
+// Thẻ gộp "Lễ Thành Hôn & Tiệc Cưới" cũ được tách thành hai thẻ riêng:
+// Lễ Thành Hôn 08:00 và Tiệc Cưới 08:30. DB cũ chỉ có một sự kiện gộp
+// (DataSeeder chỉ seed khi DB trống) nên tách ở frontend để trang live
+// hiện hai thẻ ngay sau rebuild; DB mới seed sẵn hai sự kiện riêng
+// (DataSeeder) thì hiển thị trực tiếp, không cần tách.
+function splitMergedEvent(ev: WeddingEvent): WeddingEvent[] {
+  if (ev.title !== 'Lễ Thành Hôn & Tiệc Cưới') return [ev]
+  return [
+    { ...ev, title: 'Lễ Thành Hôn', time: formatEventTime(ev), description: 'Lễ thành hôn được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ.' },
+    { ...ev, title: 'Tiệc Cưới', time: '08:30', description: 'Tiệc mừng chung vui cùng gia đình và quan khách.' },
+  ]
+}
+
 export default function EventInfo({ wedding, events }: { wedding: Wedding; events: WeddingEvent[] }) {
   const ref = useInView<HTMLDivElement>()
   const list = events.length > 0 ? events : (wedding.events || [])
+  const display = list.flatMap(splitMergedEvent)
   return (
     <section id="info" className="inv-section">
       <SectionHeading eyebrow="Thông tin" title="Lễ & Tiệc Cưới" script />
       <div ref={ref} className="fade-in-section">
-        {list.map((ev, i) => {
+        {display.map((ev, i) => {
           const parts = formatEventDateParts(ev, wedding)
           return (
           <div key={ev.id ?? i} className="event-card">
             <p className="event-orn" aria-hidden="true">❦</p>
             <h3>{ev.title}</h3>
             <p className="event-time">{formatEventTime(ev)}</p>
-            <p className="event-when">Đón khách từ 08:00</p>
+            {i === 0 && <p className="event-when">Đón khách từ 08:00</p>}
             <p className="event-date">
               <span>{parts.weekday}</span>
               <span className="event-star" aria-hidden="true">✦</span>

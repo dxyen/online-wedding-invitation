@@ -17,7 +17,7 @@ import java.time.LocalTime;
  * hashed here at runtime with BCrypt PasswordEncoder; no plaintext password
  * and no fabricated hash is stored anywhere in source or SQL.
  * Seed wedding: Thanh Truc &amp; Xuan Yen, slug thanh-truc-xuan-yen,
- * 27/12/2026, Le Thanh Hon &amp; Tiec Cuoi gop chung 08:00 (don khach 07:30),
+ * 27/12/2026, Le Thanh Hon 08:00 va Tiec Cuoi 08:30 (don khach 08:00),
  * tai tu gia — Thach Hung, An Giang (ban do: https://maps.app.goo.gl/DGPB7o7WHyMbqfGv9).
  * Tai khoan hop qua la SO THAT (TPBank, VietQR).
  * All seed values are editable later via the Admin API.
@@ -74,13 +74,19 @@ public class DataSeeder implements CommandLineRunner {
                     .build();
             wedding.setCouple(couple);
 
-            // Lễ Thành Hôn và Tiệc Cưới gộp chung một buổi sáng tại tư gia.
+            // Lễ Thành Hôn 08:00 và Tiệc Cưới 08:30 — hai thẻ riêng tại tư gia.
             wedding.getEvents().add(WeddingEvent.builder()
-                    .wedding(wedding).title("Lễ Thành Hôn & Tiệc Cưới").eventType("CEREMONY")
+                    .wedding(wedding).title("Lễ Thành Hôn").eventType("CEREMONY")
                     .eventDate(LocalDate.of(2026, 12, 27)).startTime(LocalTime.of(8, 0))
-                    .endTime(LocalTime.of(10, 30))
+                    .endTime(LocalTime.of(8, 30))
                     .location("Tư gia").address("Thạnh Hưng, An Giang")
-                    .description("Lễ thành hôn và tiệc cưới được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ, nối tiếp là tiệc mừng chung vui cùng gia đình và quan khách.").sortOrder(1).build());
+                    .description("Lễ thành hôn được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ.").sortOrder(1).build());
+            wedding.getEvents().add(WeddingEvent.builder()
+                    .wedding(wedding).title("Tiệc Cưới").eventType("RECEPTION")
+                    .eventDate(LocalDate.of(2026, 12, 27)).startTime(LocalTime.of(8, 30))
+                    .endTime(LocalTime.of(11, 0))
+                    .location("Tư gia").address("Thạnh Hưng, An Giang")
+                    .description("Tiệc mừng chung vui cùng gia đình và quan khách.").sortOrder(2).build());
 
             wedding.getTimelineItems().add(TimelineItem.builder()
                     .wedding(wedding).title("Lần đầu gặp nhau")
