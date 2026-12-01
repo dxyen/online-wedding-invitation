@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useInView } from '../hooks/useInView'
 import { getErrorMessage, publicApi } from '../lib/api'
 import type { Wish } from '../lib/types'
@@ -17,6 +17,14 @@ export default function WishBook({ slug, wishes, onSent }: { slug: string; wishe
   const [error, setError] = useState('')
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [showAll, setShowAll] = useState(false)
+
+  useEffect(() => {
+    if (!showAll) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowAll(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [showAll])
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -33,22 +41,29 @@ export default function WishBook({ slug, wishes, onSent }: { slug: string; wishe
     } finally { setLoading(false) }
   }
 
+  const renderWish = (w: Wish, i: number) => (
+    <article key={w.id ?? i} className="wish">
+      <div className="wish-who">
+        <b>{w.guestName || w.senderName}</b>
+        {w.createdAt && <time>{formatWishDate(w.createdAt)}</time>}
+      </div>
+      <p>“{w.message}”</p>
+    </article>
+  )
+
   return (
     <section id="wishes" className="inv-section">
       <SectionHeading eyebrow="Sổ Lưu Bút" title="Lời Chúc Từ Bạn Bè" script />
       <div ref={ref} className="fade-in-section">
         <div className="wishes">
-          {wishes.map((w, i) => (
-            <article key={w.id ?? i} className="wish">
-              <div className="wish-who">
-                <b>{w.guestName || w.senderName}</b>
-                {w.createdAt && <time>{formatWishDate(w.createdAt)}</time>}
-              </div>
-              <p>“{w.message}”</p>
-            </article>
-          ))}
+          {wishes.slice(0, 6).map(renderWish)}
           {wishes.length === 0 && <p className="count-note">Chưa có lời chúc nào. Hãy là người đầu tiên gửi lời chúc nhé!</p>}
         </div>
+        {wishes.length > 6 && (
+          <button type="button" className="wish-more" onClick={() => setShowAll(true)}>
+            Xem thêm {wishes.length - 6} lời chúc nữa
+          </button>
+        )}
         <form onSubmit={submit} className="inv-form">
           <div>
             <label className="inv-label" htmlFor="wish-name">Tên của bạn *</label>
@@ -70,6 +85,19 @@ export default function WishBook({ slug, wishes, onSent }: { slug: string; wishe
           <button type="submit" disabled={loading} className="inv-btn inv-btn-block">{loading ? 'Đang gửi…' : 'Gửi Lời Chúc'}</button>
         </form>
       </div>
+      {showAll && (
+        <div className="wish-modal" onClick={() => setShowAll(false)} role="dialog" aria-label="Tất cả lời chúc">
+          <div className="wish-panel" onClick={(e) => e.stopPropagation()}>
+            <div className="wish-panel-head">
+              <h3>Tất cả lời chúc ({wishes.length})</h3>
+              <button type="button" onClick={() => setShowAll(false)} className="wish-panel-close" aria-label="Đóng">✕</button>
+            </div>
+            <div className="wishes">
+              {wishes.map(renderWish)}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
