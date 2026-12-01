@@ -217,9 +217,10 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
 .inv-error { color: #a34a3f; font-size: 12px; font-weight: 300; margin-top: 12px; }
 .inv-done { background: #f4ecdc; border: 1px solid var(--tan-soft); border-radius: 14px; padding: 20px; margin-top: 22px; text-align: center; }
 .inv-done-big { font-family: 'Dancing Script', cursive; font-size: 30px; color: var(--brown); }
+.inv-done-heart { display: block; margin: 0 auto 8px; }
 .inv-done-summary { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13.5px; font-weight: 300; color: var(--ink-soft); line-height: 1.7; }
 .inv-done-summary b { color: var(--ink-soft); }
-.inv-done p:last-child { font-size: 13.5px; font-weight: 300; color: var(--ink-soft); line-height: 1.7; margin-top: 6px; }
+.inv-done p:last-child:not(.inv-done-big) { font-size: 13.5px; font-weight: 300; color: var(--ink-soft); line-height: 1.7; margin-top: 6px; }
 
 /* ===== Bìa (artifact #cover) ===== */
 .cover-overlay {
