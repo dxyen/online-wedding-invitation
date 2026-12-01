@@ -29,7 +29,11 @@ export default function AlbumGallery({ photos }: { photos: AlbumPhoto[] }) {
   return (
     <section id="album" className="inv-section">
       <SectionHeading eyebrow="Album Ảnh Cưới" title="Khoảnh Khắc Của Chúng Mình" script />
-      <p className="inv-quote">"Thanh Trúc có Xuân Yên đồng hành, Xuân Yên có Thanh Trúc sẻ chia. Hai người, một hướng đi, một hành trình trọn đời."</p>
+      <p className="inv-quote">
+        "<span className="inv-quote-name">Thanh Trúc</span> có <span className="inv-quote-name">Xuân Yên</span> đồng hành, <span className="inv-quote-name">Xuân Yên</span> có <span className="inv-quote-name">Thanh Trúc</span> sẻ chia.
+        <br />
+        Hai người, một hướng đi, một hành trình trọn đời."
+      </p>
       <div ref={ref} className="fade-in-section album-grid">
         {photos.map((p, i) => (
           <button
