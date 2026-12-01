@@ -234,7 +234,7 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
   top: -20px;
   width: 13px;
   height: 17px;
-  background: #eccdb4;
+  background: #f6c6d4;
   border-radius: 80% 4px 80% 4px;
   opacity: 0.75;
   z-index: 9999;
@@ -242,6 +242,15 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
   animation-name: fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
+}
+/* Lớp lá rơi phủ toàn màn hình khi đã mở thiệp: trên nội dung trang
+   và dock nhạc (z 50), dưới lightbox (z 70) và hộp quà (z 80). */
+.petals-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
 }
 .cover-card {
   position: relative;

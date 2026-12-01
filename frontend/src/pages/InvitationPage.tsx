@@ -4,6 +4,7 @@ import { publicApi } from '../lib/api'
 import { fallbackAlbum, fallbackEvents, fallbackGiftAccounts, fallbackWedding, fallbackWishes, handleImgError } from '../lib/fallback'
 import type { AlbumPhoto, GiftAccount, Wedding, WeddingEvent, Wish } from '../lib/types'
 import Cover from '../components/Cover'
+import Petals from '../components/Petals'
 import Countdown from '../components/Countdown'
 import Invitation from '../components/Invitation'
 import EventInfo from '../components/EventInfo'
@@ -120,6 +121,11 @@ export default function InvitationPage() {
             <WishBook slug={slug} wishes={wishes} onSent={loadWishes} />
           </main>
           <Footer />
+        </div>
+      )}
+      {opened && (
+        <div className="petals-layer" aria-hidden="true">
+          <Petals />
         </div>
       )}
       <MusicToggle ref={musicRef} visible={opened} />
