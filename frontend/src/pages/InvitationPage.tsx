@@ -28,11 +28,33 @@ export default function InvitationPage() {
   const [gifts, setGifts] = useState<GiftAccount[]>(fallbackGiftAccounts)
   const musicRef = useRef<MusicToggleHandle | null>(null)
 
+  // Tải toàn bộ dữ liệu, mỗi mục tự có fallback riêng: một endpoint lỗi
+  // (nhất là getWedding) không được kéo cả trang về dữ liệu mẫu — trước đây
+  // chỉ cần getWedding lỗi là Promise.all sập, trang hiển thị đúng 3 lời chúc
+  // mẫu, mãi tới khi gửi lời chúc mới (loadWishes gọi riêng) mới hiện đủ.
+  const loadAll = async () => {
+    const [w, a, e, ws, g] = await Promise.all([
+      publicApi.getWedding(slug).catch(() => fallbackWedding),
+      publicApi.getAlbum(slug).catch(() => fallbackAlbum),
+      publicApi.getEvents(slug).catch(() => fallbackEvents),
+      publicApi.getWishes(slug).catch(() => fallbackWishes),
+      publicApi.getGiftAccounts(slug).catch(() => fallbackGiftAccounts)
+    ])
+    setWedding(w); setAlbum(a); setEvents(e); setWishes(ws); setGifts(g)
+    // Banner "API chưa kết nối" chỉ dựa vào dữ liệu thiệp chính: nếu thiệp
+    // tải được thì API đã nối, dù một mục phụ có lỗi riêng.
+    setIsFallback(w === fallbackWedding)
+  }
+
   // Bấm "Mở Thiệp" là cử chỉ người dùng: phát nhạc nền ngay trong handler
   // để trình duyệt cho phép autoplay có tiếng.
   const handleOpen = () => {
     setOpened(true)
     musicRef.current?.start()
+    // Tải lại dữ liệu khi mở thiệp: nếu lúc tải trang backend chưa kịp lên
+    // (trang đang ở dữ liệu mẫu) thì lần này lấy dữ liệu thật về, thay vì
+    // kẹt ở dữ liệu mẫu tới khi gửi lời chúc mới.
+    loadAll()
   }
 
   const loadWishes = async () => {
@@ -42,26 +64,8 @@ export default function InvitationPage() {
   useEffect(() => {
     let alive = true
     ;(async () => {
-      try {
-        const [w, a, e, ws, g] = await Promise.all([
-          publicApi.getWedding(slug),
-          publicApi.getAlbum(slug).catch(() => fallbackAlbum),
-          publicApi.getEvents(slug).catch(() => fallbackEvents),
-          publicApi.getWishes(slug).catch(() => fallbackWishes),
-          publicApi.getGiftAccounts(slug).catch(() => fallbackGiftAccounts)
-        ])
-        if (!alive) return
-        setWedding(w); setAlbum(a); setEvents(e); setWishes(ws); setGifts(g)
-        setIsFallback(false)
-      } catch {
-        if (!alive) return
-        // API chưa chạy / lỗi: dùng fallback DEV và báo rõ trên UI.
-        setWedding(fallbackWedding); setAlbum(fallbackAlbum)
-        setEvents(fallbackEvents); setWishes(fallbackWishes); setGifts(fallbackGiftAccounts)
-        setIsFallback(true)
-      } finally {
-        if (alive) setLoading(false)
-      }
+      await loadAll()
+      if (alive) setLoading(false)
     })()
     return () => { alive = false }
   }, [slug])
