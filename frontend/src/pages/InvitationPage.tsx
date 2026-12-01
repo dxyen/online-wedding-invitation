@@ -110,7 +110,7 @@ export default function InvitationPage() {
                   ) : null}
                 </div>
               </div>
-              <p className="sub">Trúc và Yên, hai cái tên, hai hành trình, một điểm đến. Từ hôm nay, chúng ta cùng nhau viết tiếp câu chuyện mang tên <i>trọn đời</i>.</p>
+              <p className="sub">"Sáu năm yêu nhau đưa Trúc và Yên về chung một điểm đến để từ hôm nay viết tiếp câu chuyện <i>trọn đời</i>."</p>
             </section>
             <Countdown targetDate={`${wedding.weddingDate}T${wedding.ceremonyTime || '08:00'}:00`} />
             <Invitation wedding={wedding} />
