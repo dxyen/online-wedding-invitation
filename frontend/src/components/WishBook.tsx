@@ -24,7 +24,7 @@ export default function WishBook({ slug, wishes, onSent }: { slug: string; wishe
     if (!name.trim() || !message.trim()) { setError('Bạn vui lòng điền tên và lời chúc nhé.'); return }
     setLoading(true)
     try {
-      await publicApi.sendWish(slug, { guestName: name.trim(), message: message.trim() })
+      await publicApi.sendWish(slug, { senderName: name.trim(), message: message.trim() })
       setSuccess('Cảm ơn lời chúc của bạn! Lời chúc sẽ hiển thị sau khi được duyệt.')
       setName(''); setMessage('')
       onSent?.()

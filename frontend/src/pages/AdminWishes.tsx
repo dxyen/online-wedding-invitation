@@ -44,7 +44,7 @@ export default function AdminWishes() {
         <DataTable<Wish>
           rows={rows}
           columns={[
-            { key: 'name', label: 'Tên', render: (r) => r.guestName },
+            { key: 'name', label: 'Tên', render: (r) => r.guestName || r.senderName },
             { key: 'msg', label: 'Lời chúc', render: (r) => r.message },
             { key: 'status', label: 'Trạng thái', render: (r) => (r.approved || r.status === 'APPROVED' ? '✅ Đã duyệt' : '⏳ Chờ duyệt') },
             {

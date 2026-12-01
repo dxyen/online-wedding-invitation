@@ -95,7 +95,9 @@ export interface RsvpRequest {
 }
 
 export interface WishRequest {
-  guestName: string
+  // API (WishRequest) dùng senderName — gửi guestName sẽ bị backend bỏ qua
+  // và lỗi "senderName: Sender name is required".
+  senderName: string
   message: string
 }
 
