@@ -328,6 +328,7 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
 .cal-note { font-size: 12.5px; font-weight: 300; color: var(--ink-soft); margin-top: 10px; }
 
 /* ===== Tên cô dâu / chú rể trong mục Lời Mời (artifact: serif 21px) ===== */
+.inv-for { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: var(--brown-dark); margin-top: 14px; }
 .inv-names { font-family: 'Playfair Display', serif; font-size: 21px; line-height: 1.6; color: var(--brown-dark); margin-top: 14px; text-align: center; }
 .inv-names span { display: block; }
 .inv-names-amp { font-family: 'Dancing Script', cursive; font-size: 24px; color: var(--tan); }
