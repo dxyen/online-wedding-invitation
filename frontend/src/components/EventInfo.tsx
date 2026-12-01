@@ -66,7 +66,7 @@ export default function EventInfo({ wedding, events }: { wedding: Wedding; event
             <p className="event-orn" aria-hidden="true">❦</p>
             <h3>{ev.title}</h3>
             <p className="event-time">{formatEventTime(ev)}</p>
-            <p className="event-when">Đón khách từ 07:30</p>
+            <p className="event-when">Đón khách từ 08:00</p>
             <p className="event-date">
               <span>{parts.weekday}</span>
               <span className="event-star" aria-hidden="true">✦</span>
