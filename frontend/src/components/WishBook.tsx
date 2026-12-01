@@ -15,17 +15,17 @@ export default function WishBook({ slug, wishes, onSent }: { slug: string; wishe
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
-  const [success, setSuccess] = useState('')
+  const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError(''); setSuccess('')
+    setError(''); setSent(false)
     if (!name.trim() || !message.trim()) { setError('Bạn vui lòng điền tên và lời chúc nhé.'); return }
     setLoading(true)
     try {
       await publicApi.sendWish(slug, { senderName: name.trim(), message: message.trim() })
-      setSuccess('Cảm ơn lời chúc của bạn! Lời chúc của bạn đã hiển thị bên dưới nhé.')
+      setSent(true)
       setName(''); setMessage('')
       onSent?.()
     } catch (err) {
@@ -59,10 +59,9 @@ export default function WishBook({ slug, wishes, onSent }: { slug: string; wishe
             <textarea id="wish-msg" className="inv-input" rows={3} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Viết lời chúc hạnh phúc…" />
           </div>
           {error && <p className="inv-error">{error}</p>}
-          {success && (
+          {sent && (
             <div className="inv-done">
               <p className="inv-done-big">Cảm ơn bạn!</p>
-              <p>{success}</p>
             </div>
           )}
           <button type="submit" disabled={loading} className="inv-btn inv-btn-block">{loading ? 'Đang gửi…' : 'Gửi Lời Chúc'}</button>
