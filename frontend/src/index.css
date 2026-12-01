@@ -257,8 +257,8 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
   box-shadow: var(--shadow);
   text-align: center;
 }
-.cover-names { font-family: 'Playfair Display', serif; font-size: 34px; line-height: 1.25; font-weight: 600; color: var(--brown-dark); margin-top: 12px; }
-.cover-names .amp { display: block; font-family: 'Dancing Script', cursive; font-size: 30px; color: var(--tan); line-height: 1; }
+.cover-names { font-family: 'Dancing Script', cursive; font-size: 44px; line-height: 1.15; font-weight: 600; color: var(--brown-dark); margin-top: 12px; }
+.cover-names .amp { display: block; font-family: 'Dancing Script', cursive; font-size: 34px; color: var(--tan); line-height: 1; }
 .cover-orn { color: var(--tan); font-size: 17px; margin-top: 10px; }
 .cover-date { letter-spacing: 0.3em; font-size: 14px; color: var(--brown); font-weight: 600; margin-top: 10px; }
 .arch {
