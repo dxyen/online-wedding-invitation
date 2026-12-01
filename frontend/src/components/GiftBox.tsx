@@ -181,7 +181,7 @@ export default function GiftBox({ accounts }: { accounts: GiftAccount[] }) {
   })
   return (
     <section className="inv-section">
-      <SectionHeading eyebrow="Mừng Cưới Online" title="HỘP QUÀ MỪNG" uppercase />
+      <SectionHeading eyebrow="Mừng Cưới" title="HỘP QUÀ MỪNG" uppercase />
       <div ref={ref} className="fade-in-section">
         <div className="gift-stage" onClick={() => setOpen(true)} role="button" aria-label="Mở hộp quà mừng" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setOpen(true) }}>
           <div className="gift-shadow" aria-hidden="true" />

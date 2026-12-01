@@ -117,8 +117,8 @@ export default function InvitationPage() {
             <EventInfo wedding={wedding} events={events} />
             <Schedule />
             <AlbumGallery photos={album} />
-            <GiftBox accounts={gifts} />
             <WishBook slug={slug} wishes={wishes} onSent={loadWishes} />
+            <GiftBox accounts={gifts} />
           </main>
           <Footer />
         </div>
