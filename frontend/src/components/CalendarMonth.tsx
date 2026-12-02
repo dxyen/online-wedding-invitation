@@ -31,7 +31,7 @@ export default function CalendarMonth() {
         )}
       </div>
       <p className="cal-note">♥ Chủ Nhật, ngày 27 tháng 12 năm 2026</p>
-      <p className="cal-note cal-lunar">Nhằm ngày 19 tháng 11 năm Bính Ngọ</p>
+      <p className="cal-note cal-lunar">(Nhằm ngày 19 tháng 11 năm Bính Ngọ)</p>
     </div>
   )
 }
