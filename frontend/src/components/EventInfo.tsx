@@ -47,8 +47,8 @@ function downloadIcs(wedding: Wedding) {
     'BEGIN:VEVENT',
     'UID:tiec-cuoi@thanh-truc-xuan-yen',
     'DTSTAMP:20251201T000000Z',
-    'DTSTART:20261227T013000Z',
-    'DTEND:20261227T040000Z',
+    'DTSTART:20261227T020000Z',
+    'DTEND:20261227T043000Z',
     'SUMMARY:Tiệc Cưới Thanh Trúc & Xuân Yên',
     'LOCATION:Tư gia — Thạnh Hưng, An Giang',
     'DESCRIPTION:Tiệc mừng chung vui cùng gia đình và quan khách. Bản đồ: https://maps.app.goo.gl/DGPB7o7WHyMbqfGv9?g_st=ifm',
@@ -64,7 +64,7 @@ function downloadIcs(wedding: Wedding) {
 }
 
 // Thẻ gộp "Lễ Thành Hôn & Tiệc Cưới" cũ được tách thành hai thẻ riêng:
-// Lễ Vu Quy 08:00 và Tiệc Cưới 08:30. DB cũ chỉ có một sự kiện gộp
+// Lễ Vu Quy 08:00 và Tiệc Cưới 09:00. DB cũ chỉ có một sự kiện gộp
 // (DataSeeder chỉ seed khi DB trống) nên tách ở frontend để trang live
 // hiện hai thẻ ngay sau rebuild; DB mới seed sẵn hai sự kiện riêng
 // (DataSeeder) thì hiển thị trực tiếp, không cần tách.
@@ -72,7 +72,7 @@ function splitMergedEvent(ev: WeddingEvent): WeddingEvent[] {
   if (ev.title !== 'Lễ Thành Hôn & Tiệc Cưới') return [ev]
   return [
     { ...ev, title: 'Lễ Vu Quy', time: formatEventTime(ev), description: 'Lễ vu quy được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ.' },
-    { ...ev, title: 'Tiệc Cưới', time: '08:30', description: 'Tiệc mừng chung vui cùng gia đình và quan khách.' },
+    { ...ev, title: 'Tiệc Cưới', time: '09:00', description: 'Tiệc mừng chung vui cùng gia đình và quan khách.' },
   ]
 }
 

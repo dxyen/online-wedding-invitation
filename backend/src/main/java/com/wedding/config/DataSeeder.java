@@ -74,17 +74,17 @@ public class DataSeeder implements CommandLineRunner {
                     .build();
             wedding.setCouple(couple);
 
-            // Lễ Vu Quy 08:00 và Tiệc Cưới 08:30 — hai thẻ riêng tại tư gia.
+            // Lễ Vu Quy 08:00 và Tiệc Cưới 09:00 — hai thẻ riêng tại tư gia.
             wedding.getEvents().add(WeddingEvent.builder()
                     .wedding(wedding).title("Lễ Vu Quy").eventType("CEREMONY")
                     .eventDate(LocalDate.of(2026, 12, 27)).startTime(LocalTime.of(8, 0))
                     .endTime(LocalTime.of(8, 30))
                     .location("Tư gia").address("Thạnh Hưng, An Giang")
-                    .description("Lễ thành hôn được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ.").sortOrder(1).build());
+                    .description("Lễ vu quy được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ.").sortOrder(1).build());
             wedding.getEvents().add(WeddingEvent.builder()
                     .wedding(wedding).title("Tiệc Cưới").eventType("RECEPTION")
-                    .eventDate(LocalDate.of(2026, 12, 27)).startTime(LocalTime.of(8, 30))
-                    .endTime(LocalTime.of(11, 0))
+                    .eventDate(LocalDate.of(2026, 12, 27)).startTime(LocalTime.of(9, 0))
+                    .endTime(LocalTime.of(11, 30))
                     .location("Tư gia").address("Thạnh Hưng, An Giang")
                     .description("Tiệc mừng chung vui cùng gia đình và quan khách.").sortOrder(2).build());
 
