@@ -31,16 +31,27 @@ function formatEventDateParts(ev: WeddingEvent, wedding: Wedding): { weekday: st
 }
 
 function downloadIcs(wedding: Wedding) {
+  // Hai sự kiện riêng như hai thẻ trên trang: Lễ 08:00–08:30, Tiệc 08:30–11:00
+  // (giờ UTC = giờ Việt Nam − 7). DTSTAMP/PRODID/tên file giữ nguyên.
   const ics = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Thanh Truc Xuan Yen//Wedding//VI',
     'BEGIN:VEVENT',
     'UID:le-thanh-hon@thanh-truc-xuan-yen',
     'DTSTAMP:20251201T000000Z',
     'DTSTART:20261227T010000Z',
-    'DTEND:20261227T033000Z',
-    'SUMMARY:Lễ Thành Hôn & Tiệc Cưới Thanh Trúc & Xuân Yên',
+    'DTEND:20261227T013000Z',
+    'SUMMARY:Lễ Thành Hôn Thanh Trúc & Xuân Yên',
     'LOCATION:Tư gia — Thạnh Hưng, An Giang',
-    'DESCRIPTION:Lễ thành hôn và tiệc cưới được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ\\, nối tiếp là tiệc mừng chung vui cùng gia đình và quan khách. Bản đồ: https://maps.app.goo.gl/DGPB7o7WHyMbqfGv9?g_st=ifm',
+    'DESCRIPTION:Lễ thành hôn được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ. Bản đồ: https://maps.app.goo.gl/DGPB7o7WHyMbqfGv9?g_st=ifm',
+    'END:VEVENT',
+    'BEGIN:VEVENT',
+    'UID:tiec-cuoi@thanh-truc-xuan-yen',
+    'DTSTAMP:20251201T000000Z',
+    'DTSTART:20261227T013000Z',
+    'DTEND:20261227T040000Z',
+    'SUMMARY:Tiệc Cưới Thanh Trúc & Xuân Yên',
+    'LOCATION:Tư gia — Thạnh Hưng, An Giang',
+    'DESCRIPTION:Tiệc mừng chung vui cùng gia đình và quan khách. Bản đồ: https://maps.app.goo.gl/DGPB7o7WHyMbqfGv9?g_st=ifm',
     'END:VEVENT', 'END:VCALENDAR'
   ].join('\r\n')
   const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' })
