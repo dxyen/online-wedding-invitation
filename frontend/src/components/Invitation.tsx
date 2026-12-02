@@ -16,7 +16,7 @@ export default function Invitation({ wedding }: { wedding: Wedding }) {
           <span className="inv-names-amp">&amp;</span>
           <span>{wedding.groomName}</span>
         </p>
-        <p className="sub">Sự hiện diện của Quý khách là niềm vinh hạnh lớn của hai bên gia đình.</p>
+        <p className="sub">Sự hiện diện của Quý khách là niềm vinh hạnh lớn của gia đình.</p>
         <CalendarMonth />
       </div>
     </section>
