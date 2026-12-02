@@ -20,7 +20,6 @@ export default function InvitationPage() {
   const { slug = 'thanh-truc-xuan-yen' } = useParams()
   const [opened, setOpened] = useState(false)
   const [loading, setLoading] = useState(true)
-  const [isFallback, setIsFallback] = useState(false)
   const [wedding, setWedding] = useState<Wedding>(fallbackWedding)
   const [album, setAlbum] = useState<AlbumPhoto[]>(fallbackAlbum)
   const [events, setEvents] = useState<WeddingEvent[]>(fallbackEvents)
@@ -28,22 +27,25 @@ export default function InvitationPage() {
   const [gifts, setGifts] = useState<GiftAccount[]>(fallbackGiftAccounts)
   const musicRef = useRef<MusicToggleHandle | null>(null)
 
-  // Tải toàn bộ dữ liệu, mỗi mục tự có fallback riêng: một endpoint lỗi
-  // (nhất là getWedding) không được kéo cả trang về dữ liệu mẫu — trước đây
-  // chỉ cần getWedding lỗi là Promise.all sập, trang hiển thị đúng 3 lời chúc
-  // mẫu, mãi tới khi gửi lời chúc mới (loadWishes gọi riêng) mới hiện đủ.
+  // Tải toàn bộ dữ liệu. Mỗi mục chỉ ghi đè khi tải THÀNH CÔNG: một lần tải
+  // lại lỗi (vd: backend đang rebuild đúng lúc bấm "Mở Thiệp") không được
+  // kéo dữ liệu thật đã có về dữ liệu mẫu — trước đây loadAll ghi đè toàn
+  // bộ state bằng fallback mỗi lần có request lỗi, nên trang cứ nhảy qua lại
+  // giữa dữ liệu thật (2 ảnh + đủ lời chúc) và dữ liệu mẫu (6 ảnh + 3 lời
+  // chúc). Lần tải đầu lỗi thì state vẫn giữ giá trị khởi tạo là dữ liệu mẫu.
   const loadAll = async () => {
     const [w, a, e, ws, g] = await Promise.all([
-      publicApi.getWedding(slug).catch(() => fallbackWedding),
-      publicApi.getAlbum(slug).catch(() => fallbackAlbum),
-      publicApi.getEvents(slug).catch(() => fallbackEvents),
-      publicApi.getWishes(slug).catch(() => fallbackWishes),
-      publicApi.getGiftAccounts(slug).catch(() => fallbackGiftAccounts)
+      publicApi.getWedding(slug).catch(() => null),
+      publicApi.getAlbum(slug).catch(() => null),
+      publicApi.getEvents(slug).catch(() => null),
+      publicApi.getWishes(slug).catch(() => null),
+      publicApi.getGiftAccounts(slug).catch(() => null)
     ])
-    setWedding(w); setAlbum(a); setEvents(e); setWishes(ws); setGifts(g)
-    // Banner "API chưa kết nối" chỉ dựa vào dữ liệu thiệp chính: nếu thiệp
-    // tải được thì API đã nối, dù một mục phụ có lỗi riêng.
-    setIsFallback(w === fallbackWedding)
+    if (w) setWedding(w)
+    if (a) setAlbum(a)
+    if (e) setEvents(e)
+    if (ws) setWishes(ws)
+    if (g) setGifts(g)
   }
 
   // Bấm "Mở Thiệp" là cử chỉ người dùng: phát nhạc nền ngay trong handler
@@ -72,6 +74,10 @@ export default function InvitationPage() {
 
   if (loading) return <LoadingSpinner />
 
+  // Banner "API chưa kết nối" chỉ hiện khi đang hiển thị dữ liệu mẫu của
+  // thiệp chính — tức wedding vẫn là object fallback ban đầu, chưa từng
+  // tải thật được.
+  const isFallback = wedding === fallbackWedding
   const coverPhoto = album[0]?.imageUrl
   const heroPhoto = album[1]?.imageUrl
 
