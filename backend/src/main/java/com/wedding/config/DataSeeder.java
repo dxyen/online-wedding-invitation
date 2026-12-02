@@ -74,9 +74,9 @@ public class DataSeeder implements CommandLineRunner {
                     .build();
             wedding.setCouple(couple);
 
-            // Lễ Thành Hôn 08:00 và Tiệc Cưới 08:30 — hai thẻ riêng tại tư gia.
+            // Lễ Vu Quy 08:00 và Tiệc Cưới 08:30 — hai thẻ riêng tại tư gia.
             wedding.getEvents().add(WeddingEvent.builder()
-                    .wedding(wedding).title("Lễ Thành Hôn").eventType("CEREMONY")
+                    .wedding(wedding).title("Lễ Vu Quy").eventType("CEREMONY")
                     .eventDate(LocalDate.of(2026, 12, 27)).startTime(LocalTime.of(8, 0))
                     .endTime(LocalTime.of(8, 30))
                     .location("Tư gia").address("Thạnh Hưng, An Giang")

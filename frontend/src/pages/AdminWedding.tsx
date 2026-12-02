@@ -43,7 +43,7 @@ export default function AdminWedding() {
           <div><label className="label" htmlFor="date">Ngày cưới</label><input id="date" type="date" className="input" value={wedding.weddingDate} onChange={(e) => set({ weddingDate: e.target.value })} /></div>
           <div><label className="label" htmlFor="venue">Địa điểm</label><input id="venue" className="input" value={wedding.venueName} onChange={(e) => set({ venueName: e.target.value })} /></div>
           <div><label className="label" htmlFor="addr">Địa chỉ</label><input id="addr" className="input" value={wedding.venueAddress} onChange={(e) => set({ venueAddress: e.target.value })} /></div>
-          <div><label className="label" htmlFor="ceremony">Giờ Lễ Thành Hôn</label><input id="ceremony" className="input" value={wedding.ceremonyTime || ''} onChange={(e) => set({ ceremonyTime: e.target.value })} /></div>
+          <div><label className="label" htmlFor="ceremony">Giờ Lễ Vu Quy</label><input id="ceremony" className="input" value={wedding.ceremonyTime || ''} onChange={(e) => set({ ceremonyTime: e.target.value })} /></div>
           <div><label className="label" htmlFor="reception">Giờ Tiệc Cưới</label><input id="reception" className="input" value={wedding.receptionTime || ''} onChange={(e) => set({ receptionTime: e.target.value })} /></div>
         </div>
         <div><label className="label" htmlFor="invite">Lời mời</label><textarea id="invite" rows={4} className="input" value={wedding.invitationText || ''} onChange={(e) => set({ invitationText: e.target.value })} /></div>
