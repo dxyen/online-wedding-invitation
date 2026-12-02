@@ -400,7 +400,13 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
 .gift-hint { font-size: 12.5px; font-weight: 500; color: var(--ink-soft); margin-top: 10px; text-align: center; }
 .gift-modal-note { font-size: 12px; font-weight: 300; color: var(--ink-soft); text-align: center; padding: 0 18px 22px; }
 .gift-modal { position: fixed; inset: 0; z-index: 80; background: rgba(43, 30, 20, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
-.gift-panel { background: var(--paper); border-radius: 18px; width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+.gift-panel { background: var(--paper); border-radius: 18px; width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); scrollbar-width: thin; scrollbar-color: var(--tan) transparent; }
+/* Thanh cuộn của hộp quà: giống cửa sổ lời chúc — bỏ hai nút mũi tên ▲▼,
+   chỉ giữ thanh kéo mỏng, đầu thanh bo tròn, nền rãnh trong suốt. */
+.gift-panel::-webkit-scrollbar { width: 8px; }
+.gift-panel::-webkit-scrollbar-track { background: transparent; }
+.gift-panel::-webkit-scrollbar-thumb { background: var(--tan); border-radius: 8px; }
+.gift-panel::-webkit-scrollbar-button { display: none; }
 .gift-panel-head { background: var(--brown-dark); padding: 20px 44px 16px; border-radius: 18px 18px 0 0; position: relative; text-align: center; }
 .gift-panel-head h3 { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff8ee; }
 .gift-panel-close { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; color: rgba(255, 248, 238, 0.85); font-size: 15px; cursor: pointer; }
