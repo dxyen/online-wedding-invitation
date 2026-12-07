@@ -128,9 +128,9 @@ export default function InvitationPage() {
             <EventInfo wedding={wedding} events={events} />
             <Schedule />
             <AlbumGallery photos={album} />
+            <RsvpForm slug={slug} />
             <WishBook slug={slug} wishes={wishes} onSent={loadWishes} />
             <GiftBox accounts={gifts} />
-            <RsvpForm slug={slug} />
           </main>
           <Footer />
         </div>
