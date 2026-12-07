@@ -23,7 +23,7 @@ export default function RsvpForm({ slug }: { slug: string }) {
     setLoading(true)
     try {
       await publicApi.sendRsvp(slug, { guestName: name.trim(), phone: phone.trim() || undefined, attending: attending === 'yes', guestCount })
-      setSuccess('Cảm ơn bạn đã xác nhận! Chúng tôi rất mong được đón bạn trong ngày cưới.')
+      setSuccess('Cảm ơn bạn đã xác nhận! Gia đình rất mong được đón tiếp bạn trong ngày cưới.')
       setSubmitted({ name: name.trim(), guestCount })
       setName(''); setPhone(''); setAttending('yes'); setGuestCount(1)
     } catch (err) {
