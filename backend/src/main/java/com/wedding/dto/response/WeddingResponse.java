@@ -22,6 +22,7 @@ public class WeddingResponse {
     private LocalTime receptionTime;
     private String venueName;
     private String venueAddress;
+    private String mapUrl;
     private String musicUrl;
     private String template;
     private String greetingMessage;

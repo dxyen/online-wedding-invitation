@@ -37,6 +37,7 @@ export const fallbackWedding: Wedding = {
   weddingDate: '2026-12-27',
   venueName: 'Tư gia',
   venueAddress: 'Thạnh Hưng, An Giang',
+  mapUrl: 'https://maps.app.goo.gl/DGPB7o7WHyMbqfGv9?g_st=ifm',
   ceremonyTime: '08:00',
   receptionTime: '09:00',
   invitationText:
@@ -67,7 +68,8 @@ export const fallbackGroomWedding: Wedding = {
   groomName: 'Xuân Yên',
   weddingDate: '2027-01-01',
   venueName: 'Tư gia',
-  venueAddress: 'Thạnh Hưng, An Giang',
+  venueAddress: 'Hòa Thuận, An Giang',
+  mapUrl: 'https://maps.app.goo.gl/cMCaBVEWuq1ozpsA8?g_st=ifm',
   ceremonyTime: '08:00',
   receptionTime: '10:00',
   invitationText:
@@ -81,8 +83,8 @@ export const fallbackGroomWedding: Wedding = {
     groomBio: 'Chú rể hiền lành, chân thành — một nửa còn lại của Thanh Trúc.'
   },
   events: [
-    { id: 3, title: 'Lễ Tân Hôn', time: '08:00', date: '01/01/2027', eventType: 'CEREMONY', description: 'Lễ tân hôn được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ.', venueName: 'Tư gia', venueAddress: 'Thạnh Hưng, An Giang' },
-    { id: 4, title: 'Tiệc Cưới', time: '10:00', date: '01/01/2027', eventType: 'RECEPTION', description: 'Tiệc mừng chung vui cùng gia đình và quan khách.', venueName: 'Tư gia', venueAddress: 'Thạnh Hưng, An Giang' }
+    { id: 3, title: 'Lễ Tân Hôn', time: '08:00', date: '01/01/2027', eventType: 'CEREMONY', description: 'Lễ tân hôn được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ.', venueName: 'Tư gia', venueAddress: 'Hòa Thuận, An Giang' },
+    { id: 4, title: 'Tiệc Cưới', time: '10:00', date: '01/01/2027', eventType: 'RECEPTION', description: 'Tiệc mừng chung vui cùng gia đình và quan khách.', venueName: 'Tư gia', venueAddress: 'Hòa Thuận, An Giang' }
   ]
 }
 

@@ -1,8 +1,17 @@
 import { useInView } from '../hooks/useInView'
 import type { Wedding, WeddingEvent } from '../lib/types'
+import { GROOM_SLUG } from '../lib/fallback'
 import SectionHeading from './SectionHeading'
 
 export const MAP_URL = 'https://maps.app.goo.gl/DGPB7o7WHyMbqfGv9?g_st=ifm'
+export const GROOM_MAP_URL = 'https://maps.app.goo.gl/cMCaBVEWuq1ozpsA8?g_st=ifm'
+
+// Link ban do cua dam cuoi: uu tien mapUrl tu API, neu chua co thi chon theo
+// ben (nha trai: Hoa Thuan — Cua hang VTNN Thanh Hung, V8FX+WH8).
+export function weddingMapUrl(wedding: Wedding): string {
+  if (wedding.mapUrl) return wedding.mapUrl
+  return wedding.slug === GROOM_SLUG ? GROOM_MAP_URL : MAP_URL
+}
 
 const VI_WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy']
 
@@ -54,6 +63,7 @@ function downloadIcs(wedding: Wedding, events: WeddingEvent[]) {
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Thanh Truc Xuan Yen//Wedding//VI'
   ]
+  const mapUrl = weddingMapUrl(wedding)
   events.forEach((ev) => {
     const date = toIsoDate(ev.eventDate || ev.date) || wedding.weddingDate
     const uid = `${(ev.title || 'event').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}@thanh-truc-xuan-yen`
@@ -65,7 +75,7 @@ function downloadIcs(wedding: Wedding, events: WeddingEvent[]) {
       `DTEND:${toUtc(date, ev.endTime || ev.time || '08:00')}`,
       `SUMMARY:${ev.title} ${wedding.brideName} & ${wedding.groomName}`,
       `LOCATION:${ev.location || wedding.venueName || 'Tư gia'} — ${ev.address || wedding.venueAddress || ''}`,
-      `DESCRIPTION:${ev.description || ''} Bản đồ: ${MAP_URL}`,
+      `DESCRIPTION:${ev.description || ''} Bản đồ: ${mapUrl}`,
       'END:VEVENT'
     )
   })
@@ -122,7 +132,7 @@ export default function EventInfo({ wedding, events }: { wedding: Wedding; event
           )
         })}
         <div className="inv-actions">
-          <a className="inv-btn inv-btn-small" href={MAP_URL} target="_blank" rel="noreferrer">Xem Bản Đồ</a>
+          <a className="inv-btn inv-btn-small" href={weddingMapUrl(wedding)} target="_blank" rel="noreferrer">Xem Bản Đồ</a>
           <button type="button" onClick={() => downloadIcs(wedding, display)} className="inv-btn inv-btn-small inv-btn-ghost">Thêm Vào Lịch</button>
         </div>
       </div>

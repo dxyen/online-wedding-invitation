@@ -35,6 +35,7 @@ export interface Wedding {
   weddingDate: string
   venueName: string
   venueAddress: string
+  mapUrl?: string
   ceremonyTime?: string
   receptionTime?: string
   invitationText?: string

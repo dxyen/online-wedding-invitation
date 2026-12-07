@@ -41,6 +41,11 @@ public class Wedding {
     @Column(length = 500)
     private String venueAddress;
 
+    // Link Google Maps cua dia diem (moi ben mot link): nha gai Thach Hung,
+    // nha trai Hoa Thuan (Cua hang VTNN Thanh Hung, Plus Code V8FX+WH8).
+    @Column(length = 500)
+    private String mapUrl;
+
     @Column(length = 500)
     private String musicUrl;
 

@@ -33,6 +33,10 @@ public class DataSeeder implements CommandLineRunner {
     private final WishRepository wishRepository;
     private final PasswordEncoder passwordEncoder;
 
+    // Link Google Maps cua tung ben (dia chi nha gai / nha trai).
+    private static final String BRIDE_MAP_URL = "https://maps.app.goo.gl/DGPB7o7WHyMbqfGv9?g_st=ifm";
+    private static final String GROOM_MAP_URL = "https://maps.app.goo.gl/cMCaBVEWuq1ozpsA8?g_st=ifm";
+
     public DataSeeder(UserRepository userRepository, WeddingRepository weddingRepository,
                       WishRepository wishRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
@@ -59,9 +63,10 @@ public class DataSeeder implements CommandLineRunner {
                     .title("Thanh Trúc & Xuân Yên")
                     .weddingDate(LocalDate.of(2026, 12, 27))
                     .ceremonyTime(LocalTime.of(8, 0))
-                    .receptionTime(LocalTime.of(8, 0))
+                    .receptionTime(LocalTime.of(9, 0))
                     .venueName("Tư gia")
                     .venueAddress("Thạnh Hưng, An Giang")
+                    .mapUrl(BRIDE_MAP_URL)
                     .template("thiep-cuoi-hien-dai")
                     .greetingMessage("Trân trọng kính mời quý khách đến dự lễ cưới của chúng tôi.")
                     .build();
@@ -135,7 +140,8 @@ public class DataSeeder implements CommandLineRunner {
                     .ceremonyTime(LocalTime.of(8, 0))
                     .receptionTime(LocalTime.of(10, 0))
                     .venueName("Tư gia")
-                    .venueAddress("Thạnh Hưng, An Giang")
+                    .venueAddress("Hòa Thuận, An Giang")
+                    .mapUrl(GROOM_MAP_URL)
                     .template("thiep-cuoi-hien-dai")
                     .greetingMessage("Trân trọng kính mời quý khách đến dự lễ cưới của chúng tôi.")
                     .build();
@@ -153,13 +159,13 @@ public class DataSeeder implements CommandLineRunner {
                     .wedding(groomWedding).title("Lễ Tân Hôn").eventType("CEREMONY")
                     .eventDate(LocalDate.of(2027, 1, 1)).startTime(LocalTime.of(8, 0))
                     .endTime(LocalTime.of(8, 30))
-                    .location("Tư gia").address("Thạnh Hưng, An Giang")
+                    .location("Tư gia").address("Hòa Thuận, An Giang")
                     .description("Lễ tân hôn được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ.").sortOrder(1).build());
             groomWedding.getEvents().add(WeddingEvent.builder()
                     .wedding(groomWedding).title("Tiệc Cưới").eventType("RECEPTION")
                     .eventDate(LocalDate.of(2027, 1, 1)).startTime(LocalTime.of(10, 0))
                     .endTime(LocalTime.of(12, 30))
-                    .location("Tư gia").address("Thạnh Hưng, An Giang")
+                    .location("Tư gia").address("Hòa Thuận, An Giang")
                     .description("Tiệc mừng chung vui cùng gia đình và quan khách.").sortOrder(2).build());
 
             groomWedding.getTimelineItems().add(TimelineItem.builder()
@@ -194,6 +200,29 @@ public class DataSeeder implements CommandLineRunner {
 
             weddingRepository.save(groomWedding);
         }
+
+        // Sua du lieu cu cho DB da seed tu truoc: dam cuoi nha gai co
+        // receptionTime 08:00 (le ra 09:00 — lich trinh suy ra tu gio nay)
+        // va chua co mapUrl; thiep nha trai seed truoc co dia chi Thach Hung
+        // cu. Cap nhat neu khac de du lieu dung ngay ca khi hang da co.
+        weddingRepository.findBySlug("thanh-truc-xuan-yen").ifPresent(bw -> {
+            boolean touched = false;
+            if (bw.getReceptionTime() == null || !LocalTime.of(9, 0).equals(bw.getReceptionTime())) {
+                bw.setReceptionTime(LocalTime.of(9, 0));
+                touched = true;
+            }
+            if (!BRIDE_MAP_URL.equals(bw.getMapUrl())) { bw.setMapUrl(BRIDE_MAP_URL); touched = true; }
+            if (touched) weddingRepository.save(bw);
+        });
+        weddingRepository.findBySlug("thanh-truc-xuan-yen-nha-trai").ifPresent(gw -> {
+            boolean touched = false;
+            if (!GROOM_MAP_URL.equals(gw.getMapUrl())) { gw.setMapUrl(GROOM_MAP_URL); touched = true; }
+            if (!"Hòa Thuận, An Giang".equals(gw.getVenueAddress())) { gw.setVenueAddress("Hòa Thuận, An Giang"); touched = true; }
+            for (WeddingEvent ev : gw.getEvents()) {
+                if (!"Hòa Thuận, An Giang".equals(ev.getAddress())) { ev.setAddress("Hòa Thuận, An Giang"); touched = true; }
+            }
+            if (touched) weddingRepository.save(gw);
+        });
 
         // Sổ lưu bút: 3 lời chúc như bản app (cô dâu, chú rể, Phương Thảo).
         // Chạy riêng khi bảng wishes còn trống nên cũng bổ sung cho DB đã seed

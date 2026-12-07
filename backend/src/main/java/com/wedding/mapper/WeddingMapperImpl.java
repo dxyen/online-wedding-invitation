@@ -20,7 +20,7 @@ public class WeddingMapperImpl implements WeddingMapper {
                 .id(wedding.getId()).slug(wedding.getSlug()).title(wedding.getTitle())
                 .weddingDate(wedding.getWeddingDate()).ceremonyTime(wedding.getCeremonyTime())
                 .receptionTime(wedding.getReceptionTime()).venueName(wedding.getVenueName())
-                .venueAddress(wedding.getVenueAddress()).musicUrl(wedding.getMusicUrl())
+                .venueAddress(wedding.getVenueAddress()).mapUrl(wedding.getMapUrl()).musicUrl(wedding.getMusicUrl())
                 .template(wedding.getTemplate()).greetingMessage(wedding.getGreetingMessage())
                 .couple(toResponse(wedding.getCouple()))
                 .events(events).giftAccounts(gifts)
