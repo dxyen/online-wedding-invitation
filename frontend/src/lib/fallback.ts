@@ -57,6 +57,37 @@ export const fallbackWedding: Wedding = {
 
 export const fallbackEvents: WeddingEvent[] = fallbackWedding.events || []
 
+// Thiep nha trai (groom) DUNG KHI API CHUA CO — vd backend cu chua seed
+// thiep nha trai thi /w/thanh-truc-xuan-yen-nha-trai van hien dung
+// Le Tan Hon 1/1/2027 thay vi roi ve thiep nha gai.
+export const fallbackGroomWedding: Wedding = {
+  id: 2,
+  slug: GROOM_SLUG,
+  brideName: 'Thanh Trúc',
+  groomName: 'Xuân Yên',
+  weddingDate: '2027-01-01',
+  venueName: 'Tư gia',
+  venueAddress: 'Thạnh Hưng, An Giang',
+  ceremonyTime: '08:00',
+  receptionTime: '10:00',
+  invitationText:
+    'Trân trọng kính mời Quý khách đến dự Lễ Tân Hôn và Tiệc Cưới của chúng tôi. Sự hiện diện của Quý khách là niềm vinh hạnh và món quà ý nghĩa nhất dành cho hai gia đình.',
+  couple: {
+    brideName: 'Thanh Trúc',
+    groomName: 'Xuân Yên',
+    brideParents: 'Ông: … · Bà: …',
+    groomParents: 'Ông: … · Bà: …',
+    brideBio: 'Cô dâu xinh đẹp, dịu dàng — một nửa yêu thương của Xuân Yên.',
+    groomBio: 'Chú rể hiền lành, chân thành — một nửa còn lại của Thanh Trúc.'
+  },
+  events: [
+    { id: 3, title: 'Lễ Tân Hôn', time: '08:00', date: '01/01/2027', eventType: 'CEREMONY', description: 'Lễ tân hôn được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ.', venueName: 'Tư gia', venueAddress: 'Thạnh Hưng, An Giang' },
+    { id: 4, title: 'Tiệc Cưới', time: '10:00', date: '01/01/2027', eventType: 'RECEPTION', description: 'Tiệc mừng chung vui cùng gia đình và quan khách.', venueName: 'Tư gia', venueAddress: 'Thạnh Hưng, An Giang' }
+  ]
+}
+
+export const fallbackGroomEvents: WeddingEvent[] = fallbackGroomWedding.events || []
+
 export const fallbackTimeline: TimelineItem[] = [
   { id: 1, title: 'Lần đầu gặp nhau', date: '2021', description: 'Một buổi chiều tình cờ, hai người xa lạ bỗng trở nên quen thuộc.', imageUrl: 'https://picsum.photos/seed/love1/800/600' },
   { id: 2, title: 'Lời tỏ tình', date: '2022', description: 'Dưới ánh đèn vàng, Xuân Yên nói lời yêu thương đầu tiên.', imageUrl: 'https://picsum.photos/seed/love2/800/600' },

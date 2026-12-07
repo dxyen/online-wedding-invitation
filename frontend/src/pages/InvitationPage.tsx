@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { publicApi } from '../lib/api'
-import { fallbackAlbum, fallbackEvents, fallbackGiftAccounts, fallbackWedding, fallbackWishes, handleImgError } from '../lib/fallback'
+import { GROOM_SLUG, fallbackAlbum, fallbackEvents, fallbackGiftAccounts, fallbackGroomEvents, fallbackGroomWedding, fallbackWedding, fallbackWishes, handleImgError } from '../lib/fallback'
 import type { AlbumPhoto, GiftAccount, Wedding, WeddingEvent, Wish } from '../lib/types'
 import Cover from '../components/Cover'
 import Petals from '../components/Petals'
@@ -21,9 +21,14 @@ export default function InvitationPage() {
   const { slug = 'thanh-truc-xuan-yen' } = useParams()
   const [opened, setOpened] = useState(false)
   const [loading, setLoading] = useState(true)
-  const [wedding, setWedding] = useState<Wedding>(fallbackWedding)
+  // Du lieu mau chon theo slug ngay tu dau: thiep nha trai dung mau nha trai
+  // (Le Tan Hon 1/1/2027), khong roi ve mau nha gai khi API chua co.
+  const isGroom = slug === GROOM_SLUG
+  const fbWedding = isGroom ? fallbackGroomWedding : fallbackWedding
+  const fbEvents = isGroom ? fallbackGroomEvents : fallbackEvents
+  const [wedding, setWedding] = useState<Wedding>(fbWedding)
   const [album, setAlbum] = useState<AlbumPhoto[]>(fallbackAlbum)
-  const [events, setEvents] = useState<WeddingEvent[]>(fallbackEvents)
+  const [events, setEvents] = useState<WeddingEvent[]>(fbEvents)
   const [wishes, setWishes] = useState<Wish[]>(fallbackWishes)
   const [gifts, setGifts] = useState<GiftAccount[]>(fallbackGiftAccounts)
   const musicRef = useRef<MusicToggleHandle | null>(null)
@@ -43,10 +48,12 @@ export default function InvitationPage() {
       publicApi.getGiftAccounts(slug).catch(() => null)
     ])
     if (w) setWedding(w)
+    else setWedding(fbWedding)
     // Chi nhan mang: neu mot endpoint list tra ve dang khac (vd object do
     // backend loi) thi bo qua thay vi set state roi trang trang do .map.
     if (Array.isArray(a)) setAlbum(a)
     if (Array.isArray(e)) setEvents(e)
+    else if (!w) setEvents(fbEvents)
     if (Array.isArray(ws)) setWishes(ws)
     if (Array.isArray(g)) setGifts(g)
   }
@@ -77,10 +84,9 @@ export default function InvitationPage() {
 
   if (loading) return <LoadingSpinner />
 
-  // Banner "API chưa kết nối" chỉ hiện khi đang hiển thị dữ liệu mẫu của
-  // thiệp chính — tức wedding vẫn là object fallback ban đầu, chưa từng
-  // tải thật được.
-  const isFallback = wedding === fallbackWedding
+  // Banner "API chưa kết nối" chỉ hiện khi đang hiển thị dữ liệu mẫu —
+  // tức wedding vẫn là object fallback ban đầu, chưa từng tải thật được.
+  const isFallback = wedding === fallbackWedding || wedding === fallbackGroomWedding
   const coverPhoto = album[0]?.imageUrl
   const heroPhoto = album[1]?.imageUrl
 
