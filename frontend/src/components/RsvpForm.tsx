@@ -70,9 +70,6 @@ export default function RsvpForm({ slug }: { slug: string }) {
                 <button type="button" aria-pressed={attending === 'yes'} onClick={() => setAttending('yes')} className="inv-pill">✓ Sẽ tham dự</button>
                 <button type="button" aria-pressed={attending === 'no'} onClick={() => setAttending('no')} className="inv-pill">Rất tiếc, không thể đến</button>
               </div>
-              {attending === 'no' && (
-                <p className="inv-note">Cảm ơn bạn đã phản hồi! Hẹn gặp bạn vào dịp khác nhé.</p>
-              )}
             </div>
             <div>
               <label className="inv-label" htmlFor="rsvp-count">Số lượng khách đi cùng</label>
