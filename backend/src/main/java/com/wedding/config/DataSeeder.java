@@ -13,9 +13,12 @@ import java.time.LocalTime;
 
 /**
  * Seeds the DB only when it is empty.
- * Admin credentials: admin@wedding.local / Admin@123 — the password is
- * hashed here at runtime with BCrypt PasswordEncoder; no plaintext password
- * and no fabricated hash is stored anywhere in source or SQL.
+ * Admin accounts (only 2): yendx (Xuan Yen) and trucvtt (Thanh Truc),
+ * both with password 08102002 — hashed here at runtime with BCrypt
+ * PasswordEncoder; only the hash is stored in the DB. Login uses the
+ * account name (no @email needed). Any other admin account
+ * (e.g. the old admin@wedding.local) is removed on startup so that
+ * only these two accounts remain.
  * Seed wedding: Thanh Truc &amp; Xuan Yen, slug thanh-truc-xuan-yen,
  * 27/12/2026, Le Thanh Hon 08:00 va Tiec Cuoi 08:30 (don khach 08:00),
  * tai tu gia — Thach Hung, An Giang (ban do: https://maps.app.goo.gl/DGPB7o7WHyMbqfGv9).
@@ -41,16 +44,14 @@ public class DataSeeder implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
-        if (userRepository.count() == 0) {
-            User admin = User.builder()
-                    .email("admin@wedding.local")
-                    .password(passwordEncoder.encode("Admin@123"))
-                    .fullName("Wedding Admin")
-                    .role("ROLE_ADMIN")
-                    .enabled(true)
-                    .build();
-            userRepository.save(admin);
-        }
+        // Chi co 2 tai khoan admin duy nhat: yendx (Xuan Yen) va trucvtt (Thanh Truc),
+        // cung mat khau 08102002. Tao neu chua co; xoa cac tai khoan khac
+        // (vd admin@wedding.local cu) de chi con 2 tai khoan nay.
+        ensureAdmin("yendx", "Xuân Yên");
+        ensureAdmin("trucvtt", "Thanh Trúc");
+        userRepository.findAll().stream()
+                .filter(u -> !"yendx".equals(u.getEmail()) && !"trucvtt".equals(u.getEmail()))
+                .forEach(userRepository::delete);
 
         if (weddingRepository.count() == 0) {
             Wedding wedding = Wedding.builder()
@@ -140,6 +141,18 @@ public class DataSeeder implements CommandLineRunner {
                         .message("Trúc xinh quá đi! Chúc hai bạn một đời bình an, nắm tay nhau đi hết những mùa hoa.")
                         .approved(true).createdAt(LocalDateTime.of(2025, 10, 20, 10, 0)).build());
             });
+        }
+    }
+
+    private void ensureAdmin(String username, String fullName) {
+        if (userRepository.findByEmail(username).isEmpty()) {
+            userRepository.save(User.builder()
+                    .email(username)
+                    .password(passwordEncoder.encode("08102002"))
+                    .fullName(fullName)
+                    .role("ROLE_ADMIN")
+                    .enabled(true)
+                    .build());
         }
     }
 }
