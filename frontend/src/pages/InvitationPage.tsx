@@ -43,10 +43,12 @@ export default function InvitationPage() {
       publicApi.getGiftAccounts(slug).catch(() => null)
     ])
     if (w) setWedding(w)
-    if (a) setAlbum(a)
-    if (e) setEvents(e)
-    if (ws) setWishes(ws)
-    if (g) setGifts(g)
+    // Chi nhan mang: neu mot endpoint list tra ve dang khac (vd object do
+    // backend loi) thi bo qua thay vi set state roi trang trang do .map.
+    if (Array.isArray(a)) setAlbum(a)
+    if (Array.isArray(e)) setEvents(e)
+    if (Array.isArray(ws)) setWishes(ws)
+    if (Array.isArray(g)) setGifts(g)
   }
 
   // Bấm "Mở Thiệp" là cử chỉ người dùng: phát nhạc nền ngay trong handler

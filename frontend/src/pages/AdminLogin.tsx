@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { authApi } from '../lib/api'
-import { getErrorMessage } from '../lib/api'
 
 export default function AdminLogin() {
   const navigate = useNavigate()
@@ -19,8 +18,11 @@ export default function AdminLogin() {
       const res = await authApi.login(email.trim(), password)
       localStorage.setItem('token', res.token)
       navigate('/admin', { replace: true })
-    } catch (err) {
-      setError(getErrorMessage(err, 'Đăng nhập thất bại. Kiểm tra lại tên đăng nhập/mật khẩu.'))
+    } catch {
+      // Backend tra ve "Invalid email or password" (tieng Anh) khi sai mat
+      // khau; luon hien thong bao tieng Viet cho nguoi dung thay vi hien
+      // nguyen van thong bao cua server.
+      setError('Đăng nhập thất bại. Kiểm tra lại tên đăng nhập/mật khẩu.')
     } finally { setLoading(false) }
   }
 

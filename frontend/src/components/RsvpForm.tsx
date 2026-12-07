@@ -19,11 +19,14 @@ export default function RsvpForm({ slug }: { slug: string }) {
     setError(''); setSuccess('')
     if (!name.trim()) { setError('Bạn vui lòng cho chúng mình biết họ tên nhé.'); return }
     if (!attending) { setError('Vui lòng chọn bạn có tham dự hay không.'); return }
-    if (guestCount < 1 || guestCount > 4) { setError('Số khách phải từ 1 đến 4 người.'); return }
+    const isAttending = attending === 'yes'
+    // Chi kiem tra so khach khi tham du; nguoi khong den khong co so khach.
+    if (isAttending && (guestCount < 1 || guestCount > 4)) { setError('Số khách phải từ 1 đến 4 người.'); return }
     setLoading(true)
     try {
-      const isAttending = attending === 'yes'
-      await publicApi.sendRsvp(slug, { guestName: name.trim(), phone: phone.trim() || undefined, attending: isAttending, guestCount })
+      // Nguoi khong den gui guestCount = 1 (backend bat buoc >= 1) de khong
+      // luu nham so khach cu da chon truoc khi doi sang "khong the den".
+      await publicApi.sendRsvp(slug, { guestName: name.trim(), phone: phone.trim() || undefined, attending: isAttending, guestCount: isAttending ? guestCount : 1 })
       setSuccess(isAttending
         ? 'Cảm ơn bạn đã xác nhận! Gia đình rất mong được đón tiếp bạn trong ngày cưới.'
         : 'Cảm ơn bạn đã xác nhận! Hẹn gặp bạn vào dịp khác nhé.')

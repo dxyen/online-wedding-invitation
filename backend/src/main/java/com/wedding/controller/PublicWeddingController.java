@@ -68,6 +68,6 @@ public class PublicWeddingController {
     public ResponseEntity<ApiResponse<WishResponse>> createWish(@PathVariable String slug,
                                                                 @Valid @RequestBody WishRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.ok("Wish received and pending approval", wishService.create(slug, request)));
+                .body(ApiResponse.ok("Wish received", wishService.create(slug, request)));
     }
 }

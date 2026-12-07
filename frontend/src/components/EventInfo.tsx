@@ -31,7 +31,7 @@ function formatEventDateParts(ev: WeddingEvent, wedding: Wedding): { weekday: st
 }
 
 function downloadIcs(wedding: Wedding) {
-  // Hai sự kiện riêng như hai thẻ trên trang: Lễ 08:00–08:30, Tiệc 08:30–11:00
+  // Hai sự kiện riêng như hai thẻ trên trang: Lễ 08:00–08:30, Tiệc 09:00–11:30
   // (giờ UTC = giờ Việt Nam − 7). DTSTAMP/PRODID/tên file giữ nguyên.
   const ics = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Thanh Truc Xuan Yen//Wedding//VI',
