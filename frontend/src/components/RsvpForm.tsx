@@ -22,8 +22,11 @@ export default function RsvpForm({ slug }: { slug: string }) {
     if (guestCount < 1 || guestCount > 4) { setError('Số khách phải từ 1 đến 4 người.'); return }
     setLoading(true)
     try {
-      await publicApi.sendRsvp(slug, { guestName: name.trim(), phone: phone.trim() || undefined, attending: attending === 'yes', guestCount })
-      setSuccess('Cảm ơn bạn đã xác nhận! Gia đình rất mong được đón tiếp bạn trong ngày cưới.')
+      const isAttending = attending === 'yes'
+      await publicApi.sendRsvp(slug, { guestName: name.trim(), phone: phone.trim() || undefined, attending: isAttending, guestCount })
+      setSuccess(isAttending
+        ? 'Cảm ơn bạn đã xác nhận! Gia đình rất mong được đón tiếp bạn trong ngày cưới.'
+        : 'Cảm ơn bạn đã xác nhận! Hẹn gặp bạn vào dịp khác nhé.')
       setSubmitted({ name: name.trim(), guestCount })
       setName(''); setPhone(''); setAttending('yes'); setGuestCount(1)
     } catch (err) {
@@ -67,6 +70,9 @@ export default function RsvpForm({ slug }: { slug: string }) {
                 <button type="button" aria-pressed={attending === 'yes'} onClick={() => setAttending('yes')} className="inv-pill">✓ Sẽ tham dự</button>
                 <button type="button" aria-pressed={attending === 'no'} onClick={() => setAttending('no')} className="inv-pill">Rất tiếc, không thể đến</button>
               </div>
+              {attending === 'no' && (
+                <p className="inv-note">Cảm ơn bạn đã phản hồi! Hẹn gặp bạn vào dịp khác nhé.</p>
+              )}
             </div>
             <div>
               <label className="inv-label" htmlFor="rsvp-count">Số lượng khách đi cùng</label>

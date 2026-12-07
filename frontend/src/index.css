@@ -215,6 +215,7 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
 }
 .inv-pill[aria-pressed="true"] { background: var(--brown); color: #fff8ee; border-color: var(--brown); }
 .inv-error { color: #a34a3f; font-size: 12px; font-weight: 300; margin-top: 12px; }
+.inv-note { color: var(--ink-soft); font-size: 13px; font-weight: 400; margin-top: 10px; }
 .inv-done { background: #f4ecdc; border: 1px solid var(--tan-soft); border-radius: 14px; padding: 20px; margin-top: 22px; text-align: center; }
 .inv-done-big { font-family: 'Dancing Script', cursive; font-size: 30px; color: var(--brown); }
 .inv-done-heart { display: block; margin: 0 auto 8px; }
