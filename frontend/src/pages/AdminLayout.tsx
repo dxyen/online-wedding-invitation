@@ -1,12 +1,9 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 
+// Trang quản trị chỉ còn 2 mục: Xác nhận tham dự (RSVP) và Lời chúc.
 const LINKS = [
-  { to: '/admin', label: 'Tổng quan', end: true },
-  { to: '/admin/wedding', label: 'Thiệp cưới' },
-  { to: '/admin/guests', label: 'Khách mời' },
   { to: '/admin/rsvps', label: 'Xác nhận (RSVP)' },
-  { to: '/admin/wishes', label: 'Lời chúc' },
-  { to: '/admin/album', label: 'Album' }
+  { to: '/admin/wishes', label: 'Lời chúc' }
 ]
 
 export default function AdminLayout() {
@@ -24,7 +21,7 @@ export default function AdminLayout() {
         </div>
         <nav className="mx-auto flex max-w-6xl flex-wrap gap-1 px-4 pb-3">
           {LINKS.map((l) => (
-            <NavLink key={l.to} to={l.to} end={l.end} className={({ isActive }) => `rounded-full px-4 py-2 text-sm font-medium ${isActive ? 'bg-brown text-cream' : 'text-brown hover:bg-cream-dark'}`}>
+            <NavLink key={l.to} to={l.to} className={({ isActive }) => `rounded-full px-4 py-2 text-sm font-medium ${isActive ? 'bg-brown text-cream' : 'text-brown hover:bg-cream-dark'}`}>
               {l.label}
             </NavLink>
           ))}

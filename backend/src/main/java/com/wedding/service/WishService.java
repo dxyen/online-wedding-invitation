@@ -12,5 +12,6 @@ public interface WishService {
     WishResponse getById(Long id);
     WishResponse approve(Long id);
     WishResponse reject(Long id);
+    WishResponse update(Long id, WishRequest request);
     void delete(Long id);
 }

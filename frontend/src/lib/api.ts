@@ -94,9 +94,10 @@ export const adminApi = {
   listEvents: (id: number | string) => api.get<WeddingEvent[]>(`/admin/weddings/${id}/events`).then((r) => r.data),
   listGiftAccounts: (id: number | string) => api.get<GiftAccount[]>(`/admin/weddings/${id}/gift-accounts`).then((r) => r.data),
   listGuests: () => api.get<unknown[]>('/admin/guests').then((r) => r.data),
-  listRsvps: () => api.get<unknown[]>('/admin/rsvps').then((r) => r.data),
-  listWishes: () => api.get<Wish[]>('/admin/wishes').then((r) => r.data),
+  listRsvps: (weddingId: number | string) => api.get<unknown[]>('/admin/rsvps', { params: { weddingId } }).then((r) => r.data),
+  listWishes: (weddingId: number | string) => api.get<Wish[]>('/admin/wishes', { params: { weddingId } }).then((r) => r.data),
   approveWish: (id: number | string) => api.put(`/admin/wishes/${id}/approve`).then((r) => r.data),
   rejectWish: (id: number | string) => api.put(`/admin/wishes/${id}/reject`).then((r) => r.data),
+  updateWish: (id: number | string, body: WishRequest) => api.put(`/admin/wishes/${id}`, body).then((r) => r.data),
   deleteWish: (id: number | string) => api.delete(`/admin/wishes/${id}`).then((r) => r.data)
 }

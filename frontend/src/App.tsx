@@ -2,12 +2,8 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import InvitationPage from './pages/InvitationPage'
 import AdminLogin from './pages/AdminLogin'
 import AdminLayout from './pages/AdminLayout'
-import AdminDashboard from './pages/AdminDashboard'
-import AdminWedding from './pages/AdminWedding'
-import AdminGuests from './pages/AdminGuests'
 import AdminRsvps from './pages/AdminRsvps'
 import AdminWishes from './pages/AdminWishes'
-import AdminAlbum from './pages/AdminAlbum'
 import type { ReactElement } from 'react'
 
 function RequireAuth({ children }: { children: ReactElement }) {
@@ -34,12 +30,10 @@ export default function App() {
       <Route path="/w/:slug" element={<InvitationPage />} />
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin" element={<RequireAuth><AdminLayout /></RequireAuth>}>
-        <Route index element={<AdminDashboard />} />
-        <Route path="wedding" element={<AdminWedding />} />
-        <Route path="guests" element={<AdminGuests />} />
+        <Route index element={<Navigate to="rsvps" replace />} />
         <Route path="rsvps" element={<AdminRsvps />} />
         <Route path="wishes" element={<AdminWishes />} />
-        <Route path="album" element={<AdminAlbum />} />
+        <Route path="*" element={<Navigate to="/admin/rsvps" replace />} />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>

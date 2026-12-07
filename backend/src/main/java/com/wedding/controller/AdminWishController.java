@@ -1,8 +1,10 @@
 package com.wedding.controller;
 
+import com.wedding.dto.request.WishRequest;
 import com.wedding.dto.response.ApiResponse;
 import com.wedding.dto.response.WishResponse;
 import com.wedding.service.WishService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,6 +34,12 @@ public class AdminWishController {
     @PutMapping("/{id}/reject")
     public ResponseEntity<ApiResponse<WishResponse>> reject(@PathVariable Long id) {
         return ResponseEntity.ok(ApiResponse.ok("Wish rejected", wishService.reject(id)));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ApiResponse<WishResponse>> update(@PathVariable Long id,
+                                                            @Valid @RequestBody WishRequest request) {
+        return ResponseEntity.ok(ApiResponse.ok("Wish updated", wishService.update(id, request)));
     }
 
     @DeleteMapping("/{id}")

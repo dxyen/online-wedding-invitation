@@ -9,7 +9,8 @@ export default function AdminRsvps() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   useEffect(() => {
-    adminApi.listRsvps()
+    adminApi.listWeddings()
+      .then((list) => (list.length > 0 ? adminApi.listRsvps(list[0].id) : Promise.resolve([] as unknown[])))
       .then((data) => setRows(data as Rsvp[]))
       .catch((err) => setError(getErrorMessage(err, 'Không tải được danh sách RSVP.')))
       .finally(() => setLoading(false))

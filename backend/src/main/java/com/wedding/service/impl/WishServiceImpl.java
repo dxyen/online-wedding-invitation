@@ -78,6 +78,14 @@ public class WishServiceImpl implements WishService {
     }
 
     @Override
+    public WishResponse update(Long id, WishRequest request) {
+        Wish wish = findOrThrow(id);
+        wish.setSenderName(request.getSenderName());
+        wish.setMessage(request.getMessage());
+        return mapper.toResponse(wishRepository.save(wish));
+    }
+
+    @Override
     public void delete(Long id) {
         wishRepository.delete(findOrThrow(id));
     }
