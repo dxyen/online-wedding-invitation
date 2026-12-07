@@ -11,6 +11,7 @@ import EventInfo from '../components/EventInfo'
 import Schedule from '../components/Schedule'
 import AlbumGallery from '../components/AlbumGallery'
 import GiftBox from '../components/GiftBox'
+import RsvpForm from '../components/RsvpForm'
 import WishBook from '../components/WishBook'
 import MusicToggle, { type MusicToggleHandle } from '../components/MusicToggle'
 import Footer from '../components/Footer'
@@ -129,6 +130,7 @@ export default function InvitationPage() {
             <AlbumGallery photos={album} />
             <WishBook slug={slug} wishes={wishes} onSent={loadWishes} />
             <GiftBox accounts={gifts} />
+            <RsvpForm slug={slug} />
           </main>
           <Footer />
         </div>
