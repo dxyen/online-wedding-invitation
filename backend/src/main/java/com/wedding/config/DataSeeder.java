@@ -123,6 +123,78 @@ public class DataSeeder implements CommandLineRunner {
             weddingRepository.save(wedding);
         }
 
+        // Thiep nha trai (groom's side): cung cap doi, cung mau — chi khac
+        // ngay/gio va ten le. Lech 1/1/2027 (Thu Sau): Le Tan Hon 08:00–08:30,
+        // Tiec Cuoi 10:00–12:30. Chay rieng khi slug chua co nen cung seed duoc
+        // cho DB da co thiep nha gai tu truoc.
+        if (weddingRepository.findBySlug("thanh-truc-xuan-yen-nha-trai").isEmpty()) {
+            Wedding groomWedding = Wedding.builder()
+                    .slug("thanh-truc-xuan-yen-nha-trai")
+                    .title("Thanh Trúc & Xuân Yên")
+                    .weddingDate(LocalDate.of(2027, 1, 1))
+                    .ceremonyTime(LocalTime.of(8, 0))
+                    .receptionTime(LocalTime.of(10, 0))
+                    .venueName("Tư gia")
+                    .venueAddress("Thạnh Hưng, An Giang")
+                    .template("thiep-cuoi-hien-dai")
+                    .greetingMessage("Trân trọng kính mời quý khách đến dự lễ cưới của chúng tôi.")
+                    .build();
+
+            Couple groomCouple = Couple.builder()
+                    .wedding(groomWedding)
+                    .brideName("Thanh Trúc")
+                    .groomName("Xuân Yên")
+                    .monogram("T ♥ Y")
+                    .displayName("Thanh Trúc & Xuân Yên")
+                    .build();
+            groomWedding.setCouple(groomCouple);
+
+            groomWedding.getEvents().add(WeddingEvent.builder()
+                    .wedding(groomWedding).title("Lễ Tân Hôn").eventType("CEREMONY")
+                    .eventDate(LocalDate.of(2027, 1, 1)).startTime(LocalTime.of(8, 0))
+                    .endTime(LocalTime.of(8, 30))
+                    .location("Tư gia").address("Thạnh Hưng, An Giang")
+                    .description("Lễ tân hôn được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ.").sortOrder(1).build());
+            groomWedding.getEvents().add(WeddingEvent.builder()
+                    .wedding(groomWedding).title("Tiệc Cưới").eventType("RECEPTION")
+                    .eventDate(LocalDate.of(2027, 1, 1)).startTime(LocalTime.of(10, 0))
+                    .endTime(LocalTime.of(12, 30))
+                    .location("Tư gia").address("Thạnh Hưng, An Giang")
+                    .description("Tiệc mừng chung vui cùng gia đình và quan khách.").sortOrder(2).build());
+
+            groomWedding.getTimelineItems().add(TimelineItem.builder()
+                    .wedding(groomWedding).title("Lần đầu gặp nhau")
+                    .description("Câu chuyện của Thanh Trúc & Xuân Yên bắt đầu từ đây.")
+                    .sortOrder(1).build());
+            groomWedding.getTimelineItems().add(TimelineItem.builder()
+                    .wedding(groomWedding).title("Lời cầu hôn")
+                    .description("Và rồi một ngày, Xuân Yên đã ngỏ lời.")
+                    .sortOrder(2).build());
+            groomWedding.getTimelineItems().add(TimelineItem.builder()
+                    .wedding(groomWedding).title("Ngày cưới 01/01/2027")
+                    .description("Chúng tôi chính thức về chung một nhà.")
+                    .eventDate(LocalDate.of(2027, 1, 1)).sortOrder(3).build());
+
+            groomWedding.getAlbumPhotos().add(AlbumPhoto.builder()
+                    .wedding(groomWedding).imageUrl("https://www.aylesburyvale.biz/wp-content/uploads/2021/05/couple-wed.png").caption("Thanh Trúc & Xuân Yên").sortOrder(1).build());
+            groomWedding.getAlbumPhotos().add(AlbumPhoto.builder()
+                    .wedding(groomWedding).imageUrl("https://cdn.prod.website-files.com/664d394ae6b5833c6ed82777/69717dbe6e831ed276d4c20b_thumb.jpg").caption("Khoảnh khắc yêu thương").sortOrder(2).build());
+
+            // Tai khoan hop qua THẬT (TPBank, VietQR) — giong thiep nha gai.
+            groomWedding.getGiftAccounts().add(GiftAccount.builder()
+                    .wedding(groomWedding).accountHolder("VO THI THANH TRUC").bankName("TPBank")
+                    .accountNumber("0000 0846 416").side("BRIDE")
+                    .qrPayload("0002010102111531397007040052044600000000084641638550010A000000727012500069704230111000008464160208QRIBFTTA5204513753037045802VN5917VO THI THANH TRUC6006Ha Noi8707CLASSIC63040E47")
+                    .sortOrder(1).build());
+            groomWedding.getGiftAccounts().add(GiftAccount.builder()
+                    .wedding(groomWedding).accountHolder("DO XUAN YEN").bankName("TPBank")
+                    .accountNumber("3719 1472 484").side("GROOM")
+                    .qrPayload("0002010102111531397007040052044600003719147248438530010A000000727012300069704230109doxuanyen0208QRIBFTTA5204513753037045802VN5911DO XUAN YEN6006Ha Noi8707CLASSIC63045EFF")
+                    .sortOrder(2).build());
+
+            weddingRepository.save(groomWedding);
+        }
+
         // Sổ lưu bút: 3 lời chúc như bản app (cô dâu, chú rể, Phương Thảo).
         // Chạy riêng khi bảng wishes còn trống nên cũng bổ sung cho DB đã seed
         // từ trước (khi backend khởi động lại sau khi pull).

@@ -84,6 +84,18 @@ export default function InvitationPage() {
   const coverPhoto = album[0]?.imageUrl
   const heroPhoto = album[1]?.imageUrl
 
+  // Ngay cuoi hien dong tren hero: tinh tu weddingDate + ceremonyTime de
+  // cung mot trang dung duoc cho ca thiep nha gai (27/12/2026) va nha trai
+  // (1/1/2027) thay vi ghi cung nhu truoc.
+  const heroDate = (() => {
+    const m = (wedding.weddingDate || '').match(/^(\d{4})-(\d{2})-(\d{2})$/)
+    if (!m) return { weekday: 'Chủ Nhật', day: '27', month: 12, year: 2026 }
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
+    const weekdays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy']
+    return { weekday: weekdays[d.getDay()], day: String(d.getDate()), month: d.getMonth() + 1, year: d.getFullYear() }
+  })()
+  const heroTime = (wedding.ceremonyTime || '08:00').slice(0, 5)
+
   // MusicToggle nằm ngoài nhánh điều kiện nên chỉ có một instance duy nhất:
   // thẻ <audio> không bị unmount khi chuyển từ Cover sang nội dung thiệp.
   // Dock nhạc chỉ hiện sau khi bấm "Mở Thiệp" (như bản artifact).
@@ -112,9 +124,9 @@ export default function InvitationPage() {
                 <span className="line" />
               </div>
               <div className="hero-date">
-                <span className="hero-side">Chủ Nhật<br />08:00</span>
-                <span className="hero-day">27</span>
-                <span className="hero-side">Tháng 12<br />2026</span>
+                <span className="hero-side">{heroDate.weekday}<br />{heroTime}</span>
+                <span className="hero-day">{heroDate.day}</span>
+                <span className="hero-side">Tháng {heroDate.month}<br />{heroDate.year}</span>
               </div>
               <div className="wood-frame">
                 <div className="wood-inner">
@@ -126,9 +138,9 @@ export default function InvitationPage() {
               <p className="sub">"6 năm yêu nhau đưa Trúc và Yên về chung một điểm đến để từ hôm nay viết tiếp câu chuyện <i>trọn đời</i>."</p>
             </section>
             <Countdown targetDate={`${wedding.weddingDate}T${wedding.ceremonyTime || '08:00'}:00`} />
-            <Invitation wedding={wedding} />
+            <Invitation wedding={wedding} events={events} />
             <EventInfo wedding={wedding} events={events} />
-            <Schedule />
+            <Schedule wedding={wedding} />
             <AlbumGallery photos={album} />
             <RsvpForm slug={slug} />
             <WishBook slug={slug} wishes={wishes} onSent={loadWishes} />

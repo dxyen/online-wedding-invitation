@@ -30,30 +30,47 @@ function formatEventDateParts(ev: WeddingEvent, wedding: Wedding): { weekday: st
   return { weekday: VI_WEEKDAYS[d.getDay()], date: `${dd} · ${mm} · ${d.getFullYear()}` }
 }
 
-function downloadIcs(wedding: Wedding) {
-  // Hai sự kiện riêng như hai thẻ trên trang: Lễ 08:00–08:30, Tiệc 09:00–11:30
-  // (giờ UTC = giờ Việt Nam − 7). DTSTAMP/PRODID/tên file giữ nguyên.
-  const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Thanh Truc Xuan Yen//Wedding//VI',
-    'BEGIN:VEVENT',
-    'UID:le-thanh-hon@thanh-truc-xuan-yen',
-    'DTSTAMP:20251201T000000Z',
-    'DTSTART:20261227T010000Z',
-    'DTEND:20261227T013000Z',
-    'SUMMARY:Lễ Vu Quy Thanh Trúc & Xuân Yên',
-    'LOCATION:Tư gia — Thạnh Hưng, An Giang',
-    'DESCRIPTION:Lễ vu quy được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ. Bản đồ: https://maps.app.goo.gl/DGPB7o7WHyMbqfGv9?g_st=ifm',
-    'END:VEVENT',
-    'BEGIN:VEVENT',
-    'UID:tiec-cuoi@thanh-truc-xuan-yen',
-    'DTSTAMP:20251201T000000Z',
-    'DTSTART:20261227T020000Z',
-    'DTEND:20261227T043000Z',
-    'SUMMARY:Tiệc Cưới Thanh Trúc & Xuân Yên',
-    'LOCATION:Tư gia — Thạnh Hưng, An Giang',
-    'DESCRIPTION:Tiệc mừng chung vui cùng gia đình và quan khách. Bản đồ: https://maps.app.goo.gl/DGPB7o7WHyMbqfGv9?g_st=ifm',
-    'END:VEVENT', 'END:VCALENDAR'
-  ].join('\r\n')
+function toUtc(dateStr: string, timeStr: string): string {
+  // Gio Viet Nam (UTC+7) -> UTC: tru 7 gio, xu ly tran ngay bang Date UTC.
+  const m = (dateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/)
+  const t = (timeStr || '08:00').slice(0, 5).split(':').map(Number)
+  if (!m) return '20261227T010000Z'
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), (t[0] || 0) - 7, t[1] || 0))
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}T${p(d.getUTCHours())}${p(d.getUTCMinutes())}00Z`
+}
+
+function toIsoDate(raw?: string): string {
+  if (!raw) return ''
+  const m = raw.match(/^(\d{2})\/(\d{2})\/(\d{4})$/)
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : raw
+}
+
+function downloadIcs(wedding: Wedding, events: WeddingEvent[]) {
+  // Mot VEVENT cho moi the su kien, gio lay tu du lieu (khong ghi cung):
+  // nha gai Le Vu Quy 08:00–08:30 + Tiec 09:00–11:30 ngay 27/12/2026,
+  // nha trai Le Tan Hon 08:00–08:30 + Tiec 10:00–12:30 ngay 1/1/2027.
+  // DTSTAMP/PRODID/tên file giữ nguyên.
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Thanh Truc Xuan Yen//Wedding//VI'
+  ]
+  events.forEach((ev) => {
+    const date = toIsoDate(ev.eventDate || ev.date) || wedding.weddingDate
+    const uid = `${(ev.title || 'event').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}@thanh-truc-xuan-yen`
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:${uid}`,
+      'DTSTAMP:20251201T000000Z',
+      `DTSTART:${toUtc(date, ev.startTime || ev.time || '08:00')}`,
+      `DTEND:${toUtc(date, ev.endTime || ev.time || '08:00')}`,
+      `SUMMARY:${ev.title} ${wedding.brideName} & ${wedding.groomName}`,
+      `LOCATION:${ev.location || wedding.venueName || 'Tư gia'} — ${ev.address || wedding.venueAddress || ''}`,
+      `DESCRIPTION:${ev.description || ''} Bản đồ: ${MAP_URL}`,
+      'END:VEVENT'
+    )
+  })
+  lines.push('END:VCALENDAR')
+  const ics = lines.join('\r\n')
   const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
@@ -106,7 +123,7 @@ export default function EventInfo({ wedding, events }: { wedding: Wedding; event
         })}
         <div className="inv-actions">
           <a className="inv-btn inv-btn-small" href={MAP_URL} target="_blank" rel="noreferrer">Xem Bản Đồ</a>
-          <button type="button" onClick={() => downloadIcs(wedding)} className="inv-btn inv-btn-small inv-btn-ghost">Thêm Vào Lịch</button>
+          <button type="button" onClick={() => downloadIcs(wedding, display)} className="inv-btn inv-btn-small inv-btn-ghost">Thêm Vào Lịch</button>
         </div>
       </div>
     </section>

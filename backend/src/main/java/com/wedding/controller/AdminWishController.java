@@ -21,7 +21,7 @@ public class AdminWishController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<WishResponse>>> list(@RequestParam Long weddingId,
+    public ResponseEntity<ApiResponse<List<WishResponse>>> list(@RequestParam(required = false) Long weddingId,
                                                                 @RequestParam(required = false) Boolean approved) {
         return ResponseEntity.ok(ApiResponse.ok(wishService.listByWedding(weddingId, approved)));
     }

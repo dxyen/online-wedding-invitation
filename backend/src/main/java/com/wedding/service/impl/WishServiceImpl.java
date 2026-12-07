@@ -42,18 +42,28 @@ public class WishServiceImpl implements WishService {
     @Override
     @Transactional(readOnly = true)
     public List<WishResponse> listApproved(String slug) {
-        Wedding wedding = weddingRepository.findBySlug(slug)
+        // Slug van phai ton tai (sai slug -> 404), nhung loi chuc doc ra la
+        // pool DUNG CHUNG cho ca hai thiep (nha gai + nha trai).
+        weddingRepository.findBySlug(slug)
                 .orElseThrow(() -> new ResourceNotFoundException("Wedding not found: " + slug));
-        return wishRepository.findByWeddingIdAndApprovedOrderByCreatedAtDesc(wedding.getId(), true)
+        return wishRepository.findByApprovedOrderByCreatedAtDesc(true)
                 .stream().map(mapper::toResponse).toList();
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<WishResponse> listByWedding(Long weddingId, Boolean approved) {
-        List<Wish> wishes = approved == null
-                ? wishRepository.findByWeddingIdOrderByCreatedAtDesc(weddingId)
-                : wishRepository.findByWeddingIdAndApprovedOrderByCreatedAtDesc(weddingId, approved);
+        // Admin quan ly pool chung: khong truyen weddingId -> tra tat ca loi chuc.
+        List<Wish> wishes;
+        if (weddingId == null) {
+            wishes = approved == null
+                    ? wishRepository.findAllByOrderByCreatedAtDesc()
+                    : wishRepository.findByApprovedOrderByCreatedAtDesc(approved);
+        } else {
+            wishes = approved == null
+                    ? wishRepository.findByWeddingIdOrderByCreatedAtDesc(weddingId)
+                    : wishRepository.findByWeddingIdAndApprovedOrderByCreatedAtDesc(weddingId, approved);
+        }
         return wishes.stream().map(mapper::toResponse).toList();
     }
 

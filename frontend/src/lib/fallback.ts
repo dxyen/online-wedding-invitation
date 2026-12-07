@@ -5,6 +5,14 @@ import type { AlbumPhoto, GiftAccount, TimelineItem, Wedding, WeddingEvent, Wish
 import type { SyntheticEvent } from 'react'
 
 export const FALLBACK_SLUG = 'thanh-truc-xuan-yen'
+export const GROOM_SLUG = 'thanh-truc-xuan-yen-nha-trai'
+
+// Ngay am cho tung dam cuoi (da kiem chung: 27/12/2026 = 19/11 Binh Ngo,
+// 1/1/2027 = 24/11 Binh Ngo). Ngay nao khong co trong bang thi an dong am lich.
+export const LUNAR_DATES: Record<string, string> = {
+  '2026-12-27': '19 tháng 11 năm Bính Ngọ',
+  '2027-01-01': '24 tháng 11 năm Bính Ngọ'
+}
 
 // Ảnh cưới mẫu (cô dâu & chú rể thật, đã kiểm chứng tải được) dùng khi ảnh album
 // từ API tải lỗi — vd: seed cũ trong DB trỏ tới /images/album/*.jpg vốn không
@@ -30,7 +38,7 @@ export const fallbackWedding: Wedding = {
   venueName: 'Tư gia',
   venueAddress: 'Thạnh Hưng, An Giang',
   ceremonyTime: '08:00',
-  receptionTime: '08:00',
+  receptionTime: '09:00',
   invitationText:
     'Trân trọng kính mời Quý khách đến dự Lễ Thành Hôn và Tiệc Cưới của chúng tôi. Sự hiện diện của Quý khách là niềm vinh hạnh và món quà ý nghĩa nhất dành cho hai gia đình.',
   couple: {
@@ -42,7 +50,8 @@ export const fallbackWedding: Wedding = {
     groomBio: 'Chú rể hiền lành, chân thành — một nửa còn lại của Thanh Trúc.'
   },
   events: [
-    { id: 1, title: 'Lễ Thành Hôn & Tiệc Cưới', time: '08:00', date: '27/12/2026', description: 'Lễ thành hôn và tiệc cưới được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ, nối tiếp là tiệc mừng chung vui cùng gia đình và quan khách.', venueName: 'Tư gia', venueAddress: 'Thạnh Hưng, An Giang' }
+    { id: 1, title: 'Lễ Vu Quy', time: '08:00', date: '27/12/2026', eventType: 'CEREMONY', description: 'Lễ vu quy được tổ chức tại tư gia — nghi lễ truyền thống cùng hai họ.', venueName: 'Tư gia', venueAddress: 'Thạnh Hưng, An Giang' },
+    { id: 2, title: 'Tiệc Cưới', time: '09:00', date: '27/12/2026', eventType: 'RECEPTION', description: 'Tiệc mừng chung vui cùng gia đình và quan khách.', venueName: 'Tư gia', venueAddress: 'Thạnh Hưng, An Giang' }
   ]
 }
 

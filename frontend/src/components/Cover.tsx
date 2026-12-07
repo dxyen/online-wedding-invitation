@@ -3,6 +3,7 @@ import { handleImgError } from '../lib/fallback'
 import Petals from './Petals'
 
 export default function Cover({ wedding, coverPhoto, onOpen }: { wedding: Wedding; coverPhoto?: string; onOpen: () => void }) {
+  const [y, m, d] = (wedding.weddingDate || '2026-12-27').split('-')
   return (
     <section className="cover-overlay" aria-label="Bìa thiệp cưới">
       <Petals />
@@ -14,7 +15,7 @@ export default function Cover({ wedding, coverPhoto, onOpen }: { wedding: Weddin
         <h1 className="cover-names">
           {wedding.brideName} <span className="amp">&amp;</span> {wedding.groomName}
         </h1>
-        <p className="cover-date">27 · 12 · 2026</p>
+        <p className="cover-date">{d} · {m} · {y}</p>
         <div className="arch">
           {coverPhoto ? (
             <img src={coverPhoto} alt={`${wedding.brideName} & ${wedding.groomName}`} onError={(e) => handleImgError(e, 0)} />

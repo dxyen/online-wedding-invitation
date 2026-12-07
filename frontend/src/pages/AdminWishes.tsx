@@ -15,8 +15,8 @@ export default function AdminWishes() {
 
   const load = () => {
     setLoading(true)
-    adminApi.listWeddings()
-      .then((list) => (list.length > 0 ? adminApi.listWishes(list[0].id) : Promise.resolve([] as Wish[])))
+    // So luu but DUNG CHUNG cho ca hai thiep: tai toan bo loi chuc, khong loc theo dam cuoi.
+    adminApi.listWishes()
       .then(setRows)
       .catch((err) => setError(getErrorMessage(err, 'Không tải được lời chúc.')))
       .finally(() => setLoading(false))

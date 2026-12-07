@@ -95,7 +95,7 @@ export const adminApi = {
   listGiftAccounts: (id: number | string) => api.get<GiftAccount[]>(`/admin/weddings/${id}/gift-accounts`).then((r) => r.data),
   listGuests: () => api.get<unknown[]>('/admin/guests').then((r) => r.data),
   listRsvps: (weddingId: number | string) => api.get<unknown[]>('/admin/rsvps', { params: { weddingId } }).then((r) => r.data),
-  listWishes: (weddingId: number | string) => api.get<Wish[]>('/admin/wishes', { params: { weddingId } }).then((r) => r.data),
+  listWishes: (weddingId?: number | string) => api.get<Wish[]>('/admin/wishes', { params: weddingId ? { weddingId } : {} }).then((r) => r.data),
   approveWish: (id: number | string) => api.put(`/admin/wishes/${id}/approve`).then((r) => r.data),
   rejectWish: (id: number | string) => api.put(`/admin/wishes/${id}/reject`).then((r) => r.data),
   updateWish: (id: number | string, body: WishRequest) => api.put(`/admin/wishes/${id}`, body).then((r) => r.data),
