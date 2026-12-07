@@ -307,7 +307,7 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
 .hero-divider .line:last-child { background: linear-gradient(to left, transparent, var(--tan)); }
 .hero-divider .orn { font-size: 15px; line-height: 1; margin-top: 0; }
 .hero-date { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 18px; }
-.hero-day { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 600; color: var(--brown); line-height: 1; }
+.hero-day { font-family: 'Playfair Display', serif; font-size: 60px; font-weight: 600; color: var(--brown); line-height: 1; }
 .hero-side { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brown); border-top: 1px solid var(--tan); border-bottom: 1px solid var(--tan); padding: 5px 2px; line-height: 1.5; }
 .wood-frame {
   margin: 28px auto 8px;
