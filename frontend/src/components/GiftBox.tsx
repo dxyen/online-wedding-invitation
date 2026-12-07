@@ -92,9 +92,9 @@ function MainGift() {
       {/* Nắp + thân hộp */}
       <rect x="30" y="64" width="140" height="30" rx="6" fill="#f1dfc0" />
       <rect x="38" y="94" width="124" height="96" rx="6" fill="url(#giftBody)" />
-      {/* Ruy băng */}
-      <rect x="91" y="64" width="18" height="126" fill="#d99a4e" />
-      <rect x="30" y="76" width="140" height="8" fill="#d99a4e" />
+      {/* Ruy băng hồng hình dấu + */}
+      <rect x="91" y="64" width="18" height="126" fill="#f06292" />
+      <rect x="30" y="76" width="140" height="8" fill="#f06292" />
       {/* Họa tiết cành trang trí */}
       <path d="M56 118 q10 20 0 40" stroke="#dcbd8f" strokeWidth="2" fill="none" strokeLinecap="round" />
       <path d="M144 118 q-10 20 0 40" stroke="#dcbd8f" strokeWidth="2" fill="none" strokeLinecap="round" />
