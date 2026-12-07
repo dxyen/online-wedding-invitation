@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -15,6 +17,12 @@ import java.util.List;
 @Entity
 @Table(name = "weddings")
 @Data
+// equals/hashCode/toString khong duoc duyet qua cac lien ket hai chieu
+// (couple + cac danh sach con deu tro nguoc ve Wedding): Lombok @Data
+// mac dinh se goi hashCode/toString lan nhau vo han -> StackOverflowError
+// khi Hibernate save/merge (da lam backend sap o lan khoi dong truoc).
+@EqualsAndHashCode(exclude = {"couple", "events", "timelineItems", "albumPhotos", "guests", "rsvps", "wishes", "giftAccounts"})
+@ToString(exclude = {"couple", "events", "timelineItems", "albumPhotos", "guests", "rsvps", "wishes", "giftAccounts"})
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder

@@ -4,13 +4,19 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "couples")
 @Data
+// Loai 'wedding' khoi equals/hashCode/toString: nguoc lai Wedding.hashCode
+// goi Couple.hashCode goi lai Wedding.hashCode vo han -> StackOverflowError.
+@EqualsAndHashCode(exclude = "wedding")
+@ToString(exclude = "wedding")
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
