@@ -11,7 +11,7 @@ export default function RsvpForm({ slug }: { slug: string }) {
   const [guestCount, setGuestCount] = useState(1)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
-  const [submitted, setSubmitted] = useState<{ name: string; guestCount: number } | null>(null)
+  const [submitted, setSubmitted] = useState<{ name: string; guestCount: number; attending: boolean } | null>(null)
   const [loading, setLoading] = useState(false)
 
   const submit = async (e: React.FormEvent) => {
@@ -27,7 +27,7 @@ export default function RsvpForm({ slug }: { slug: string }) {
       setSuccess(isAttending
         ? 'Cảm ơn bạn đã xác nhận! Gia đình rất mong được đón tiếp bạn trong ngày cưới.'
         : 'Cảm ơn bạn đã xác nhận! Hẹn gặp bạn vào dịp khác nhé.')
-      setSubmitted({ name: name.trim(), guestCount })
+      setSubmitted({ name: name.trim(), guestCount, attending: isAttending })
       setName(''); setPhone(''); setAttending('yes'); setGuestCount(1)
     } catch (err) {
       setError(getErrorMessage(err, 'Gửi xác nhận thất bại. Vui lòng thử lại sau.'))
@@ -50,7 +50,9 @@ export default function RsvpForm({ slug }: { slug: string }) {
             {submitted && (
               <div className="inv-done-summary">
                 <p><b>{submitted.name}</b></p>
-                <p>Số khách: {submitted.guestCount === 1 ? 'Chỉ mình tôi' : `${submitted.guestCount} người`}</p>
+                {submitted.attending && (
+                  <p>Số khách: {submitted.guestCount === 1 ? 'Chỉ mình tôi' : `${submitted.guestCount} người`}</p>
+                )}
               </div>
             )}
           </div>
@@ -71,15 +73,17 @@ export default function RsvpForm({ slug }: { slug: string }) {
                 <button type="button" aria-pressed={attending === 'no'} onClick={() => setAttending('no')} className="inv-pill">Rất tiếc, không thể đến</button>
               </div>
             </div>
-            <div>
-              <label className="inv-label" htmlFor="rsvp-count">Số lượng khách đi cùng</label>
-              <select id="rsvp-count" className="inv-input" value={guestCount} onChange={(e) => setGuestCount(Number(e.target.value))}>
-                <option value={1}>Chỉ mình tôi</option>
-                <option value={2}>2 người</option>
-                <option value={3}>3 người</option>
-                <option value={4}>4 người</option>
-              </select>
-            </div>
+            {attending === 'yes' && (
+              <div>
+                <label className="inv-label" htmlFor="rsvp-count">Số lượng khách đi cùng</label>
+                <select id="rsvp-count" className="inv-input" value={guestCount} onChange={(e) => setGuestCount(Number(e.target.value))}>
+                  <option value={1}>Chỉ mình tôi</option>
+                  <option value={2}>2 người</option>
+                  <option value={3}>3 người</option>
+                  <option value={4}>4 người</option>
+                </select>
+              </div>
+            )}
             {error && <p className="inv-error">{error}</p>}
             <button type="submit" disabled={loading} className="inv-btn inv-btn-block">{loading ? 'Đang gửi…' : 'Gửi Xác Nhận'}</button>
           </form>
