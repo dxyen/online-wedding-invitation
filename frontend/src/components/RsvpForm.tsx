@@ -9,10 +9,9 @@ export default function RsvpForm({ slug }: { slug: string }) {
   const [phone, setPhone] = useState('')
   const [attending, setAttending] = useState('yes')
   const [guestCount, setGuestCount] = useState(1)
-  const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
-  const [submitted, setSubmitted] = useState<{ name: string; guestCount: number; message: string } | null>(null)
+  const [submitted, setSubmitted] = useState<{ name: string; guestCount: number } | null>(null)
   const [loading, setLoading] = useState(false)
 
   const submit = async (e: React.FormEvent) => {
@@ -23,10 +22,10 @@ export default function RsvpForm({ slug }: { slug: string }) {
     if (guestCount < 1 || guestCount > 4) { setError('Số khách phải từ 1 đến 4 người.'); return }
     setLoading(true)
     try {
-      await publicApi.sendRsvp(slug, { guestName: name.trim(), phone: phone.trim() || undefined, attending: attending === 'yes', guestCount, message: message.trim() || undefined })
+      await publicApi.sendRsvp(slug, { guestName: name.trim(), phone: phone.trim() || undefined, attending: attending === 'yes', guestCount })
       setSuccess('Cảm ơn bạn đã xác nhận! Chúng tôi rất mong được đón bạn trong ngày cưới.')
-      setSubmitted({ name: name.trim(), guestCount, message: message.trim() })
-      setName(''); setPhone(''); setAttending('yes'); setGuestCount(1); setMessage('')
+      setSubmitted({ name: name.trim(), guestCount })
+      setName(''); setPhone(''); setAttending('yes'); setGuestCount(1)
     } catch (err) {
       setError(getErrorMessage(err, 'Gửi xác nhận thất bại. Vui lòng thử lại sau.'))
     } finally { setLoading(false) }
@@ -49,7 +48,6 @@ export default function RsvpForm({ slug }: { slug: string }) {
               <div className="inv-done-summary">
                 <p><b>{submitted.name}</b></p>
                 <p>Số khách: {submitted.guestCount === 1 ? 'Chỉ mình tôi' : `${submitted.guestCount} người`}</p>
-                {submitted.message && <p>“{submitted.message}”</p>}
               </div>
             )}
           </div>
@@ -78,10 +76,6 @@ export default function RsvpForm({ slug }: { slug: string }) {
                 <option value={3}>3 người</option>
                 <option value={4}>4 người</option>
               </select>
-            </div>
-            <div>
-              <label className="inv-label" htmlFor="rsvp-msg">Lời nhắn cho cô dâu &amp; chú rể</label>
-              <textarea id="rsvp-msg" className="inv-input" rows={3} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Gửi lời chúc đến Trúc & Yên…" />
             </div>
             {error && <p className="inv-error">{error}</p>}
             <button type="submit" disabled={loading} className="inv-btn inv-btn-block">{loading ? 'Đang gửi…' : 'Gửi Xác Nhận'}</button>
