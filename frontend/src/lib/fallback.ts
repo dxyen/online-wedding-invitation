@@ -102,13 +102,15 @@ export const fallbackTimeline: TimelineItem[] = [
 // nen khung tile dung ti le do — anh hien tron ven, khong bi cat.
 // Bo cuc: 4 anh chan dung studio (2 hang) -> 1 anh doc Le Thanh Hon rong
 // (chiem 2 cot) -> 1 anh chan dung Le Thanh Hon can giua o hang cuoi.
+// Thu tu TRON MAU (khong gom theo mau): xam - do - hong - xam - do - hong,
+// de khong co hai anh cung mau ke nhau.
 export const fallbackAlbum: AlbumPhoto[] = [
-  { id: 1, imageUrl: '/images/album/album-01-nhan.jpg', caption: 'Trao nhau lời hẹn ước', layout: 'portrait' },
-  { id: 2, imageUrl: '/images/album/album-02-xam.jpg', caption: 'Tay trong tay', layout: 'portrait' },
-  { id: 3, imageUrl: '/images/album/album-03-hong-vui.jpg', caption: 'Nụ cười hạnh phúc', layout: 'portrait' },
-  { id: 4, imageUrl: '/images/album/album-04-hong-hoa.jpg', caption: 'Mãi bên nhau', layout: 'portrait' },
+  { id: 1, imageUrl: '/images/album/album-02-xam.jpg', caption: 'Tay trong tay', layout: 'portrait' },
+  { id: 2, imageUrl: '/images/album/album-06-le-thanh-hon-2.jpg', caption: 'Ngày vui trọn vẹn', layout: 'portrait' },
+  { id: 3, imageUrl: '/images/album/album-04-hong-hoa.jpg', caption: 'Mãi bên nhau', layout: 'portrait' },
+  { id: 4, imageUrl: '/images/album/album-01-nhan.jpg', caption: 'Trao nhau lời hẹn ước', layout: 'portrait' },
   { id: 5, imageUrl: '/images/album/album-05-le-thanh-hon.jpg', caption: 'Lễ Thành Hôn', layout: 'wide' },
-  { id: 6, imageUrl: '/images/album/album-06-le-thanh-hon-2.jpg', caption: 'Ngày vui trọn vẹn', layout: 'single' }
+  { id: 6, imageUrl: '/images/album/album-03-hong-vui.jpg', caption: 'Nụ cười hạnh phúc', layout: 'single' }
 ]
 
 export const fallbackWishes: Wish[] = [
