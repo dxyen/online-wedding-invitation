@@ -91,7 +91,8 @@ export default function InvitationPage() {
   // frontend/public/images/cover.jpg, 720x1080) — khong lay tu album nua
   // de bia luon hien dung anh that, ke ca khi API/album chua co anh.
   const coverPhoto = '/images/cover.jpg'
-  const heroPhoto = album[1]?.imageUrl
+  // Anh hero trong thiep cung dung anh cuoi that nay.
+  const heroPhoto = '/images/cover.jpg'
 
   // Ngay cuoi hien dong tren hero: tinh tu weddingDate + ceremonyTime de
   // cung mot trang dung duoc cho ca thiep nha gai (27/12/2026) va nha trai
