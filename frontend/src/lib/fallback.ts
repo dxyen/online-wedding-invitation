@@ -101,8 +101,9 @@ export const fallbackTimeline: TimelineItem[] = [
 // Moi anh giu nguyen ti le goc (chan dung 2:3, anh Le Thanh Hon doc 3:2)
 // nen khung tile dung ti le do — anh hien tron ven, khong bi cat.
 // Bo cuc 8 anh: 4 anh chan dung (2 hang) -> 1 anh doc Le Thanh Hon rong
-// (chiem 2 cot) -> cap anh solo co dau + chu re (1 hang) -> 1 anh chan
-// dung Le Thanh Hon can giua o hang cuoi.
+// (chiem 2 cot) -> cap anh solo co dau + chu re (1 hang) -> 1 anh doc
+// Le Thanh Hon rong khac ket album (anh 06 doc cu da duoc thay bang anh
+// ngang 5818 cho hop khung rong hon).
 // Thu tu TRON MAU (khong gom theo mau): xam - hong - hong - xam - do -
 // hong - hong - do. Hai anh solo hong ke nhau la cap co dau/chu re co y,
 // khong phai gom mau.
@@ -114,7 +115,7 @@ export const fallbackAlbum: AlbumPhoto[] = [
   { id: 5, imageUrl: '/images/album/album-05-le-thanh-hon.jpg', caption: 'Lễ Thành Hôn', layout: 'wide' },
   { id: 6, imageUrl: '/images/album/album-07-co-dau.jpg', caption: 'Cô dâu rạng rỡ', layout: 'portrait' },
   { id: 7, imageUrl: '/images/album/album-08-chu-re.jpg', caption: 'Chú rể lịch lãm', layout: 'portrait' },
-  { id: 8, imageUrl: '/images/album/album-06-le-thanh-hon-2.jpg', caption: 'Ngày vui trọn vẹn', layout: 'single' }
+  { id: 8, imageUrl: '/images/album/album-09-le-thanh-hon-3.jpg', caption: 'Ngày vui trọn vẹn', layout: 'wide' }
 ]
 
 export const fallbackWishes: Wish[] = [
