@@ -398,14 +398,14 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
 /* ===== Album (artifact .album) ===== */
 .album-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
 .album-tile { border: none; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 20px rgba(111, 78, 55, 0.14); padding: 0; background: transparent; cursor: pointer; }
-.album-tile img { width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.5s ease; }
+/* Khung mac dinh chan dung 2:3 (dung ti le anh that) — anh hien tron ven. */
+.album-tile img { width: 100%; aspect-ratio: 2 / 3; height: auto; object-fit: cover; display: block; transition: transform 0.5s ease; }
 .album-tile:hover img { transform: scale(1.05); }
-.album-tall { grid-row: span 2; }
-.album-tall img { height: 512px; }
-@media (max-width: 420px) {
-  .album-tile img { height: 205px; }
-  .album-tall img { height: 422px; }
-}
+/* Anh doc (Le Thanh Hon): rong 3:2, chiem 2 cot. */
+.album-wide { grid-column: span 2; }
+.album-wide img { aspect-ratio: 3 / 2; }
+/* Anh cuoi 1 minh: rong 1 cot, can giua hang cuoi. */
+.album-single { grid-column: 1 / -1; justify-self: center; width: calc((100% - 12px) / 2); }
 .album-lightbox { position: fixed; inset: 0; z-index: 70; background: rgba(43, 30, 20, 0.94); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .album-lightbox img { max-height: 76vh; max-width: min(92vw, 560px); border-radius: 12px; object-fit: contain; }
 .album-lb-cap { font-size: 13px; font-weight: 300; color: #ead9c2; text-align: center; }

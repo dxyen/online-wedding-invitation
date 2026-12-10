@@ -58,6 +58,9 @@ export interface AlbumPhoto {
   imageUrl: string
   caption?: string
   sortOrder?: number
+  // Bo cuc khung trong album: 'portrait' (2:3, mac dinh), 'wide' (3:2,
+  // chiem 2 cot) cho anh doc, 'single' (2:3, 1 anh can giua o hang cuoi).
+  layout?: 'portrait' | 'wide' | 'single'
 }
 
 export interface Wish {

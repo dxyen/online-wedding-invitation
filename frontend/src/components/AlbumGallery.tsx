@@ -4,8 +4,9 @@ import type { AlbumPhoto } from '../lib/types'
 import { handleImgError } from '../lib/fallback'
 import SectionHeading from './SectionHeading'
 
-// Album 2 cột kiểu artifact: ảnh thứ 1 và thứ 4 cao gấp đôi (.tall),
-// lightbox nền nâu đậm với nút Trước / Đóng / Sau.
+// Album 2 cột: moi anh dung khung dung ti le goc cua no (chan dung 2:3,
+// anh doc 3:2 rong chiem 2 cot, anh cuoi 1 minh can giua) — anh hien
+// tron ven, khong bi cat. Lightbox nền nâu đậm với nút Trước / Đóng / Sau.
 export default function AlbumGallery({ photos }: { photos: AlbumPhoto[] }) {
   const ref = useInView<HTMLDivElement>()
   const [selected, setSelected] = useState<number | null>(null)
@@ -40,7 +41,7 @@ export default function AlbumGallery({ photos }: { photos: AlbumPhoto[] }) {
             key={p.id ?? i}
             type="button"
             onClick={() => setSelected(i)}
-            className={`album-tile${i % 6 === 0 || i % 6 === 3 ? ' album-tall' : ''}`}
+            className={`album-tile${p.layout === 'wide' ? ' album-wide' : p.layout === 'single' ? ' album-single' : ''}`}
             aria-label={`Xem ảnh ${i + 1}`}
           >
             <img src={p.imageUrl} alt={p.caption || `Ảnh cưới ${i + 1}`} loading="lazy" onError={(e) => handleImgError(e, i)} />

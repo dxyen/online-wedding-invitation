@@ -97,13 +97,18 @@ export const fallbackTimeline: TimelineItem[] = [
   { id: 4, title: 'Lời cầu hôn', date: '2025', description: '“Em đồng ý làm vợ anh nhé?” — và Thanh Trúc đã mỉm cười gật đầu.', imageUrl: 'https://picsum.photos/seed/love4/800/600' }
 ]
 
+// Album anh that (file cuc bo trong frontend/public/images/album/).
+// Moi anh giu nguyen ti le goc (chan dung 2:3, anh Le Thanh Hon doc 3:2)
+// nen khung tile dung ti le do — anh hien tron ven, khong bi cat.
+// Bo cuc: 4 anh chan dung studio (2 hang) -> 1 anh doc Le Thanh Hon rong
+// (chiem 2 cot) -> 1 anh chan dung Le Thanh Hon can giua o hang cuoi.
 export const fallbackAlbum: AlbumPhoto[] = [
-  { id: 1, imageUrl: 'https://picsum.photos/seed/wed1/900/700', caption: 'Khoảnh khắc ngọt ngào' },
-  { id: 2, imageUrl: 'https://picsum.photos/seed/wed2/900/700', caption: 'Cùng nhau dạo phố' },
-  { id: 3, imageUrl: 'https://picsum.photos/seed/wed3/900/700', caption: 'Ngày nắng đẹp' },
-  { id: 4, imageUrl: 'https://picsum.photos/seed/wed4/900/700', caption: 'Nụ cười hạnh phúc' },
-  { id: 5, imageUrl: 'https://picsum.photos/seed/wed5/900/700', caption: 'Tay trong tay' },
-  { id: 6, imageUrl: 'https://picsum.photos/seed/wed6/900/700', caption: 'Mãi bên nhau' }
+  { id: 1, imageUrl: '/images/album/album-01-nhan.jpg', caption: 'Trao nhau lời hẹn ước', layout: 'portrait' },
+  { id: 2, imageUrl: '/images/album/album-02-xam.jpg', caption: 'Tay trong tay', layout: 'portrait' },
+  { id: 3, imageUrl: '/images/album/album-03-hong-vui.jpg', caption: 'Nụ cười hạnh phúc', layout: 'portrait' },
+  { id: 4, imageUrl: '/images/album/album-04-hong-hoa.jpg', caption: 'Mãi bên nhau', layout: 'portrait' },
+  { id: 5, imageUrl: '/images/album/album-05-le-thanh-hon.jpg', caption: 'Lễ Thành Hôn', layout: 'wide' },
+  { id: 6, imageUrl: '/images/album/album-06-le-thanh-hon-2.jpg', caption: 'Ngày vui trọn vẹn', layout: 'single' }
 ]
 
 export const fallbackWishes: Wish[] = [

@@ -27,7 +27,9 @@ export default function InvitationPage() {
   const fbWedding = isGroom ? fallbackGroomWedding : fallbackWedding
   const fbEvents = isGroom ? fallbackGroomEvents : fallbackEvents
   const [wedding, setWedding] = useState<Wedding>(fbWedding)
-  const [album, setAlbum] = useState<AlbumPhoto[]>(fallbackAlbum)
+  // Album la 6 anh that (file cuc bo), khong doi theo API — dung truc tiep,
+  // khong can state.
+  const album = fallbackAlbum
   const [events, setEvents] = useState<WeddingEvent[]>(fbEvents)
   const [wishes, setWishes] = useState<Wish[]>(fallbackWishes)
   const [gifts, setGifts] = useState<GiftAccount[]>(fallbackGiftAccounts)
@@ -39,10 +41,12 @@ export default function InvitationPage() {
   // bộ state bằng fallback mỗi lần có request lỗi, nên trang cứ nhảy qua lại
   // giữa dữ liệu thật (2 ảnh + đủ lời chúc) và dữ liệu mẫu (6 ảnh + 3 lời
   // chúc). Lần tải đầu lỗi thì state vẫn giữ giá trị khởi tạo là dữ liệu mẫu.
+  // Album KHONG tai tu API nua: 6 anh that la file cuc bo
+  // (frontend/public/images/album/), dung truc tiep fallbackAlbum — API van
+  // tra 2 anh placeholder cu nen neu tai ve se de len anh that.
   const loadAll = async () => {
-    const [w, a, e, ws, g] = await Promise.all([
+    const [w, e, ws, g] = await Promise.all([
       publicApi.getWedding(slug).catch(() => null),
-      publicApi.getAlbum(slug).catch(() => null),
       publicApi.getEvents(slug).catch(() => null),
       publicApi.getWishes(slug).catch(() => null),
       publicApi.getGiftAccounts(slug).catch(() => null)
@@ -51,7 +55,6 @@ export default function InvitationPage() {
     else setWedding(fbWedding)
     // Chi nhan mang: neu mot endpoint list tra ve dang khac (vd object do
     // backend loi) thi bo qua thay vi set state roi trang trang do .map.
-    if (Array.isArray(a)) setAlbum(a)
     if (Array.isArray(e)) setEvents(e)
     else if (!w) setEvents(fbEvents)
     if (Array.isArray(ws)) setWishes(ws)
