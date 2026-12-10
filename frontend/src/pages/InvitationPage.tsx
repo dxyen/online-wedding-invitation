@@ -87,7 +87,10 @@ export default function InvitationPage() {
   // Banner "API chưa kết nối" chỉ hiện khi đang hiển thị dữ liệu mẫu —
   // tức wedding vẫn là object fallback ban đầu, chưa từng tải thật được.
   const isFallback = wedding === fallbackWedding || wedding === fallbackGroomWedding
-  const coverPhoto = album[0]?.imageUrl
+  // Anh bia la anh cuoi that cua hai vo chong (file local
+  // frontend/public/images/cover.jpg, 720x1080) — khong lay tu album nua
+  // de bia luon hien dung anh that, ke ca khi API/album chua co anh.
+  const coverPhoto = '/images/cover.jpg'
   const heroPhoto = album[1]?.imageUrl
 
   // Ngay cuoi hien dong tren hero: tinh tu weddingDate + ceremonyTime de
