@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { authApi } from '../lib/api'
+import { FALLBACK_SLUG } from '../lib/fallback'
 
 export default function AdminLogin() {
   const navigate = useNavigate()
@@ -37,7 +38,7 @@ export default function AdminLogin() {
           {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
           <button type="submit" disabled={loading} className="btn-gold w-full disabled:opacity-60">{loading ? 'Đang đăng nhập…' : 'Đăng nhập'}</button>
         </form>
-        <a href="/w/thanh-truc-xuan-yen" className="mt-4 block text-center text-sm text-brown/70 hover:text-brown">← Về thiệp cưới</a>
+        <a href={`/w/${FALLBACK_SLUG}`} className="mt-4 block text-center text-sm text-brown/70 hover:text-brown">← Về thiệp cưới</a>
       </div>
     </main>
   )

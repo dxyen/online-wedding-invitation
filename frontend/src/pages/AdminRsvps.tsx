@@ -3,7 +3,7 @@ import { adminApi, getErrorMessage } from '../lib/api'
 import type { Rsvp, Wedding } from '../lib/types'
 import DataTable from '../components/admin/DataTable'
 import LoadingSpinner from '../components/LoadingSpinner'
-import { GROOM_SLUG } from '../lib/fallback'
+import { FALLBACK_SLUG, GROOM_SLUG } from '../lib/fallback'
 
 function formatDate(raw?: string): string {
   if (!raw) return ''
@@ -33,7 +33,7 @@ export default function AdminRsvps() {
     adminApi.listWeddings()
       .then((list) => {
         setWeddings(list)
-        const first = list.find((w) => w.slug === 'thanh-truc-xuan-yen') || list[0]
+        const first = list.find((w) => w.slug === FALLBACK_SLUG) || list[0]
         if (first) loadSide(first)
         else setLoading(false)
       })

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { publicApi } from '../lib/api'
-import { GROOM_SLUG, fallbackAlbum, fallbackEvents, fallbackGiftAccounts, fallbackGroomEvents, fallbackGroomWedding, fallbackWedding, fallbackWishes, handleImgError } from '../lib/fallback'
+import { FALLBACK_SLUG, GROOM_SLUG, fallbackAlbum, fallbackEvents, fallbackGiftAccounts, fallbackGroomEvents, fallbackGroomWedding, fallbackWedding, fallbackWishes, handleImgError } from '../lib/fallback'
 import type { AlbumPhoto, GiftAccount, Wedding, WeddingEvent, Wish } from '../lib/types'
 import Cover from '../components/Cover'
 import Petals from '../components/Petals'
@@ -18,7 +18,7 @@ import Footer from '../components/Footer'
 import LoadingSpinner from '../components/LoadingSpinner'
 
 export default function InvitationPage() {
-  const { slug = 'thanh-truc-xuan-yen' } = useParams()
+  const { slug = FALLBACK_SLUG } = useParams()
   const [opened, setOpened] = useState(false)
   const [loading, setLoading] = useState(true)
   // Du lieu mau chon theo slug ngay tu dau: thiep nha trai dung mau nha trai

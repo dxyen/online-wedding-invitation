@@ -4,8 +4,8 @@
 import type { AlbumPhoto, GiftAccount, TimelineItem, Wedding, WeddingEvent, Wish } from './types'
 import type { SyntheticEvent } from 'react'
 
-export const FALLBACK_SLUG = 'thanh-truc-xuan-yen'
-export const GROOM_SLUG = 'thanh-truc-xuan-yen-nha-trai'
+export const FALLBACK_SLUG = 'thanh-truc-xuan-yen-2712'
+export const GROOM_SLUG = 'thanh-truc-xuan-yen-0101'
 
 // Ngay am cho tung dam cuoi (da kiem chung: 27/12/2026 = 19/11 Binh Ngo,
 // 1/1/2027 = 24/11 Binh Ngo). Ngay nao khong co trong bang thi an dong am lich.
@@ -59,7 +59,7 @@ export const fallbackWedding: Wedding = {
 export const fallbackEvents: WeddingEvent[] = fallbackWedding.events || []
 
 // Thiep nha trai (groom) DUNG KHI API CHUA CO — vd backend cu chua seed
-// thiep nha trai thi /w/thanh-truc-xuan-yen-nha-trai van hien dung
+// thiep nha trai thi /w/thanh-truc-xuan-yen-0101 van hien dung
 // Le Tan Hon 1/1/2027 thay vi roi ve thiep nha gai.
 export const fallbackGroomWedding: Wedding = {
   id: 2,

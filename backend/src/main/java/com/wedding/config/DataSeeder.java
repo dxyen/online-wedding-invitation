@@ -19,8 +19,9 @@ import java.time.LocalTime;
  * account name (no @email needed). Any other admin account
  * (e.g. the old admin@wedding.local) is removed on startup so that
  * only these two accounts remain.
- * Seed wedding: Thanh Truc &amp; Xuan Yen, slug thanh-truc-xuan-yen,
- * 27/12/2026, Le Thanh Hon 08:00 va Tiec Cuoi 08:30 (don khach 08:00),
+ * Seed wedding: Thanh Truc &amp; Xuan Yen, slug thanh-truc-xuan-yen-2712
+ * (nha gai, 27/12) va thanh-truc-xuan-yen-0101 (nha trai, 01/01),
+ * 27/12/2026, Le Vu Quy 08:00 va Tiec Cuoi 09:00 (don khach 08:00),
  * tai tu gia — Thach Hung, An Giang (ban do: https://maps.app.goo.gl/DGPB7o7WHyMbqfGv9).
  * Tai khoan hop qua la SO THAT (TPBank, VietQR).
  * All seed values are editable later via the Admin API.
@@ -36,6 +37,14 @@ public class DataSeeder implements CommandLineRunner {
     // Link Google Maps cua tung ben (dia chi nha gai / nha trai).
     private static final String BRIDE_MAP_URL = "https://maps.app.goo.gl/DGPB7o7WHyMbqfGv9?g_st=ifm";
     private static final String GROOM_MAP_URL = "https://maps.app.goo.gl/cMCaBVEWuq1ozpsA8?g_st=ifm";
+
+    // Slug (duong link) cua tung thiep: nha gai -2712 (27/12), nha trai
+    // -0101 (01/01) — Yen chot 11/12. Slug cu chi dung de doi ten cho DB
+    // da seed tu truoc.
+    private static final String BRIDE_SLUG = "thanh-truc-xuan-yen-2712";
+    private static final String GROOM_SLUG = "thanh-truc-xuan-yen-0101";
+    private static final String OLD_BRIDE_SLUG = "thanh-truc-xuan-yen";
+    private static final String OLD_GROOM_SLUG = "thanh-truc-xuan-yen-nha-trai";
 
     public DataSeeder(UserRepository userRepository, WeddingRepository weddingRepository,
                       WishRepository wishRepository, PasswordEncoder passwordEncoder) {
@@ -57,9 +66,15 @@ public class DataSeeder implements CommandLineRunner {
                 .filter(u -> !"yendx".equals(u.getEmail()) && !"trucvtt".equals(u.getEmail()))
                 .forEach(userRepository::delete);
 
+        // Doi slug cu -> slug moi cho DB da seed tu truoc (nha gai -2712,
+        // nha trai -0101). Chay TRUOC cac buoc seed/sua ben duoi de khong
+        // seed trung thiep nha trai va cac lookup dung slug moi.
+        renameSlug(OLD_BRIDE_SLUG, BRIDE_SLUG);
+        renameSlug(OLD_GROOM_SLUG, GROOM_SLUG);
+
         if (weddingRepository.count() == 0) {
             Wedding wedding = Wedding.builder()
-                    .slug("thanh-truc-xuan-yen")
+                    .slug(BRIDE_SLUG)
                     .title("Thanh Trúc & Xuân Yên")
                     .weddingDate(LocalDate.of(2026, 12, 27))
                     .ceremonyTime(LocalTime.of(8, 0))
@@ -132,9 +147,9 @@ public class DataSeeder implements CommandLineRunner {
         // ngay/gio va ten le. Lech 1/1/2027 (Thu Sau): Le Tan Hon 08:00–08:30,
         // Tiec Cuoi 10:00–12:30. Chay rieng khi slug chua co nen cung seed duoc
         // cho DB da co thiep nha gai tu truoc.
-        if (weddingRepository.findBySlug("thanh-truc-xuan-yen-nha-trai").isEmpty()) {
+        if (weddingRepository.findBySlug(GROOM_SLUG).isEmpty()) {
             Wedding groomWedding = Wedding.builder()
-                    .slug("thanh-truc-xuan-yen-nha-trai")
+                    .slug(GROOM_SLUG)
                     .title("Thanh Trúc & Xuân Yên")
                     .weddingDate(LocalDate.of(2027, 1, 1))
                     .ceremonyTime(LocalTime.of(8, 0))
@@ -205,7 +220,7 @@ public class DataSeeder implements CommandLineRunner {
         // receptionTime 08:00 (le ra 09:00 — lich trinh suy ra tu gio nay)
         // va chua co mapUrl; thiep nha trai seed truoc co dia chi Thach Hung
         // cu. Cap nhat neu khac de du lieu dung ngay ca khi hang da co.
-        weddingRepository.findBySlug("thanh-truc-xuan-yen").ifPresent(bw -> {
+        weddingRepository.findBySlug(BRIDE_SLUG).ifPresent(bw -> {
             boolean touched = false;
             if (bw.getReceptionTime() == null || !LocalTime.of(9, 0).equals(bw.getReceptionTime())) {
                 bw.setReceptionTime(LocalTime.of(9, 0));
@@ -214,7 +229,7 @@ public class DataSeeder implements CommandLineRunner {
             if (!BRIDE_MAP_URL.equals(bw.getMapUrl())) { bw.setMapUrl(BRIDE_MAP_URL); touched = true; }
             if (touched) weddingRepository.save(bw);
         });
-        weddingRepository.findBySlug("thanh-truc-xuan-yen-nha-trai").ifPresent(gw -> {
+        weddingRepository.findBySlug(GROOM_SLUG).ifPresent(gw -> {
             boolean touched = false;
             if (!GROOM_MAP_URL.equals(gw.getMapUrl())) { gw.setMapUrl(GROOM_MAP_URL); touched = true; }
             if (!"Hòa Thuận, An Giang".equals(gw.getVenueAddress())) { gw.setVenueAddress("Hòa Thuận, An Giang"); touched = true; }
@@ -228,7 +243,7 @@ public class DataSeeder implements CommandLineRunner {
         // Chạy riêng khi bảng wishes còn trống nên cũng bổ sung cho DB đã seed
         // từ trước (khi backend khởi động lại sau khi pull).
         if (wishRepository.count() == 0) {
-            weddingRepository.findBySlug("thanh-truc-xuan-yen").ifPresent(wedding -> {
+            weddingRepository.findBySlug(BRIDE_SLUG).ifPresent(wedding -> {
                 wishRepository.save(Wish.builder()
                         .wedding(wedding).senderName("Thanh Trúc")
                         .message("Cảm ơn anh đã đến bên em và cùng em đi qua bao ngày nắng mưa. Từ hôm nay, em chính thức là vợ anh — cùng nhau xây một mái nhà bình yên, nắm tay nhau đi hết những mùa hoa nhé!")
@@ -243,6 +258,16 @@ public class DataSeeder implements CommandLineRunner {
                         .approved(true).createdAt(LocalDateTime.of(2025, 10, 20, 10, 0)).build());
             });
         }
+    }
+
+    // Doi slug cua dam cuoi da co trong DB (chi khi slug moi chua ton tai,
+    // tranh trung khoa duy nhat neu DB da co ca hai).
+    private void renameSlug(String oldSlug, String newSlug) {
+        if (weddingRepository.findBySlug(newSlug).isPresent()) return;
+        weddingRepository.findBySlug(oldSlug).ifPresent(w -> {
+            w.setSlug(newSlug);
+            weddingRepository.save(w);
+        });
     }
 
     private void ensureAdmin(String username, String fullName) {

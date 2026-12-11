@@ -4,6 +4,7 @@ import AdminLogin from './pages/AdminLogin'
 import AdminLayout from './pages/AdminLayout'
 import AdminRsvps from './pages/AdminRsvps'
 import AdminWishes from './pages/AdminWishes'
+import { FALLBACK_SLUG } from './lib/fallback'
 import type { ReactElement } from 'react'
 
 function RequireAuth({ children }: { children: ReactElement }) {
@@ -18,7 +19,7 @@ function NotFound() {
       <p className="font-hand text-4xl text-brown">Oops!</p>
       <h1 className="mt-2 font-display text-3xl font-semibold text-brown-dark">Không tìm thấy trang</h1>
       <p className="mt-2 text-sm text-brown/80">Đường dẫn bạn mở không tồn tại.</p>
-      <a href="/w/thanh-truc-xuan-yen" className="btn-gold mt-6">Về thiệp cưới</a>
+      <a href={`/w/${FALLBACK_SLUG}`} className="btn-gold mt-6">Về thiệp cưới</a>
     </main>
   )
 }
@@ -26,7 +27,7 @@ function NotFound() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/w/thanh-truc-xuan-yen" replace />} />
+      <Route path="/" element={<Navigate to={`/w/${FALLBACK_SLUG}`} replace />} />
       <Route path="/w/:slug" element={<InvitationPage />} />
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin" element={<RequireAuth><AdminLayout /></RequireAuth>}>
