@@ -3,6 +3,7 @@ package com.wedding.controller;
 import com.wedding.dto.request.RsvpRequest;
 import com.wedding.dto.request.WishRequest;
 import com.wedding.dto.response.*;
+import com.wedding.service.GuestService;
 import com.wedding.service.RsvpService;
 import com.wedding.service.WeddingService;
 import com.wedding.service.WishService;
@@ -20,11 +21,13 @@ public class PublicWeddingController {
     private final WeddingService weddingService;
     private final RsvpService rsvpService;
     private final WishService wishService;
+    private final GuestService guestService;
 
-    public PublicWeddingController(WeddingService weddingService, RsvpService rsvpService, WishService wishService) {
+    public PublicWeddingController(WeddingService weddingService, RsvpService rsvpService, WishService wishService, GuestService guestService) {
         this.weddingService = weddingService;
         this.rsvpService = rsvpService;
         this.wishService = wishService;
+        this.guestService = guestService;
     }
 
     @GetMapping("/{slug}")
@@ -55,6 +58,14 @@ public class PublicWeddingController {
     @GetMapping("/{slug}/gift-accounts")
     public ResponseEntity<ApiResponse<List<GiftAccountResponse>>> getGiftAccounts(@PathVariable String slug) {
         return ResponseEntity.ok(ApiResponse.ok(weddingService.getGiftAccounts(slug)));
+    }
+
+    // Link rieng cua khach (?khach=<code>): code map ve ten khach de hien
+    // tren bia thiep. Chi tra ten + so nguoi duoc moi.
+    @GetMapping("/{slug}/guests/{code}")
+    public ResponseEntity<ApiResponse<PublicGuestResponse>> getGuestByCode(@PathVariable String slug,
+                                                                           @PathVariable String code) {
+        return ResponseEntity.ok(ApiResponse.ok(guestService.resolvePublicGuest(slug, code)));
     }
 
     @PostMapping("/{slug}/rsvp")

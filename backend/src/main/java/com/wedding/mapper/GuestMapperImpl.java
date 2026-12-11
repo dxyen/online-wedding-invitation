@@ -11,7 +11,7 @@ public class GuestMapperImpl implements GuestMapper {
         if (guest == null) return null;
         return GuestResponse.builder()
                 .id(guest.getId()).weddingId(guest.getWedding() != null ? guest.getWedding().getId() : null)
-                .fullName(guest.getFullName()).phone(guest.getPhone()).email(guest.getEmail())
+                .fullName(guest.getFullName()).code(guest.getCode()).phone(guest.getPhone()).email(guest.getEmail())
                 .groupName(guest.getGroupName()).invitedCount(guest.getInvitedCount()).notes(guest.getNotes())
                 .build();
     }

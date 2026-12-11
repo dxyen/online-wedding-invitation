@@ -123,12 +123,22 @@ export interface AuthResponse {
 }
 
 export interface Guest {
-  id?: number | string
-  name: string
+  id: number
+  weddingId: number
+  fullName: string
+  // Code tren link rieng (?khach=<code>) — code map ve ten khach.
+  code?: string
   phone?: string
   email?: string
   groupName?: string
-  side?: string
+  invitedCount: number
+  notes?: string
+}
+
+// Thong tin khach tra ve tu link rieng (chi ten + so nguoi duoc moi).
+export interface PublicGuest {
+  fullName: string
+  invitedCount: number
 }
 
 export interface Rsvp {

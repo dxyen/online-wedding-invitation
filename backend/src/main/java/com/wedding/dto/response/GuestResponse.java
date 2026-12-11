@@ -13,6 +13,7 @@ public class GuestResponse {
     private Long id;
     private Long weddingId;
     private String fullName;
+    private String code;
     private String phone;
     private String email;
     private String groupName;

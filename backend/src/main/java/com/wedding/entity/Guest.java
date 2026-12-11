@@ -32,6 +32,11 @@ public class Guest {
     @Column(nullable = false, length = 150)
     private String fullName;
 
+    // Ma rieng cua khach de tao link moi nguoi mot link (?khach=<code>):
+    // link khong lo ten khach, code map ve ten qua API public.
+    @Column(unique = true, length = 20)
+    private String code;
+
     @Column(length = 30)
     private String phone;
 

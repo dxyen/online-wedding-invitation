@@ -2,6 +2,7 @@ package com.wedding.config;
 
 import com.wedding.entity.*;
 import com.wedding.repository.*;
+import com.wedding.util.GuestCodes;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -32,6 +33,7 @@ public class DataSeeder implements CommandLineRunner {
     private final UserRepository userRepository;
     private final WeddingRepository weddingRepository;
     private final WishRepository wishRepository;
+    private final GuestRepository guestRepository;
     private final PasswordEncoder passwordEncoder;
 
     // Link Google Maps cua tung ben (dia chi nha gai / nha trai).
@@ -47,10 +49,12 @@ public class DataSeeder implements CommandLineRunner {
     private static final String OLD_GROOM_SLUG = "thanh-truc-xuan-yen-nha-trai";
 
     public DataSeeder(UserRepository userRepository, WeddingRepository weddingRepository,
-                      WishRepository wishRepository, PasswordEncoder passwordEncoder) {
+                      WishRepository wishRepository, GuestRepository guestRepository,
+                      PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.weddingRepository = weddingRepository;
         this.wishRepository = wishRepository;
+        this.guestRepository = guestRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -71,6 +75,17 @@ public class DataSeeder implements CommandLineRunner {
         // seed trung thiep nha trai va cac lookup dung slug moi.
         renameSlug(OLD_BRIDE_SLUG, BRIDE_SLUG);
         renameSlug(OLD_GROOM_SLUG, GROOM_SLUG);
+
+        // Khach them tu truoc chua co code (link rieng ?khach=<code>) thi
+        // cap code ngay khi khoi dong de admin lay link gui khach duoc.
+        guestRepository.findByCodeIsNull().forEach(g -> {
+            String code;
+            do {
+                code = GuestCodes.generate();
+            } while (guestRepository.existsByCode(code));
+            g.setCode(code);
+            guestRepository.save(g);
+        });
 
         if (weddingRepository.count() == 0) {
             Wedding wedding = Wedding.builder()

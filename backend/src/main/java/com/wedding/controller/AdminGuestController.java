@@ -38,6 +38,15 @@ public class AdminGuestController {
                 .body(ApiResponse.ok("Guest created", guestService.create(weddingId, request)));
     }
 
+    // Them nhieu khach mot luc tu danh sach ten (moi phan tu mot dong,
+    // co the kem "| so nguoi"). Moi khach duoc cap code rieng de tao link.
+    @PostMapping("/bulk")
+    public ResponseEntity<ApiResponse<List<GuestResponse>>> createBulk(@RequestParam Long weddingId,
+                                                                       @RequestBody List<String> names) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.ok("Guests created", guestService.createBulk(weddingId, names)));
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<GuestResponse>> update(@PathVariable Long id,
                                                              @Valid @RequestBody GuestRequest request) {

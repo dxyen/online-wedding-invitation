@@ -20,13 +20,12 @@ import LoadingSpinner from '../components/LoadingSpinner'
 export default function InvitationPage() {
   const { slug = FALLBACK_SLUG } = useParams()
   const [searchParams] = useSearchParams()
-  // Ten khach theo link: /w/<slug>?khach=Anh+Tuấn — moi nguoi mot link
-  // rieng, bia thiep hien "Thân Mời Anh Tuấn" thay vi "Quý khách".
-  // Chap nhan ca ?ten= cho de nho. Cat ngan de ten dai khong vo bo cuc.
-  const guestName = (searchParams.get('khach') || searchParams.get('ten') || '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 60)
+  // Link rieng cua khach: /w/<slug>?khach=<code> — code map ve ten khach
+  // qua API (link khong lo ten). Khong co code / code sai thi bia hien
+  // "Quý khách" nhu cu.
+  const guestCode = (searchParams.get('khach') || '').trim()
+  const [guestName, setGuestName] = useState('')
+  const [invitedCount, setInvitedCount] = useState(1)
   const [opened, setOpened] = useState(false)
   const [loading, setLoading] = useState(true)
   // Du lieu mau chon theo slug ngay tu dau: thiep nha trai dung mau nha trai
@@ -53,12 +52,18 @@ export default function InvitationPage() {
   // (frontend/public/images/album/), dung truc tiep fallbackAlbum — API van
   // tra 2 anh placeholder cu nen neu tai ve se de len anh that.
   const loadAll = async () => {
-    const [w, e, ws, g] = await Promise.all([
+    const [w, e, ws, g, guest] = await Promise.all([
       publicApi.getWedding(slug).catch(() => null),
       publicApi.getEvents(slug).catch(() => null),
       publicApi.getWishes(slug).catch(() => null),
-      publicApi.getGiftAccounts(slug).catch(() => null)
+      publicApi.getGiftAccounts(slug).catch(() => null),
+      // Tra ten khach tu code tren link rieng (khong co code thi bo qua).
+      guestCode ? publicApi.getGuestByCode(slug, guestCode).catch(() => null) : Promise.resolve(null)
     ])
+    if (guest?.fullName) {
+      setGuestName(guest.fullName)
+      if (guest.invitedCount > 0) setInvitedCount(guest.invitedCount)
+    }
     if (w) setWedding(w)
     else setWedding(fbWedding)
     // Chi nhan mang: neu mot endpoint list tra ve dang khac (vd object do
@@ -206,7 +211,7 @@ export default function InvitationPage() {
             <EventInfo wedding={wedding} events={events} />
             <Schedule wedding={wedding} />
             <AlbumGallery photos={album} />
-            <RsvpForm slug={slug} initialName={guestName} />
+            <RsvpForm slug={slug} initialName={guestName} initialCount={invitedCount} />
             <WishBook slug={slug} wishes={wishes} onSent={loadWishes} />
             <GiftBox accounts={gifts} />
           </main>

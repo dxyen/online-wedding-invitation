@@ -1,5 +1,5 @@
 import axios from 'axios'
-import type { AuthResponse, GiftAccount, RsvpRequest, Stats, TimelineItem, AlbumPhoto, Wedding, WeddingEvent, Wish, WishRequest } from './types'
+import type { AuthResponse, GiftAccount, Guest, PublicGuest, RsvpRequest, Stats, TimelineItem, AlbumPhoto, Wedding, WeddingEvent, Wish, WishRequest } from './types'
 
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080/api',
@@ -69,6 +69,9 @@ export const publicApi = {
   getEvents: (slug: string) => api.get<WeddingEvent[]>(`/public/weddings/${slug}/events`).then((r) => r.data),
   getWishes: (slug: string) => api.get<Wish[]>(`/public/weddings/${slug}/wishes`).then((r) => r.data),
   getGiftAccounts: (slug: string) => api.get<GiftAccount[]>(`/public/weddings/${slug}/gift-accounts`).then((r) => r.data),
+  // Link rieng cua khach (?khach=<code>): code map ve ten khach.
+  getGuestByCode: (slug: string, code: string) =>
+    api.get<PublicGuest>(`/public/weddings/${slug}/guests/${encodeURIComponent(code)}`).then((r) => r.data),
   sendRsvp: (slug: string, body: RsvpRequest) => api.post(`/public/weddings/${slug}/rsvp`, body).then((r) => r.data),
   sendWish: (slug: string, body: WishRequest) => api.post(`/public/weddings/${slug}/wishes`, body).then((r) => r.data)
 }
@@ -93,7 +96,11 @@ export const adminApi = {
   listAlbum: (id: number | string) => api.get<AlbumPhoto[]>(`/admin/weddings/${id}/album`).then((r) => r.data),
   listEvents: (id: number | string) => api.get<WeddingEvent[]>(`/admin/weddings/${id}/events`).then((r) => r.data),
   listGiftAccounts: (id: number | string) => api.get<GiftAccount[]>(`/admin/weddings/${id}/gift-accounts`).then((r) => r.data),
-  listGuests: () => api.get<unknown[]>('/admin/guests').then((r) => r.data),
+  listGuests: (weddingId: number | string) =>
+    api.get<Guest[]>('/admin/guests', { params: { weddingId } }).then((r) => r.data),
+  createGuestsBulk: (weddingId: number | string, names: string[]) =>
+    api.post<Guest[]>('/admin/guests/bulk', names, { params: { weddingId } }).then((r) => r.data),
+  deleteGuest: (id: number | string) => api.delete(`/admin/guests/${id}`).then((r) => r.data),
   listRsvps: (weddingId: number | string) => api.get<unknown[]>('/admin/rsvps', { params: { weddingId } }).then((r) => r.data),
   listWishes: (weddingId?: number | string) => api.get<Wish[]>('/admin/wishes', { params: weddingId ? { weddingId } : {} }).then((r) => r.data),
   approveWish: (id: number | string) => api.put(`/admin/wishes/${id}/approve`).then((r) => r.data),

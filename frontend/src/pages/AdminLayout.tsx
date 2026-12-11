@@ -1,7 +1,8 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 
-// Trang quản trị chỉ còn 2 mục: Xác nhận tham dự (RSVP) và Lời chúc.
+// Trang quản trị: Khách mời (link riêng), Xác nhận tham dự (RSVP), Lời chúc.
 const LINKS = [
+  { to: '/admin/guests', label: 'Khách mời' },
   { to: '/admin/rsvps', label: 'Xác nhận (RSVP)' },
   { to: '/admin/wishes', label: 'Lời chúc' }
 ]

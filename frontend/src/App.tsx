@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import InvitationPage from './pages/InvitationPage'
 import AdminLogin from './pages/AdminLogin'
 import AdminLayout from './pages/AdminLayout'
+import AdminGuests from './pages/AdminGuests'
 import AdminRsvps from './pages/AdminRsvps'
 import AdminWishes from './pages/AdminWishes'
 import { FALLBACK_SLUG } from './lib/fallback'
@@ -32,6 +33,7 @@ export default function App() {
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin" element={<RequireAuth><AdminLayout /></RequireAuth>}>
         <Route index element={<Navigate to="rsvps" replace />} />
+        <Route path="guests" element={<AdminGuests />} />
         <Route path="rsvps" element={<AdminRsvps />} />
         <Route path="wishes" element={<AdminWishes />} />
         <Route path="*" element={<Navigate to="/admin/rsvps" replace />} />
