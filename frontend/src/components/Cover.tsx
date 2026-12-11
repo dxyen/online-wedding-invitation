@@ -2,7 +2,7 @@ import type { Wedding } from '../lib/types'
 import { handleImgError } from '../lib/fallback'
 import Petals from './Petals'
 
-export default function Cover({ wedding, coverPhoto, onOpen }: { wedding: Wedding; coverPhoto?: string; onOpen: () => void }) {
+export default function Cover({ wedding, coverPhoto, guestName, onOpen }: { wedding: Wedding; coverPhoto?: string; guestName?: string; onOpen: () => void }) {
   const [y, m, d] = (wedding.weddingDate || '2026-12-27').split('-')
   return (
     <section className="cover-overlay" aria-label="Bìa thiệp cưới">
@@ -23,7 +23,9 @@ export default function Cover({ wedding, coverPhoto, onOpen }: { wedding: Weddin
         </div>
         <div className="cover-guest">
           <p className="lbl">Thân Mời</p>
-          <p className="name">Quý khách</p>
+          {/* Ten khach theo link (?khach=...): moi nguoi mot link rieng.
+              Khong co ten thi giu "Quý khách" nhu cu. */}
+          <p className="name">{guestName || 'Quý khách'}</p>
           <p>Đến dự buổi tiệc chung vui cùng gia đình</p>
         </div>
         <button type="button" onClick={onOpen} className="inv-btn cover-btn">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, useSearchParams } from 'react-router-dom'
 import { publicApi } from '../lib/api'
 import { FALLBACK_SLUG, GROOM_SLUG, fallbackAlbum, fallbackEvents, fallbackGiftAccounts, fallbackGroomEvents, fallbackGroomWedding, fallbackWedding, fallbackWishes, handleImgError } from '../lib/fallback'
 import type { AlbumPhoto, GiftAccount, Wedding, WeddingEvent, Wish } from '../lib/types'
@@ -19,6 +19,14 @@ import LoadingSpinner from '../components/LoadingSpinner'
 
 export default function InvitationPage() {
   const { slug = FALLBACK_SLUG } = useParams()
+  const [searchParams] = useSearchParams()
+  // Ten khach theo link: /w/<slug>?khach=Anh+Tuấn — moi nguoi mot link
+  // rieng, bia thiep hien "Thân Mời Anh Tuấn" thay vi "Quý khách".
+  // Chap nhan ca ?ten= cho de nho. Cat ngan de ten dai khong vo bo cuc.
+  const guestName = (searchParams.get('khach') || searchParams.get('ten') || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 60)
   const [opened, setOpened] = useState(false)
   const [loading, setLoading] = useState(true)
   // Du lieu mau chon theo slug ngay tu dau: thiep nha trai dung mau nha trai
@@ -158,7 +166,7 @@ export default function InvitationPage() {
   return (
     <>
       {!opened ? (
-        <Cover wedding={wedding} coverPhoto={coverPhoto} onOpen={handleOpen} />
+        <Cover wedding={wedding} coverPhoto={coverPhoto} guestName={guestName} onOpen={handleOpen} />
       ) : (
         <div className="page">
           {isFallback && (
@@ -198,7 +206,7 @@ export default function InvitationPage() {
             <EventInfo wedding={wedding} events={events} />
             <Schedule wedding={wedding} />
             <AlbumGallery photos={album} />
-            <RsvpForm slug={slug} />
+            <RsvpForm slug={slug} initialName={guestName} />
             <WishBook slug={slug} wishes={wishes} onSent={loadWishes} />
             <GiftBox accounts={gifts} />
           </main>

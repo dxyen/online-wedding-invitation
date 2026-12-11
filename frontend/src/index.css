@@ -299,7 +299,7 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
 .arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cover-guest { margin-top: 18px; }
 .cover-guest .lbl { letter-spacing: 0.28em; font-size: 11px; color: var(--brown-mid); text-transform: uppercase; }
-.cover-guest .name { font-family: 'Dancing Script', cursive; font-size: 32px; color: var(--brown-dark); margin-top: 4px; }
+.cover-guest .name { font-family: 'Dancing Script', cursive; font-size: 32px; color: var(--brown-dark); margin-top: 4px; padding: 0 10px; overflow-wrap: break-word; }
 .cover-guest p { font-size: 13.5px; font-weight: 300; color: var(--ink-soft); margin-top: 4px; }
 .cover-btn { margin-top: 22px; align-self: center; }
 

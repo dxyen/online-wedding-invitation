@@ -3,9 +3,10 @@ import { useInView } from '../hooks/useInView'
 import { getErrorMessage, publicApi } from '../lib/api'
 import SectionHeading from './SectionHeading'
 
-export default function RsvpForm({ slug }: { slug: string }) {
+export default function RsvpForm({ slug, initialName }: { slug: string; initialName?: string }) {
   const ref = useInView<HTMLDivElement>()
-  const [name, setName] = useState('')
+  // Ten khach tu link (?khach=...) dien san de khach khoi go lai.
+  const [name, setName] = useState(initialName || '')
   const [phone, setPhone] = useState('')
   const [attending, setAttending] = useState('yes')
   const [guestCount, setGuestCount] = useState(1)
