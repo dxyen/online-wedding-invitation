@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import QRCode from 'qrcode'
 import { adminApi, getErrorMessage } from '../lib/api'
 import type { Guest, Wedding } from '../lib/types'
 import LoadingSpinner from '../components/LoadingSpinner'
@@ -25,6 +26,10 @@ export default function AdminGuests() {
   const [search, setSearch] = useState('')
   const [copiedId, setCopiedId] = useState<number | string>('')
   const [copiedAll, setCopiedAll] = useState(false)
+  // Anh QR dang xem: tieu de tren the, dong phu, link va ten file khi tai.
+  const [qrTarget, setQrTarget] = useState<{ title: string; link: string; fileName: string } | null>(null)
+  const [qrImg, setQrImg] = useState('')
+  const [copiedImg, setCopiedImg] = useState(false)
 
   const loadSide = (wedding: Wedding) => {
     setCurrent(wedding)
@@ -139,6 +144,96 @@ export default function AdminGuests() {
     }
   }
 
+  // Ve the QR dep de gui/in: ten hai vo chong, ma QR, loi moi theo ten khach.
+  useEffect(() => {
+    if (!qrTarget) { setQrImg(''); return }
+    let alive = true
+    ;(async () => {
+      try {
+        await document.fonts.load('64px "Dancing Script"')
+        await document.fonts.load('54px "Dancing Script"')
+      } catch { /* font chua tai xong thi dung font du phong */ }
+      const qrCanvas = document.createElement('canvas')
+      await QRCode.toCanvas(qrCanvas, qrTarget.link, {
+        width: 600,
+        margin: 2,
+        color: { dark: '#3e2b1d', light: '#ffffff' }
+      })
+      const W = 900
+      const H = 1180
+      const canvas = document.createElement('canvas')
+      canvas.width = W
+      canvas.height = H
+      const ctx = canvas.getContext('2d')
+      if (!ctx) return
+      ctx.fillStyle = '#fffaf2'
+      ctx.fillRect(0, 0, W, H)
+      ctx.strokeStyle = '#c2a077'
+      ctx.lineWidth = 3
+      ctx.strokeRect(28, 28, W - 56, H - 56)
+      ctx.textAlign = 'center'
+      ctx.fillStyle = '#8a6a51'
+      ctx.font = '600 30px sans-serif'
+      ctx.fillText('T H I Ệ P   M Ờ I   C Ư Ớ I', W / 2, 118)
+      ctx.fillStyle = '#6f4e37'
+      ctx.font = '72px "Dancing Script", cursive'
+      ctx.fillText('Thanh Trúc & Xuân Yên', W / 2, 208)
+      if (current?.weddingDate) {
+        const [y, m, d] = current.weddingDate.split('-')
+        ctx.fillStyle = '#c2a077'
+        ctx.font = '34px sans-serif'
+        ctx.fillText(`${d} · ${m} · ${y}`, W / 2, 262)
+      }
+      // Khung trang quanh QR
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(W / 2 - 320, 300, 640, 640)
+      ctx.strokeStyle = '#e7d8c3'
+      ctx.lineWidth = 2
+      ctx.strokeRect(W / 2 - 320, 300, 640, 640)
+      ctx.drawImage(qrCanvas, W / 2 - 300, 320, 600, 600)
+      ctx.fillStyle = '#6f4e37'
+      ctx.font = '58px "Dancing Script", cursive'
+      ctx.fillText(qrTarget.title, W / 2, 1032)
+      ctx.fillStyle = '#8a6a51'
+      ctx.font = '30px sans-serif'
+      ctx.fillText('Quét mã QR để mở thiệp cưới', W / 2, 1096)
+      if (alive) setQrImg(canvas.toDataURL('image/png'))
+    })().catch(() => { if (alive) setError('Không tạo được mã QR. Vui lòng thử lại.') })
+    return () => { alive = false }
+  }, [qrTarget, current])
+
+  const openGuestQr = (g: Guest) =>
+    setQrTarget({ title: `Thân mời ${g.fullName}`, link: guestLink(g), fileName: `qr-thiep-${g.code || g.id}.png` })
+
+  const openGeneralQr = () => {
+    if (!current) return
+    setQrTarget({
+      title: 'Trân trọng kính mời',
+      link: `${window.location.origin}/w/${current.slug}`,
+      fileName: `qr-thiep-chung-${current.slug}.png`
+    })
+  }
+
+  const downloadQr = () => {
+    if (!qrImg || !qrTarget) return
+    const a = document.createElement('a')
+    a.href = qrImg
+    a.download = qrTarget.fileName
+    a.click()
+  }
+
+  const copyQrImage = async () => {
+    if (!qrImg) return
+    try {
+      const blob = await (await fetch(qrImg)).blob()
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+      setCopiedImg(true)
+      window.setTimeout(() => setCopiedImg(false), 1800)
+    } catch {
+      setError('Trình duyệt không cho copy ảnh, anh bấm "Tải ảnh QR" rồi gửi file nhé.')
+    }
+  }
+
   if (loading && guests.length === 0 && weddings.length === 0) return <LoadingSpinner text="Đang tải khách mời…" />
   const sideLabel = (w: Wedding) => w.slug === GROOM_SLUG
     ? `Nhà trai · ${formatDate(w.weddingDate)}`
@@ -195,6 +290,9 @@ export default function AdminGuests() {
         <button type="button" onClick={copyAll} disabled={guests.length === 0} className="rounded-full border border-brown/30 px-4 py-2 text-sm text-brown hover:bg-cream-dark disabled:opacity-50">
           {copiedAll ? 'Đã copy tất cả ✓' : 'Copy tất cả link'}
         </button>
+        <button type="button" onClick={openGeneralQr} disabled={!current} className="rounded-full border border-brown/30 px-4 py-2 text-sm text-brown hover:bg-cream-dark disabled:opacity-50">
+          QR thiệp chung
+        </button>
         {loading && <span className="text-sm text-brown/70">Đang tải…</span>}
       </div>
       <p className="mt-2 text-xs text-brown/60">
@@ -222,6 +320,9 @@ export default function AdminGuests() {
                   <button type="button" onClick={() => copyLink(g)} className="rounded-full border border-brown/30 px-3 py-1 text-xs text-brown hover:bg-cream-dark">
                     {copiedId === g.id ? 'Đã copy ✓' : 'Copy link'}
                   </button>
+                  <button type="button" onClick={() => openGuestQr(g)} className="ml-2 rounded-full border border-brown/30 px-3 py-1 text-xs text-brown hover:bg-cream-dark">
+                    Mã QR
+                  </button>
                   <button type="button" onClick={() => removeGuest(g)} className="ml-2 rounded-full border border-red-200 px-3 py-1 text-xs text-red-600 hover:bg-red-50">
                     Xóa
                   </button>
@@ -238,6 +339,36 @@ export default function AdminGuests() {
           </tbody>
         </table>
       </div>
+
+      {qrTarget && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4"
+          onClick={() => setQrTarget(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mã QR thiệp cưới"
+        >
+          <div className="w-full max-w-sm rounded-2xl bg-white p-4 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            {qrImg ? (
+              <img src={qrImg} alt={`Mã QR ${qrTarget.title}`} className="w-full rounded-xl" />
+            ) : (
+              <p className="py-16 text-center text-sm text-brown/70">Đang tạo mã QR…</p>
+            )}
+            <p className="mt-3 break-all text-center text-xs text-brown/60">{qrTarget.link}</p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <button type="button" onClick={downloadQr} disabled={!qrImg} className="btn-gold disabled:opacity-60">
+                Tải ảnh QR
+              </button>
+              <button type="button" onClick={copyQrImage} disabled={!qrImg} className="rounded-full border border-brown/30 px-4 py-2 text-sm text-brown hover:bg-cream-dark disabled:opacity-50">
+                {copiedImg ? 'Đã copy ảnh ✓' : 'Copy ảnh'}
+              </button>
+              <button type="button" onClick={() => setQrTarget(null)} className="rounded-full border border-brown/30 px-4 py-2 text-sm text-brown hover:bg-cream-dark">
+                Đóng
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
