@@ -85,6 +85,48 @@ export default function InvitationPage() {
     return () => { alive = false }
   }, [slug])
 
+  // Mo thiep xong thi trang tu cuon nhe xuong de khach xem dan tung muc.
+  // Nguoi dung cham man hinh / lan chuot / bam phim la dung han, tra
+  // quyen cuon tay nhu binh thuong (khong tu chay lai).
+  useEffect(() => {
+    if (!opened) return
+    const SPEED = 60 // px/giay — cuon nhe
+    let raf = 0
+    let timer = 0
+    let stopped = false
+    let last = 0
+    let acc = 0
+    const stopEvents = ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'] as const
+    function stop() {
+      if (stopped) return
+      stopped = true
+      window.clearTimeout(timer)
+      cancelAnimationFrame(raf)
+      stopEvents.forEach((e) => window.removeEventListener(e, stop))
+    }
+    stopEvents.forEach((e) => window.addEventListener(e, stop, { passive: true }))
+    // Cho khach ngam hero mot chut roi moi bat dau cuon.
+    timer = window.setTimeout(() => {
+      last = performance.now()
+      const step = (now: number) => {
+        if (stopped) return
+        const dt = Math.min((now - last) / 1000, 0.05)
+        last = now
+        acc += SPEED * dt
+        const dy = Math.floor(acc)
+        if (dy > 0) {
+          acc -= dy
+          window.scrollBy(0, dy)
+        }
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+        if (atBottom) { stop(); return }
+        raf = requestAnimationFrame(step)
+      }
+      raf = requestAnimationFrame(step)
+    }, 1500)
+    return stop
+  }, [opened])
+
   if (loading) return <LoadingSpinner />
 
   // Banner "API chưa kết nối" chỉ hiện khi đang hiển thị dữ liệu mẫu —
