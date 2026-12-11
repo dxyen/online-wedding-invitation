@@ -91,7 +91,7 @@ export default function AdminGuests() {
 
   // Loi moi viet lien kem link de dan vao Zalo/Messenger (chi nhan chu thuong).
   const guestMessage = (g: Guest) =>
-    `Thân mời ${g.fullName} 💌\nMời xem thiệp cưới của Thanh Trúc & Xuân Yên tại đây:\n${guestLink(g)}`
+    `Thân mời ${g.fullName} 💌\n${guestLink(g)}`
 
   const copyLink = async (g: Guest) => {
     if (await copyRich(guestAnchor(g), guestMessage(g))) {
