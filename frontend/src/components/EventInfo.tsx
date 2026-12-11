@@ -20,6 +20,12 @@ function formatEventTime(ev: WeddingEvent): string {
   return ev.startTime ? ev.startTime.slice(0, 5) : '08:00'
 }
 
+function addMinutes(time: string, mins: number): string {
+  const [h, m] = time.split(':').map(Number)
+  const total = (h || 0) * 60 + (m || 0) + mins
+  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`
+}
+
 // 'Chủ Nhật ✦ 27 · 12 · 2026' — như thẻ sự kiện trên bản artifact.
 // Trả về từng phần để dấu ✦ được vẽ nhỏ màu vàng (11px #c2a077) như bản app.
 function formatEventDateParts(ev: WeddingEvent, wedding: Wedding): { weekday: string; date: string } {
@@ -107,6 +113,10 @@ export default function EventInfo({ wedding, events }: { wedding: Wedding; event
   const ref = useInView<HTMLDivElement>()
   const list = events.length > 0 ? events : (wedding.events || [])
   const display = list.flatMap(splitMergedEvent)
+  // Gio don khach: nha gai = gio le (08:00); nha trai 08:00 ruoc dau + le
+  // Tan Hon nen 09:00 moi don khach (Yen xac nhan 11/12).
+  const ceremony = (wedding.ceremonyTime || '08:00').slice(0, 5)
+  const welcomeTime = wedding.slug === GROOM_SLUG ? addMinutes(ceremony, 60) : ceremony
   return (
     <section id="info" className="inv-section">
       <SectionHeading eyebrow="Thông tin" title="Lễ & Tiệc Cưới" script />
@@ -118,7 +128,7 @@ export default function EventInfo({ wedding, events }: { wedding: Wedding; event
             <p className="event-orn" aria-hidden="true">❦</p>
             <h3>{ev.title}</h3>
             <p className="event-time">{formatEventTime(ev)}</p>
-            {i === 0 && <p className="event-when">Đón khách từ 08:00</p>}
+            {i === 0 && <p className="event-when">Đón khách từ {welcomeTime}</p>}
             <p className="event-date">
               <span>{parts.weekday}</span>
               <span className="event-star" aria-hidden="true">✦</span>
