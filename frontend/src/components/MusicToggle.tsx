@@ -31,14 +31,27 @@ const MusicToggle = forwardRef<MusicToggleHandle, { visible?: boolean }>(functio
       return
     }
     startedRef.current = true
-    const playFromStart = () => {
-      seekToStart()
-      audio.play().catch(() => { startedRef.current = false })
+    // Phát NGAY trong cử chỉ chạm "Mở Thiệp". Trước đây nếu metadata chưa
+    // tải xong thì play() bị hoãn tới sự kiện loadedmetadata — nằm ngoài cử
+    // chỉ người dùng nên trình duyệt trong app (Zalo...) chặn phát, nhạc
+    // không bao giờ kêu. Tua giây 16 trước khi có metadata vẫn được trình
+    // duyệt ghi nhớ và áp dụng khi dữ liệu về.
+    try { audio.currentTime = MUSIC_START_SECONDS } catch { /* metadata chưa tải */ }
+    const attempt = audio.play()
+    if (attempt) {
+      attempt.catch(() => {
+        startedRef.current = false
+        // Vẫn bị chặn thì chờ lần chạm tiếp theo của khách để phát lại.
+        const retry = () => start()
+        window.addEventListener('touchend', retry, { once: true })
+        window.addEventListener('pointerup', retry, { once: true })
+      })
     }
-    if (audio.readyState >= 1) {
-      playFromStart()
-    } else {
-      audio.addEventListener('loadedmetadata', playFromStart, { once: true })
+    // Nếu cú tua bị bỏ qua vì metadata chưa tải, tua lại khi dữ liệu về.
+    if (audio.readyState < 1) {
+      audio.addEventListener('loadedmetadata', () => {
+        if (audio.currentTime < MUSIC_START_SECONDS - 1) seekToStart()
+      }, { once: true })
     }
   }, [seekToStart])
 
@@ -80,7 +93,7 @@ const MusicToggle = forwardRef<MusicToggleHandle, { visible?: boolean }>(functio
     <>
       {/* Thẻ <audio> luôn gắn trong DOM để audioRef có phần tử thật;
           dock chỉ hiện sau khi bấm "Mở Thiệp" (visible). */}
-      <audio ref={audioRef} src={MUSIC_SRC} preload="metadata" />
+      <audio ref={audioRef} src={MUSIC_SRC} preload="auto" playsInline />
       <div className="music-dock" style={{ display: visible ? 'flex' : 'none' }}>
         <span className="music-label">♫ {SONG_LABEL}</span>
         <button
