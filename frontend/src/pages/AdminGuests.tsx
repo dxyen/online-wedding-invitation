@@ -89,8 +89,12 @@ export default function AdminGuests() {
   const guestAnchor = (g: Guest) =>
     `<a href="${escapeHtml(guestLink(g))}">Thân mời ${escapeHtml(g.fullName)}</a>`
 
+  // Loi moi viet lien kem link de dan vao Zalo/Messenger (chi nhan chu thuong).
+  const guestMessage = (g: Guest) =>
+    `Thân mời ${g.fullName} 💌\nMời xem thiệp cưới của Thanh Trúc & Xuân Yên tại đây:\n${guestLink(g)}`
+
   const copyLink = async (g: Guest) => {
-    if (await copyRich(guestAnchor(g), guestLink(g))) {
+    if (await copyRich(guestAnchor(g), guestMessage(g))) {
       setCopiedId(g.id)
       window.setTimeout(() => setCopiedId(''), 1800)
     }
@@ -194,8 +198,8 @@ export default function AdminGuests() {
         {loading && <span className="text-sm text-brown/70">Đang tải…</span>}
       </div>
       <p className="mt-2 text-xs text-brown/60">
-        Copy link rồi dán vào Gmail, Word… sẽ hiện chữ <i>“Thân mời tên khách”</i> bấm được, không lộ URL.
-        Zalo/Messenger chỉ nhận chữ thường nên vẫn hiện URL gốc.
+        Copy link rồi dán vào Zalo/Messenger sẽ ra sẵn lời mời <i>“Thân mời tên khách 💌…”</i> kèm link.
+        Dán vào Gmail, Word, Teams… sẽ hiện chữ <i>“Thân mời tên khách”</i> bấm được, không lộ URL.
       </p>
 
       <div className="card mt-4 overflow-x-auto">
