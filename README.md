@@ -1,138 +1,170 @@
 # Online Wedding Invitation
 
-Thiệp cưới online: khách mở link thiệp, xem thông tin cưới, gửi RSVP và lời
-chúc; admin đăng nhập quản lý toàn bộ nội dung thiệp (thông tin cưới,
-timeline, album, sự kiện, khách mời, RSVP, lời chúc, hộp quà mừng).
+A digital wedding invitation for **Thanh Trúc & Xuân Yên**. Guests open their
+personal invitation link, view the wedding details, confirm attendance (RSVP),
+and leave wishes. The couple manages guests, RSVPs, and wishes from an admin
+page.
 
 - **Frontend:** React 18 + Vite
-- **Backend:** Java 17, Spring Boot 3 (REST API `/api`, JWT)
+- **Backend:** Java 17, Spring Boot 3 (REST API under `/api`, JWT auth)
 - **Database:** MySQL 8.0 (`wedding_db`, `utf8mb4`)
 
-## Demo seed
+## The invitations
 
-Thiệp mẫu đã có sẵn trong database:
+There are two invitations — one for each family — sharing the same design,
+album, gift box, and wish book. RSVPs and guest lists are kept separate per
+side.
 
-| | |
-| --- | --- |
-| Cô dâu & chú rể | **Thanh Trúc & Xuân Yên** (nữ trước, monogram T ♥ Y) |
-| Ngày cưới | **27/12/2026** |
-| Lễ Thành Hôn & Tiệc Cưới | 08:00 — Tư gia, Thạnh Hưng, An Giang (đón khách từ 07:30) |
-| Slug / URL thiệp | `thanh-truc-xuan-yen` → `http://localhost:5173/w/thanh-truc-xuan-yen` |
-| API public | `http://localhost:8080/api/public/weddings/thanh-truc-xuan-yen` |
+| | Bride's side | Groom's side |
+| --- | --- | --- |
+| Date | **Sunday, 27 Dec 2026** | **Friday, 1 Jan 2027** |
+| Ceremony | Lễ Vu Quy, 08:00 | Lễ Tân Hôn, 08:00 (bride pickup + ceremony) |
+| Reception | 09:00–11:30 | 10:00–12:30 |
+| Venue | Private home, Thạnh Hưng, An Giang | Private home, Hòa Thuận, An Giang |
+| Slug / URL | `thanh-truc-xuan-yen-2712` → `http://localhost:5173/w/thanh-truc-xuan-yen-2712` | `thanh-truc-xuan-yen-0101` → `http://localhost:5173/w/thanh-truc-xuan-yen-0101` |
 
-> ⚠ **Số tài khoản hộp quà trong seed là SỐ MẪU** (vd: `1903123456`), không
-> phải số thật. Đổi sang số thật qua trang Admin trước khi gửi thiệp cho khách.
->
-> Ngày cưới, giờ lễ/tiệc, địa điểm, ảnh và lời chúc trong seed đều là dữ liệu
-> demo, sửa được qua trang Admin — không cần sửa code hay SQL.
+Names are always shown bride-first (**Thanh Trúc & Xuân Yên**, monogram T ♥ Y).
 
-## Nhạc nền
+## Features
 
-Thiệp phát bản thu gốc **"Em Đồng Ý (I Do)" — Đức Phúc × 911 × Khắc Hưng**
-khi khách bấm "Mở Thiệp":
+- **Cover + auto-scroll** — guests tap "Mở Thiệp" (Open Invitation); the page
+  then scrolls gently on its own and stops for good as soon as the guest
+  interacts.
+- **Hero, countdown, invitation letter** with a monthly calendar and the
+  lunar date, ceremony/reception cards with map links and downloadable
+  `.ics` calendar files, and a program timeline per side.
+- **Photo album** — 8 studio/ceremony photos in native aspect ratios with a
+  lightbox (keyboard navigation supported).
+- **Personalized guest links** — every guest gets a short code
+  (`/w/<slug>?khach=<code>`), so the link never exposes the guest's name.
+  Opening it shows "Thân Mời <guest name>" on the cover and pre-fills the
+  RSVP name and party size. Invalid or missing codes fall back to
+  "Quý khách".
+- **RSVP** — attending / not attending, party size (hidden for
+  non-attendees), stored per side.
+- **Wish book** — wishes appear immediately (auto-approved) in a shared pool
+  across both invitations; the page shows the 6 newest with a "see all"
+  modal.
+- **Gift box** — TPBank accounts for the bride and groom with VietQR codes
+  rendered in the browser from the stored VietQR payloads.
+- **Background music** — "Em Đồng Ý (I Do)" starts at second 16 when the
+  invitation is opened and loops from there; a round toggle button pauses /
+  resumes. Audio file: `frontend/public/audio/em-dong-y-i-do.mp3`;
+  component: `frontend/src/components/MusicToggle.tsx`.
+- **Admin** (`/admin`) — three sections only:
+  - **Khách mời (Guests):** bride/groom tabs, bulk-add guests (one name per
+    line, optional `| party size`), per-guest copyable invitation message
+    (rich-text "Thân mời <name>" anchor for Teams/Gmail/Word plus a
+    ready-to-send plain-text message for Zalo/Messenger), and a designed
+    per-guest QR card (download PNG / copy image) plus a general QR per side.
+  - **Xác nhận (RSVP):** responses split into bride/groom tabs with expected
+    attending totals.
+  - **Lời chúc (Wishes):** edit and delete only (no approve/reject step).
 
-- File nhạc nhúng sẵn: `frontend/public/audio/em-dong-y-i-do.mp3` (128kbps/44.1kHz, 3:41).
-- Bắt đầu phát từ **giây 16** (bỏ qua đoạn dạo đầu); hết bài thì lặp lại từ giây 16.
-- Nút nhạc tròn ở góc dưới bên phải để tạm dừng / phát tiếp đúng chỗ đang dừng.
-- Component: `frontend/src/components/MusicToggle.tsx` (thẻ `<audio>`, không dùng WebAudio).
+> **Photos are not in Git.** The cover, hero, and album images are binary
+> files placed manually under `frontend/public/images/` (`cover.jpg`,
+> `hero.jpg`, `album/album-*.jpg`). A fresh clone shows placeholders until
+> the real photos are copied in.
 
-## Cấu trúc thư mục
+## Project structure
 
 ```
 online-wedding-invitation/
 ├── backend/               Spring Boot — REST API /api, JWT, JPA
-├── frontend/              React + Vite — trang thiệp public + trang Admin
+├── frontend/              React + Vite — public invitation + admin pages
 ├── database/
-│   ├── schema.sql         Tạo database wedding_db + 10 bảng (MySQL 8)
-│   ├── seed.sql           Dữ liệu demo Thanh Trúc & Xuân Yên
-│   └── README.md          Cách chạy schema + seed
+│   ├── schema.sql         Creates wedding_db + tables (MySQL 8)
+│   ├── seed.sql           Demo seed data
+│   └── README.md          How to run schema + seed
 ├── docs/
-│   ├── API.md             Hợp đồng API đầy đủ (public / auth / admin)
-│   ├── architecture.md    Kiến trúc, luồng request, JWT flow, mở rộng
-│   └── database.md        Schema, sơ đồ ER, ghi chú seed
-├── docker-compose.yml     3 service: mysql / backend / frontend
+│   ├── API.md             Full API contract (public / auth / admin)
+│   ├── architecture.md    Architecture, request flow, JWT flow
+│   └── database.md        Schema, ER diagram, seed notes
+├── docker-compose.yml     3 services: mysql / backend / frontend
 ├── .gitignore
-└── README.md              Tài liệu này
+└── README.md              This file
 ```
 
-## Yêu cầu
+## Requirements
 
 - Java 17+
-- Node.js 20+ và npm
-- MySQL 8 **hoặc** Docker + Docker Compose (khuyên dùng cho dev)
+- Node.js 20+ and npm
+- MySQL 8 **or** Docker + Docker Compose (recommended)
 
-## Cách chạy bằng docker-compose (khuyên dùng)
+## Run with Docker Compose (recommended)
 
 ```bash
-# Từ thư mục gốc dự án
+# From the project root
 docker compose up -d --build
 
-# Xem log
+# Logs
 docker compose logs -f backend
 docker compose logs -f frontend
 ```
 
-Lần đầu chạy, sau khi MySQL healthy thì chạy schema + seed:
+On first run, after MySQL is healthy, load the schema + seed:
 
 ```bash
 docker compose exec -T mysql mysql -u root -p"${MYSQL_ROOT_PASSWORD:-rootpassword}" < database/schema.sql
 docker compose exec -T mysql mysql -u root -p"${MYSQL_ROOT_PASSWORD:-rootpassword}" < database/seed.sql
 ```
 
-(Lưu ý: backend khi khởi động cũng tự tạo admin + wedding tối thiểu qua
-`DataSeeder`; chạy `seed.sql` để có dữ liệu demo đầy đủ: timeline, album,
-khách mời, RSVP, lời chúc, hộp quà. Xem `database/README.md`.)
+(The backend also seeds the admin accounts and both weddings on startup via
+`DataSeeder`, including slug renames and guest-code backfill; `seed.sql`
+adds the full demo data set. See `database/README.md`.)
 
-| Dịch vụ | URL |
+| Service | URL |
 | --- | --- |
-| Thiệp demo | http://localhost:5173/w/thanh-truc-xuan-yen |
-| Trang Admin | http://localhost:5173/admin |
+| Bride's invitation | http://localhost:5173/w/thanh-truc-xuan-yen-2712 |
+| Groom's invitation | http://localhost:5173/w/thanh-truc-xuan-yen-0101 |
+| Admin | http://localhost:5173/admin |
 | Backend API | http://localhost:8080/api |
 | Swagger UI | http://localhost:8080/swagger-ui.html |
 | MySQL | localhost:3306 (`wedding_db`) |
 
-Dừng:
+Stop:
 
 ```bash
-docker compose down       # dừng, giữ dữ liệu
-docker compose down -v    # dừng + XÓA dữ liệu MySQL (chỉ dùng ở dev)
+docker compose down       # stop, keep data
+docker compose down -v    # stop + DELETE MySQL data (dev only)
 ```
 
-## Cách chạy backend riêng (không dùng Docker cho backend)
+## Run the backend only (without Docker for the backend)
 
 ```bash
 cd backend
 
-# Cần MySQL đang chạy (docker compose up -d mysql, hoặc MySQL local),
-# rồi chạy schema + seed theo database/README.md.
+# Needs MySQL running (docker compose up -d mysql, or a local MySQL),
+# then schema + seed per database/README.md.
 ./mvnw spring-boot:run
 
-# Backend chạy tại http://localhost:8080
+# Backend at http://localhost:8080
 ```
 
-**Chạy thử nhanh bằng H2 (không cần MySQL)** — dùng profile `dev`:
+**Quick trial with H2 (no MySQL)** — use the `dev` profile:
 
 ```bash
 cd backend
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-Profile `dev` dùng H2 in-memory: Hibernate tự tạo bảng, `DataSeeder`
-chèn admin + wedding tối thiểu. Dữ liệu mất khi tắt app, không dùng cho
-dữ liệu thật. Không chọn profile nào (mặc định) thì backend dùng MySQL.
+The `dev` profile uses in-memory H2: Hibernate creates the tables and
+`DataSeeder` inserts the admins and weddings. Data is lost on shutdown; do
+not use it for real data. With no profile selected (the default), the
+backend uses MySQL.
 
-## Cách chạy frontend riêng (không dùng Docker cho frontend)
+## Run the frontend only (without Docker for the frontend)
 
 ```bash
 cd frontend
 npm install
 npm run dev
 
-# Frontend chạy tại http://localhost:5173
-# (cần backend đang chạy ở http://localhost:8080, xem mục trên)
+# Frontend at http://localhost:5173
+# (the backend must be running at http://localhost:8080, see above)
 ```
 
-Build production:
+Production build:
 
 ```bash
 cd frontend
@@ -140,97 +172,98 @@ npm run build
 npm run preview
 ```
 
-## Biến môi trường
+## Environment variables
 
-Tạo file `.env` ở thư mục gốc (không commit — đã có trong `.gitignore`) với
-các biến dưới đây. Mọi giá trị mặc định trong `docker-compose.yml` chỉ dùng
-cho dev.
+Create a `.env` file in the project root (not committed — it is in
+`.gitignore`). Every default in `docker-compose.yml` is for dev only.
 
-| Biến | Mặc định (dev) | Dùng cho | Ghi chú |
+| Variable | Default (dev) | Used by | Notes |
 | --- | --- | --- | --- |
-| `MYSQL_ROOT_PASSWORD` | `rootpassword` | MySQL | Mật khẩu root MySQL |
-| `MYSQL_DATABASE` | `wedding_db` | MySQL / backend | Tên database |
-| `MYSQL_USER` | `wedding` | MySQL / backend | User ứng dụng |
-| `MYSQL_PASSWORD` | `weddingpassword` | MySQL / backend | Mật khẩu user ứng dụng |
-| `SPRING_DATASOURCE_URL` | `jdbc:mysql://mysql:3306/wedding_db?...` | Backend | JDBC URL (docker-compose tự ráp từ các biến MySQL) |
-| `SPRING_PROFILES_ACTIVE` | _(trống)_ | Backend | Không đặt = MySQL (mặc định); `dev` = H2 chạy thử nhanh |
-| `JWT_SECRET` | `dev-secret-key-change-me-...` | Backend | Secret ký JWT (tối thiểu 32 ký tự) — **bắt buộc đổi ở production** |
-| `FRONTEND_URL` | `http://localhost:5173` | Backend | URL frontend, dùng cho CORS |
-| `ADMIN_EMAIL` | `admin@wedding.local` | Backend (`DataSeeder`) | Email admin dev |
-| `ADMIN_PASSWORD` | `Admin@123` | Backend (`DataSeeder`) | Mật khẩu admin dev — **đổi ở production** |
-| `VITE_API_URL` | `http://localhost:8080/api` | Frontend | Base URL gọi backend API |
+| `MYSQL_ROOT_PASSWORD` | `rootpassword` | MySQL | MySQL root password |
+| `MYSQL_DATABASE` | `wedding_db` | MySQL / backend | Database name |
+| `MYSQL_USER` | `wedding` | MySQL / backend | Application DB user |
+| `MYSQL_PASSWORD` | `weddingpassword` | MySQL / backend | Application DB password |
+| `SPRING_DATASOURCE_URL` | `jdbc:mysql://mysql:3306/wedding_db?...` | Backend | JDBC URL (Compose builds it from the MySQL variables) |
+| `SPRING_PROFILES_ACTIVE` | _(empty)_ | Backend | Empty = MySQL (default); `dev` = H2 trial mode |
+| `JWT_SECRET` | `dev-secret-key-change-me-...` | Backend | JWT signing secret (min. 32 chars) — **must change in production** |
+| `FRONTEND_URL` | `http://localhost:5173` | Backend | Frontend URL, used for CORS |
+| `VITE_API_URL` | `http://localhost:8080/api` | Frontend | Backend API base URL (baked in at build time) |
 
-Ví dụ `.env` tối thiểu:
+Minimal `.env` example:
 
 ```env
-MYSQL_ROOT_PASSWORD=doi-mat-khau-root
+MYSQL_ROOT_PASSWORD=change-the-root-password
 MYSQL_DATABASE=wedding_db
 MYSQL_USER=wedding
-MYSQL_PASSWORD=doi-mat-khau-nay
-JWT_SECRET=hay-doi-secret-nay-thanh-chuoi-dai-ngau-nhien-it-nhat-32-ky-tu
-ADMIN_EMAIL=admin@wedding.local
-ADMIN_PASSWORD=Admin@123
+MYSQL_PASSWORD=change-this-password
+JWT_SECRET=replace-with-a-long-random-secret-at-least-32-chars
 ```
 
-## Tài khoản dev
+## Admin accounts
 
-| | |
+Exactly two admin accounts exist, seeded by the backend `DataSeeder` on
+startup (any other user rows are deleted):
+
+| Username | Owner |
 | --- | --- |
-| Email | `admin@wedding.local` |
-| Mật khẩu | `Admin@123` |
-| Đăng nhập | Trang Admin `http://localhost:5173/admin` (hoặc `POST /api/auth/login`) |
+| `yendx` | Xuân Yên (groom) |
+| `trucvtt` | Thanh Trúc (bride) |
 
-Tài khoản này do backend `DataSeeder` tạo lúc chạy (hash BCrypt tạo bằng code,
-không có trong SQL). Đổi qua env `ADMIN_EMAIL` / `ADMIN_PASSWORD`, và đổi
-mật khẩu ngay trước khi đưa lên production.
+Login is by username (not email) at `http://localhost:5173/admin/login` or
+`POST /api/auth/login`. The seeded password is defined in
+`backend/src/main/java/com/wedding/config/DataSeeder.java` — **change it
+before deploying anywhere public**, along with `JWT_SECRET` and the MySQL
+passwords.
 
-## API tóm tắt
+## API summary
 
-Chi tiết đầy đủ (request/response mẫu, mã lỗi) xem [`docs/API.md`](docs/API.md).
-Swagger khi backend chạy: http://localhost:8080/swagger-ui.html
+Full details (sample requests/responses, error codes) are in
+[`docs/API.md`](docs/API.md). Swagger UI while the backend runs:
+http://localhost:8080/swagger-ui.html
 
-**Public** (không cần đăng nhập):
+**Public** (no login required):
 
-| Method | Path | Mô tả |
+| Method | Path | Description |
 | --- | --- | --- |
-| GET | `/api/public/weddings/{slug}` | Thông tin thiệp (kèm couples, events) |
-| GET | `/api/public/weddings/{slug}/timeline` | Timeline câu chuyện |
-| GET | `/api/public/weddings/{slug}/album` | Album ảnh |
-| GET | `/api/public/weddings/{slug}/events` | Sự kiện lễ / tiệc |
-| GET | `/api/public/weddings/{slug}/wishes` | Lời chúc đã duyệt |
-| GET | `/api/public/weddings/{slug}/gift-accounts` | Tài khoản hộp quà (số thật TPBank) |
-| POST | `/api/public/weddings/{slug}/rsvp` | Gửi xác nhận tham dự |
-| POST | `/api/public/weddings/{slug}/wishes` | Gửi lời chúc (chờ duyệt) |
+| GET | `/api/public/weddings/{slug}` | Invitation details (couple, times, venue, map URL) |
+| GET | `/api/public/weddings/{slug}/timeline` | Story timeline |
+| GET | `/api/public/weddings/{slug}/album` | Album photos |
+| GET | `/api/public/weddings/{slug}/events` | Ceremony / reception events |
+| GET | `/api/public/weddings/{slug}/wishes` | Approved wishes (shared pool) |
+| GET | `/api/public/weddings/{slug}/gift-accounts` | Gift-box bank accounts (TPBank) |
+| GET | `/api/public/weddings/{slug}/guests/{code}` | Resolve a personal link code to guest name + party size |
+| POST | `/api/public/weddings/{slug}/rsvp` | Submit an RSVP |
+| POST | `/api/public/weddings/{slug}/wishes` | Submit a wish (auto-approved) |
 
 **Auth:**
 
-| Method | Path | Mô tả |
+| Method | Path | Description |
 | --- | --- | --- |
-| POST | `/api/auth/login` | Đăng nhập admin, trả JWT |
+| POST | `/api/auth/login` | Admin login (username + password), returns a JWT |
 
-**Admin** (cần header `Authorization: Bearer <token>`):
+**Admin** (requires `Authorization: Bearer <token>`):
 
-| Method | Path | Mô tả |
+| Method | Path | Description |
 | --- | --- | --- |
-| GET | `/api/admin/dashboard/stats?weddingId=` | Thống kê dashboard |
-| GET/POST | `/api/admin/weddings` | Danh sách / tạo wedding |
-| GET/PUT/DELETE | `/api/admin/weddings/{id}` | Chi tiết / sửa / xóa wedding |
-| GET/POST/PUT/DELETE | `/api/admin/weddings/{id}/timeline` (+`/{itemId}`) | Quản lý timeline |
-| GET/POST/PUT/DELETE | `/api/admin/weddings/{id}/album` (+`/{photoId}`) | Quản lý album |
-| GET/POST/PUT/DELETE | `/api/admin/weddings/{id}/events` (+`/{eventId}`) | Quản lý sự kiện |
-| GET/POST/PUT/DELETE | `/api/admin/weddings/{id}/gift-accounts` (+`/{accountId}`) | Quản lý hộp quà |
-| GET/POST | `/api/admin/guests` (+`?weddingId=`) | Danh sách / thêm khách mời |
-| PUT/DELETE | `/api/admin/guests/{id}` | Sửa / xóa khách mời |
-| GET | `/api/admin/rsvps?weddingId=` | Danh sách RSVP |
-| GET/DELETE | `/api/admin/rsvps/{id}` | Chi tiết / xóa RSVP |
-| GET | `/api/admin/wishes?weddingId=` | Danh sách lời chúc (gồm chưa duyệt) |
-| PUT | `/api/admin/wishes/{id}/approve` | Duyệt lời chúc |
-| PUT | `/api/admin/wishes/{id}/reject` | Từ chối lời chúc |
-| DELETE | `/api/admin/wishes/{id}` | Xóa lời chúc |
+| GET | `/api/admin/guests?weddingId=` | List guests of one side (with personal codes) |
+| POST | `/api/admin/guests?weddingId=` | Add one guest (code auto-generated) |
+| POST | `/api/admin/guests/bulk?weddingId=` | Bulk-add guests from a list of names |
+| PUT/DELETE | `/api/admin/guests/{id}` | Edit / delete a guest |
+| GET | `/api/admin/rsvps?weddingId=` | RSVPs of one side |
+| GET | `/api/admin/wishes` | All wishes (shared pool) |
+| PUT | `/api/admin/wishes/{id}` | Edit a wish |
+| DELETE | `/api/admin/wishes/{id}` | Delete a wish |
+| GET/POST | `/api/admin/weddings` | List / create weddings |
+| GET/PUT/DELETE | `/api/admin/weddings/{id}` | Wedding detail / update / delete |
+| GET/POST/PUT/DELETE | `/api/admin/weddings/{id}/timeline` (+`/{itemId}`) | Manage timeline |
+| GET/POST/PUT/DELETE | `/api/admin/weddings/{id}/album` (+`/{photoId}`) | Manage album |
+| GET/POST/PUT/DELETE | `/api/admin/weddings/{id}/events` (+`/{eventId}`) | Manage events |
+| GET/POST/PUT/DELETE | `/api/admin/weddings/{id}/gift-accounts` (+`/{accountId}`) | Manage gift accounts |
+| GET | `/api/admin/dashboard/stats?weddingId=` | Dashboard statistics |
 
-## Tài liệu thêm
+## More documentation
 
-- [`docs/API.md`](docs/API.md) — hợp đồng API đầy đủ
-- [`docs/database.md`](docs/database.md) — schema, sơ đồ ER, ghi chú seed
-- [`docs/architecture.md`](docs/architecture.md) — kiến trúc, JWT flow, cách mở rộng
-- [`database/README.md`](database/README.md) — cách chạy schema + seed
+- [`docs/API.md`](docs/API.md) — full API contract
+- [`docs/database.md`](docs/database.md) — schema, ER diagram, seed notes
+- [`docs/architecture.md`](docs/architecture.md) — architecture, JWT flow, extension points
+- [`database/README.md`](database/README.md) — how to run schema + seed
