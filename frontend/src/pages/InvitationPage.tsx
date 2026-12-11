@@ -109,15 +109,31 @@ export default function InvitationPage() {
     let stopped = false
     let last = 0
     let acc = 0
+    const startedAt = performance.now()
     const stopEvents = ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'] as const
+    // CSS html { scroll-behavior: smooth } lam moi lan scrollBy(0, 1) thanh
+    // mot animation rieng — tren dien thoai cac animation nho lien tuc
+    // triet tieu nhau, trang gan nhu dung yen. Tat smooth trong luc tu
+    // cuon, xong tra lai nhu cu.
+    const root = document.documentElement
+    const prevScrollBehavior = root.style.scrollBehavior
+    root.style.scrollBehavior = 'auto'
     function stop() {
       if (stopped) return
       stopped = true
       window.clearTimeout(timer)
       cancelAnimationFrame(raf)
-      stopEvents.forEach((e) => window.removeEventListener(e, stop))
+      root.style.scrollBehavior = prevScrollBehavior
+      stopEvents.forEach((e) => window.removeEventListener(e, onUserInteract))
     }
-    stopEvents.forEach((e) => window.addEventListener(e, stop, { passive: true }))
+    function onUserInteract() {
+      // Bo qua cac su kien cham duoi cua chinh cu cham "Mở Thiệp" (ngon tay
+      // con tren man hinh, hoi rung la sinh touchmove) — khong thi tu cuon
+      // bi huy ngay truoc khi kip chay, nhat la tren dien thoai.
+      if (performance.now() - startedAt < 800) return
+      stop()
+    }
+    stopEvents.forEach((e) => window.addEventListener(e, onUserInteract, { passive: true }))
     // Cho khach ngam hero mot chut roi moi bat dau cuon.
     timer = window.setTimeout(() => {
       last = performance.now()
