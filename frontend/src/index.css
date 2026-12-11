@@ -318,6 +318,35 @@ textarea.inv-input { min-height: 84px; resize: vertical; }
   .cover-btn { margin-top: 14px; }
 }
 
+/* Man hinh rat thap (dien thoai xoay ngang): bia chuyen 2 cot — anh ben
+   trai, chu + nut Mo Thiep ben phai — de thay du noi dung khong can cuon. */
+@media (max-height: 500px) {
+  .cover-card {
+    width: min(720px, 100%);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "arch kicker"
+      "arch orn"
+      "arch names"
+      "arch date"
+      "arch guest"
+      "arch btn";
+    align-content: center;
+    column-gap: 30px;
+    padding: 16px 30px;
+    overflow: hidden;
+  }
+  .cover-card .kicker { grid-area: kicker; }
+  .cover-orn { grid-area: orn; }
+  .cover-names { grid-area: names; font-size: 40px; }
+  .cover-names .amp { display: inline; font-size: 30px; }
+  .cover-date { grid-area: date; }
+  .arch { grid-area: arch; width: 190px; max-width: 190px; min-height: 0; margin: 0; align-self: center; }
+  .cover-guest { grid-area: guest; }
+  .cover-btn { grid-area: btn; justify-self: center; }
+}
+
 /* ===== Hero (artifact .hero) ===== */
 .hero { padding: 64px 28px 10px; background: linear-gradient(180deg, #fdf8f0, var(--cream)); text-align: center; }
 .hero-save { letter-spacing: 0.42em; font-size: 11px; color: var(--brown-mid); font-weight: 600; }
