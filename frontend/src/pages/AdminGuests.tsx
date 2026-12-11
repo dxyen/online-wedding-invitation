@@ -66,16 +66,40 @@ export default function AdminGuests() {
     }
   }
 
+  const escapeHtml = (s: string) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+  // Copy link dang chu bam duoc: "Thân mời <tên khách>" (an URL di).
+  // Dan vao Gmail/Word/Google Docs se hien chu dep; Zalo/Messenger chi
+  // nhan text thuong nen se dan URL goc (gioi han cua cac app do).
+  const copyRich = async (html: string, plain: string) => {
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plain], { type: 'text/plain' })
+        })
+      ])
+      return true
+    } catch {
+      return copyText(plain)
+    }
+  }
+
+  const guestAnchor = (g: Guest) =>
+    `<a href="${escapeHtml(guestLink(g))}">Thân mời ${escapeHtml(g.fullName)}</a>`
+
   const copyLink = async (g: Guest) => {
-    if (await copyText(guestLink(g))) {
+    if (await copyRich(guestAnchor(g), guestLink(g))) {
       setCopiedId(g.id)
       window.setTimeout(() => setCopiedId(''), 1800)
     }
   }
 
   const copyAll = async () => {
-    const text = guests.map((g) => `${g.fullName} — ${guestLink(g)}`).join('\n')
-    if (await copyText(text)) {
+    const html = guests.map(guestAnchor).join('<br>')
+    const plain = guests.map((g) => `${g.fullName} — ${guestLink(g)}`).join('\n')
+    if (await copyRich(html, plain)) {
       setCopiedAll(true)
       window.setTimeout(() => setCopiedAll(false), 1800)
     }
@@ -169,6 +193,10 @@ export default function AdminGuests() {
         </button>
         {loading && <span className="text-sm text-brown/70">Đang tải…</span>}
       </div>
+      <p className="mt-2 text-xs text-brown/60">
+        Copy link rồi dán vào Gmail, Word… sẽ hiện chữ <i>“Thân mời tên khách”</i> bấm được, không lộ URL.
+        Zalo/Messenger chỉ nhận chữ thường nên vẫn hiện URL gốc.
+      </p>
 
       <div className="card mt-4 overflow-x-auto">
         <table className="w-full text-left text-sm">
