@@ -10,7 +10,7 @@ function formatWishDate(raw?: string): string {
   return m ? `${m[3]}/${m[2]}/${m[1]}` : raw
 }
 
-export default function WishBook({ slug, wishes, onSent }: { slug: string; wishes: Wish[]; onSent?: () => void }) {
+export default function WishBook({ slug, wishes, onSent, groomFirst = false }: { slug: string; wishes: Wish[]; onSent?: () => void; groomFirst?: boolean }) {
   const ref = useInView<HTMLDivElement>()
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
@@ -79,7 +79,7 @@ export default function WishBook({ slug, wishes, onSent }: { slug: string; wishe
               <svg className="inv-done-heart" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#f06292" />
               </svg>
-              <p className="inv-done-big">Cảm ơn quý khách đã gửi lời chúc đến Trúc và Yên</p>
+              <p className="inv-done-big">Cảm ơn quý khách đã gửi lời chúc đến {groomFirst ? 'Yên và Trúc' : 'Trúc và Yên'}</p>
             </div>
           )}
           <button type="submit" disabled={loading} className="inv-btn inv-btn-block">{loading ? 'Đang gửi…' : 'Gửi Lời Chúc'}</button>

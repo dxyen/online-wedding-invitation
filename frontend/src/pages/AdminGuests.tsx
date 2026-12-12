@@ -183,7 +183,8 @@ export default function AdminGuests() {
       ctx.fillText('T H I Ệ P   M Ờ I   C Ư Ớ I', W / 2, 118)
       ctx.fillStyle = '#6f4e37'
       ctx.font = '72px "Dancing Script", cursive'
-      ctx.fillText('Thanh Trúc & Xuân Yên', W / 2, 208)
+      // The QR nha trai: ten chu re truoc, co dau sau.
+      ctx.fillText(current?.slug === GROOM_SLUG ? 'Xuân Yên & Thanh Trúc' : 'Thanh Trúc & Xuân Yên', W / 2, 208)
       if (current?.weddingDate) {
         const [y, m, d] = current.weddingDate.split('-')
         ctx.fillStyle = '#c2a077'

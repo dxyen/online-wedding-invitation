@@ -1,9 +1,13 @@
 import type { Wedding } from '../lib/types'
-import { handleImgError } from '../lib/fallback'
+import { GROOM_SLUG, handleImgError } from '../lib/fallback'
 import Petals from './Petals'
 
 export default function Cover({ wedding, coverPhoto, guestName, onOpen }: { wedding: Wedding; coverPhoto?: string; guestName?: string; onOpen: () => void }) {
   const [y, m, d] = (wedding.weddingDate || '2026-12-27').split('-')
+  // Thiep nha trai: ten chu re truoc, co dau sau. Nha gai nguoc lai.
+  const groomFirst = wedding.slug === GROOM_SLUG
+  const firstName = groomFirst ? wedding.groomName : wedding.brideName
+  const secondName = groomFirst ? wedding.brideName : wedding.groomName
   return (
     <section className="cover-overlay" aria-label="Bìa thiệp cưới">
       <Petals />
@@ -13,12 +17,12 @@ export default function Cover({ wedding, coverPhoto, guestName, onOpen }: { wedd
           <span className="orn-line" /><span>❦</span><span className="orn-line" />
         </p>
         <h1 className="cover-names">
-          {wedding.brideName} <span className="amp">&amp;</span> {wedding.groomName}
+          {firstName} <span className="amp">&amp;</span> {secondName}
         </h1>
         <p className="cover-date">{d} · {m} · {y}</p>
         <div className="arch">
           {coverPhoto ? (
-            <img src={coverPhoto} alt={`${wedding.brideName} & ${wedding.groomName}`} onError={(e) => handleImgError(e, 0)} />
+            <img src={coverPhoto} alt={`${firstName} & ${secondName}`} onError={(e) => handleImgError(e, 0)} />
           ) : null}
         </div>
         <div className="cover-guest">

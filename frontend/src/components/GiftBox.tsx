@@ -165,7 +165,7 @@ function QrCard({ account }: { account: GiftAccount }) {
   )
 }
 
-export default function GiftBox({ accounts }: { accounts: GiftAccount[] }) {
+export default function GiftBox({ accounts, groomFirst = false }: { accounts: GiftAccount[]; groomFirst?: boolean }) {
   const ref = useInView<HTMLDivElement>()
   const [open, setOpen] = useState(false)
 
@@ -177,9 +177,9 @@ export default function GiftBox({ accounts }: { accounts: GiftAccount[] }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  // Cô dâu trước, chú rể sau — như trên thiệp.
+  // Thu tu the mung cuoi theo ben: nha gai co dau truoc, nha trai chu re truoc.
   const ordered = [...accounts].sort((a, b) => {
-    const rank = (r?: string) => (r === 'BRIDE' ? 0 : 1)
+    const rank = (r?: string) => (r === (groomFirst ? 'GROOM' : 'BRIDE') ? 0 : 1)
     return rank(a.role || a.side) - rank(b.role || b.side)
   })
   return (

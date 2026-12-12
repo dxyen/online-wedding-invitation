@@ -73,7 +73,7 @@ function downloadIcs(wedding: Wedding, events: WeddingEvent[]) {
       'DTSTAMP:20251201T000000Z',
       `DTSTART:${toUtc(date, ev.startTime || ev.time || '08:00')}`,
       `DTEND:${toUtc(date, ev.endTime || ev.time || '08:00')}`,
-      `SUMMARY:${ev.title} ${wedding.brideName} & ${wedding.groomName}`,
+      `SUMMARY:${ev.title} ${wedding.slug === GROOM_SLUG ? `${wedding.groomName} & ${wedding.brideName}` : `${wedding.brideName} & ${wedding.groomName}`}`,
       `LOCATION:${ev.location || wedding.venueName || 'Tư gia'} — ${ev.address || wedding.venueAddress || ''}`,
       `DESCRIPTION:${ev.description || ''} Bản đồ: ${mapUrl}`,
       'END:VEVENT'

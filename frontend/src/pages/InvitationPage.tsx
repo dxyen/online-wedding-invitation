@@ -31,6 +31,10 @@ export default function InvitationPage() {
   // Du lieu mau chon theo slug ngay tu dau: thiep nha trai dung mau nha trai
   // (Le Tan Hon 1/1/2027), khong roi ve mau nha gai khi API chua co.
   const isGroom = slug === GROOM_SLUG
+  // Tieu de tab trinh duyet theo ben: nha trai ten chu re truoc.
+  useEffect(() => {
+    document.title = isGroom ? 'Xuân Yên & Thanh Trúc | Thiệp Cưới' : 'Thanh Trúc & Xuân Yên | Thiệp Cưới'
+  }, [isGroom])
   const fbWedding = isGroom ? fallbackGroomWedding : fallbackWedding
   const fbEvents = isGroom ? fallbackGroomEvents : fallbackEvents
   const [wedding, setWedding] = useState<Wedding>(fbWedding)
@@ -199,9 +203,9 @@ export default function InvitationPage() {
             <section className="hero">
               <p className="hero-save">SAVE THE DATE</p>
               <h1 className="hero-names">
-                {wedding.brideName}
+                {isGroom ? wedding.groomName : wedding.brideName}
                 <br />
-                &amp; {wedding.groomName}
+                &amp; {isGroom ? wedding.brideName : wedding.groomName}
               </h1>
               <div className="hero-divider" aria-hidden="true">
                 <span className="line" />
@@ -216,22 +220,22 @@ export default function InvitationPage() {
               <div className="wood-frame">
                 <div className="wood-inner">
                   {heroPhoto ? (
-                    <img src={heroPhoto} alt={`${wedding.brideName} & ${wedding.groomName}`} onError={(e) => handleImgError(e, 1)} />
+                    <img src={heroPhoto} alt={isGroom ? `${wedding.groomName} & ${wedding.brideName}` : `${wedding.brideName} & ${wedding.groomName}`} onError={(e) => handleImgError(e, 1)} />
                   ) : null}
                 </div>
               </div>
-              <p className="sub">"6 năm yêu nhau đưa Trúc và Yên về chung một điểm đến để từ hôm nay viết tiếp câu chuyện <i>trọn đời</i>."</p>
+              <p className="sub">"6 năm yêu nhau đưa {isGroom ? 'Yên và Trúc' : 'Trúc và Yên'} về chung một điểm đến để từ hôm nay viết tiếp câu chuyện <i>trọn đời</i>."</p>
             </section>
-            <Countdown targetDate={`${wedding.weddingDate}T${wedding.ceremonyTime || '08:00'}:00`} />
+            <Countdown targetDate={`${wedding.weddingDate}T${wedding.ceremonyTime || '08:00'}:00`} groomFirst={isGroom} />
             <Invitation wedding={wedding} events={events} />
             <EventInfo wedding={wedding} events={events} />
             <Schedule wedding={wedding} />
-            <AlbumGallery photos={album} />
+            <AlbumGallery photos={album} groomFirst={isGroom} />
             <RsvpForm slug={slug} initialName={guestName} initialCount={invitedCount} />
-            <WishBook slug={slug} wishes={wishes} onSent={loadWishes} />
-            <GiftBox accounts={gifts} />
+            <WishBook slug={slug} wishes={wishes} onSent={loadWishes} groomFirst={isGroom} />
+            <GiftBox accounts={gifts} groomFirst={isGroom} />
           </main>
-          <Footer />
+          <Footer groomFirst={isGroom} />
         </div>
       )}
       {opened && (

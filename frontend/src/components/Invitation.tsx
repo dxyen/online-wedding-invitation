@@ -24,9 +24,9 @@ export default function Invitation({ wedding, events }: { wedding: Wedding; even
         <p className="sub">Gia đình xin trân trọng kính mời Quý khách đến tham dự</p>
         <p className="inv-for">{ceremonyName} của</p>
         <p className="inv-names">
-          <span>{wedding.brideName}</span>
+          <span>{wedding.slug === GROOM_SLUG ? wedding.groomName : wedding.brideName}</span>
           <span className="inv-names-amp">&amp;</span>
-          <span>{wedding.groomName}</span>
+          <span>{wedding.slug === GROOM_SLUG ? wedding.brideName : wedding.groomName}</span>
         </p>
         <p className="sub">Sự hiện diện của Quý khách là niềm vinh hạnh lớn của gia đình.</p>
         <CalendarMonth weddingDate={wedding.weddingDate} />

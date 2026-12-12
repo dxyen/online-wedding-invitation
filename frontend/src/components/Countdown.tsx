@@ -1,7 +1,7 @@
 import { useCountdown } from '../hooks/useCountdown'
 import { useInView } from '../hooks/useInView'
 
-export default function Countdown({ targetDate }: { targetDate: string }) {
+export default function Countdown({ targetDate, groomFirst = false }: { targetDate: string; groomFirst?: boolean }) {
   const { days, hours, minutes, seconds, passed } = useCountdown(targetDate)
   const ref = useInView<HTMLDivElement>()
   const items = [
@@ -14,7 +14,7 @@ export default function Countdown({ targetDate }: { targetDate: string }) {
     <section className="inv-section countdown-section">
       <div ref={ref} className="fade-in-section">
         {passed ? (
-          <p className="count-note">Ngày trọng đại đã diễn ra — cảm ơn bạn đã đến chung vui cùng Trúc &amp; Yên ♥</p>
+          <p className="count-note">Ngày trọng đại đã diễn ra — cảm ơn bạn đã đến chung vui cùng {groomFirst ? 'Yên & Trúc' : 'Trúc & Yên'} ♥</p>
         ) : (
           <>
             <div className="count">
