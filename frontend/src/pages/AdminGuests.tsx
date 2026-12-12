@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import QRCode from 'qrcode'
 import { adminApi, getErrorMessage } from '../lib/api'
 import type { Guest, Wedding } from '../lib/types'
@@ -30,6 +30,9 @@ export default function AdminGuests() {
   const [qrTarget, setQrTarget] = useState<{ title: string; link: string; fileName: string } | null>(null)
   const [qrImg, setQrImg] = useState('')
   const [copiedImg, setCopiedImg] = useState(false)
+  const [qrError, setQrError] = useState('')
+  const [canShareImg, setCanShareImg] = useState(false)
+  const qrBlobRef = useRef<Blob | null>(null)
 
   const loadSide = (wedding: Wedding) => {
     setCurrent(wedding)
@@ -147,7 +150,10 @@ export default function AdminGuests() {
   // Ve the QR dep de gui/in: ten hai vo chong, ma QR, loi moi theo ten khach.
   useEffect(() => {
     if (!qrTarget) { setQrImg(''); return }
+    setQrError('')
+    setCopiedImg(false)
     let alive = true
+    let objectUrl = ''
     ;(async () => {
       try {
         await document.fonts.load('64px "Dancing Script"')
@@ -197,9 +203,25 @@ export default function AdminGuests() {
       ctx.fillStyle = '#8a6a51'
       ctx.font = '30px sans-serif'
       ctx.fillText('Quét mã QR để mở thiệp cưới', W / 2, 1096)
-      if (alive) setQrImg(canvas.toDataURL('image/png'))
-    })().catch(() => { if (alive) setError('Không tạo được mã QR. Vui lòng thử lại.') })
-    return () => { alive = false }
+      // Tao san Blob + URL tam ngay khi ve xong: luc bam nut tai/copy/chia se
+      // phai lam dong bo trong cu cham, dien thoai (nhat la Safari) chan cac
+      // thao tac nay neu phai cho xu ly bat dong bo truoc.
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
+      if (!alive) return
+      if (!blob) { setQrError('Không tạo được ảnh QR. Anh đóng rồi mở lại nhé.'); return }
+      qrBlobRef.current = blob
+      objectUrl = URL.createObjectURL(blob)
+      setQrImg(objectUrl)
+      try {
+        const file = new File([blob], qrTarget.fileName, { type: 'image/png' })
+        setCanShareImg(typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] }))
+      } catch { setCanShareImg(false) }
+    })().catch(() => { if (alive) setQrError('Không tạo được mã QR. Vui lòng thử lại.') })
+    return () => {
+      alive = false
+      if (objectUrl) URL.revokeObjectURL(objectUrl)
+      qrBlobRef.current = null
+    }
   }, [qrTarget, current])
 
   const openGuestQr = (g: Guest) =>
@@ -214,37 +236,47 @@ export default function AdminGuests() {
     })
   }
 
-  const downloadQr = async () => {
+  const downloadQr = () => {
     if (!qrImg || !qrTarget) return
+    setQrError('')
     try {
-      // Dung Blob URL + gan the <a> vao trang roi moi bam: Safari/Firefox
-      // khong tai file khi href la data URL hoac the <a> chua gan vao DOM.
-      const blob = await (await fetch(qrImg)).blob()
-      const url = URL.createObjectURL(blob)
+      // qrImg la Blob URL tao san tu truoc, bam la tai ngay trong cu cham.
       const a = document.createElement('a')
-      a.href = url
+      a.href = qrImg
       a.download = qrTarget.fileName
       document.body.appendChild(a)
       a.click()
       a.remove()
-      window.setTimeout(() => URL.revokeObjectURL(url), 4000)
     } catch {
-      setError('Không tải được ảnh QR. Anh nhấn giữ vào ảnh rồi chọn lưu ảnh nhé.')
+      setQrError('Không tải được ảnh QR. Anh nhấn giữ vào ảnh rồi chọn lưu ảnh nhé.')
     }
   }
 
   const copyQrImage = async () => {
-    if (!qrImg) return
+    const blob = qrBlobRef.current
+    if (!blob) return
+    setQrError('')
     try {
-      // Truyen thang Promise<Blob> vao ClipboardItem ngay trong cu bam:
-      // Safari chi cho copy anh khi lenh copy nam trong cu chi nguoi dung,
-      // await truoc roi moi write se bi chan.
-      const blobPromise = fetch(qrImg).then((r) => r.blob())
-      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })])
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
       setCopiedImg(true)
       window.setTimeout(() => setCopiedImg(false), 1800)
     } catch {
-      setError('Trình duyệt không cho copy ảnh, anh bấm "Tải ảnh QR" rồi gửi file nhé.')
+      setQrError('Trình duyệt không cho copy ảnh. Anh bấm "Chia sẻ ảnh" hoặc "Tải ảnh QR" nhé.')
+    }
+  }
+
+  // Tren dien thoai, chia se qua bang chia se cua may (luu anh / gui Zalo)
+  // la cach chac an nhat, khong phu thuoc quyen tai file hay clipboard.
+  const shareQrImage = async () => {
+    const blob = qrBlobRef.current
+    if (!blob || !qrTarget) return
+    setQrError('')
+    try {
+      const file = new File([blob], qrTarget.fileName, { type: 'image/png' })
+      await navigator.share({ files: [file], title: qrTarget.title })
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return
+      setQrError('Không chia sẻ được ảnh. Anh nhấn giữ vào ảnh rồi chọn lưu/chia sẻ nhé.')
     }
   }
 
@@ -369,7 +401,13 @@ export default function AdminGuests() {
               <p className="py-16 text-center text-sm text-brown/70">Đang tạo mã QR…</p>
             )}
             <p className="mt-3 break-all text-center text-xs text-brown/60">{qrTarget.link}</p>
+            {qrError && <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-center text-sm text-amber-800">{qrError}</p>}
             <div className="mt-4 flex flex-wrap justify-center gap-2">
+              {canShareImg && (
+                <button type="button" onClick={shareQrImage} disabled={!qrImg} className="btn-gold disabled:opacity-60">
+                  Chia sẻ ảnh
+                </button>
+              )}
               <button type="button" onClick={downloadQr} disabled={!qrImg} className="btn-gold disabled:opacity-60">
                 Tải ảnh QR
               </button>
