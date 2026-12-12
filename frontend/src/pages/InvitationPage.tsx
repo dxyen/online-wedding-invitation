@@ -224,13 +224,13 @@ export default function InvitationPage() {
                   ) : null}
                 </div>
               </div>
-              <p className="sub">"6 năm yêu nhau đưa {isGroom ? 'Yên và Trúc' : 'Trúc và Yên'} về chung một điểm đến để từ hôm nay viết tiếp câu chuyện <i>trọn đời</i>."</p>
+              <p className="sub">"6 năm yêu nhau đưa Trúc và Yên về chung một điểm đến để từ hôm nay viết tiếp câu chuyện <i>trọn đời</i>."</p>
             </section>
             <Countdown targetDate={`${wedding.weddingDate}T${wedding.ceremonyTime || '08:00'}:00`} groomFirst={isGroom} />
             <Invitation wedding={wedding} events={events} />
             <EventInfo wedding={wedding} events={events} />
             <Schedule wedding={wedding} />
-            <AlbumGallery photos={album} groomFirst={isGroom} />
+            <AlbumGallery photos={album} />
             <RsvpForm slug={slug} initialName={guestName} initialCount={invitedCount} />
             <WishBook slug={slug} wishes={wishes} onSent={loadWishes} groomFirst={isGroom} />
             <GiftBox accounts={gifts} groomFirst={isGroom} />

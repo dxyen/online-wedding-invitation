@@ -7,7 +7,7 @@ import SectionHeading from './SectionHeading'
 // Album 2 cột: moi anh dung khung dung ti le goc cua no (chan dung 2:3,
 // anh doc 3:2 rong chiem 2 cot, anh cuoi 1 minh can giua) — anh hien
 // tron ven, khong bi cat. Lightbox nền nâu đậm với nút Trước / Đóng / Sau.
-export default function AlbumGallery({ photos, groomFirst = false }: { photos: AlbumPhoto[]; groomFirst?: boolean }) {
+export default function AlbumGallery({ photos }: { photos: AlbumPhoto[] }) {
   const ref = useInView<HTMLDivElement>()
   const [selected, setSelected] = useState<number | null>(null)
   const close = () => setSelected(null)
@@ -31,11 +31,7 @@ export default function AlbumGallery({ photos, groomFirst = false }: { photos: A
     <section id="album" className="inv-section">
       <SectionHeading eyebrow="Album Ảnh Cưới" title="Khoảnh Khắc Của Chúng Mình" script />
       <p className="inv-quote">
-        {groomFirst ? (
-          <>"<span className="inv-quote-name">Xuân Yên</span> có <span className="inv-quote-name">Thanh Trúc</span> đồng hành, <span className="inv-quote-name">Thanh Trúc</span> có <span className="inv-quote-name">Xuân Yên</span> sẻ chia.</>
-        ) : (
-          <>"<span className="inv-quote-name">Thanh Trúc</span> có <span className="inv-quote-name">Xuân Yên</span> đồng hành, <span className="inv-quote-name">Xuân Yên</span> có <span className="inv-quote-name">Thanh Trúc</span> sẻ chia.</>
-        )}
+        "<span className="inv-quote-name">Thanh Trúc</span> có <span className="inv-quote-name">Xuân Yên</span> đồng hành, <span className="inv-quote-name">Xuân Yên</span> có <span className="inv-quote-name">Thanh Trúc</span> sẻ chia.
         <br />
         Hai người, một hướng đi, một hành trình trọn đời."
       </p>
