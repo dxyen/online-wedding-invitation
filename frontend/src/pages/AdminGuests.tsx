@@ -214,19 +214,33 @@ export default function AdminGuests() {
     })
   }
 
-  const downloadQr = () => {
+  const downloadQr = async () => {
     if (!qrImg || !qrTarget) return
-    const a = document.createElement('a')
-    a.href = qrImg
-    a.download = qrTarget.fileName
-    a.click()
+    try {
+      // Dung Blob URL + gan the <a> vao trang roi moi bam: Safari/Firefox
+      // khong tai file khi href la data URL hoac the <a> chua gan vao DOM.
+      const blob = await (await fetch(qrImg)).blob()
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = qrTarget.fileName
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      window.setTimeout(() => URL.revokeObjectURL(url), 4000)
+    } catch {
+      setError('Không tải được ảnh QR. Anh nhấn giữ vào ảnh rồi chọn lưu ảnh nhé.')
+    }
   }
 
   const copyQrImage = async () => {
     if (!qrImg) return
     try {
-      const blob = await (await fetch(qrImg)).blob()
-      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+      // Truyen thang Promise<Blob> vao ClipboardItem ngay trong cu bam:
+      // Safari chi cho copy anh khi lenh copy nam trong cu chi nguoi dung,
+      // await truoc roi moi write se bi chan.
+      const blobPromise = fetch(qrImg).then((r) => r.blob())
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })])
       setCopiedImg(true)
       window.setTimeout(() => setCopiedImg(false), 1800)
     } catch {
